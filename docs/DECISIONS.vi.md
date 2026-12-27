@@ -21,6 +21,7 @@ Tệp này đứng trên mọi tài liệu khác khi có chỗ khác nhau. Mỗi
 | Kho mã | Công khai trên GitHub từ 27/12/2026, sớm hơn thứ tự giai đoạn trong CLAUDE.md |
 | Giấy phép | Mã MIT, chữ và hình CC BY 4.0, kết quả tự chạy CC0, số liệu giữ giấy phép gốc |
 | Tên hiển thị | @sesshomaru996. Tệp kết quả đã ghi trước đó giữ nguyên tên cũ |
+| Giai đoạn 1 | 27/12/2026: chủ dự án coi là đạt. Việc người khác chạy lại phép thử để sau, chưa có kết quả nào của người ngoài trong kho. Cho sang giai đoạn 2 |
 
 ## Đang chờ chủ dự án
 
