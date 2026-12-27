@@ -22,14 +22,14 @@ Tệp này đứng trên mọi tài liệu khác khi có chỗ khác nhau. Mỗi
 | Giấy phép | Mã MIT, chữ và hình CC BY 4.0, kết quả tự chạy CC0, số liệu giữ giấy phép gốc |
 | Tên hiển thị | @sesshomaru996. Tệp kết quả đã ghi trước đó giữ nguyên tên cũ |
 | Giai đoạn 1 | 27/12/2026: chủ dự án coi là đạt. Việc người khác chạy lại phép thử để sau, chưa có kết quả nào của người ngoài trong kho. Cho sang giai đoạn 2 |
+| Tên miền | 27/12/2026: chủ dự án sẽ tự mua testableuniverse.com. Lúc ghi chưa mua |
+| N100 ra internet | 27/12/2026: dùng Cloudflare Tunnel |
 
 ## Đang chờ chủ dự án
 
 | Việc | Đề xuất | Cần trước khi |
 | --- | --- | --- |
-| Mua tên miền nào | testableuniverse.org nếu còn trống. Chưa ai kiểm | Mở công khai |
 | API endpoint nói theo định dạng nào, dùng mô hình AI nào | Dạng chat phổ biến, xem hàm `ask()` trong tools/screen.py | Bật AI sàng lọc |
-| N100 đang ra internet bằng cách nào | Hỏi khi tới giai đoạn 2 | Mở cổng nhận bài |
 
 ## Đề xuất của AI, chưa ai bàn riêng
 
