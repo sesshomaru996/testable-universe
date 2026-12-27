@@ -9,6 +9,7 @@ from socketserver import TCPServer
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from common import hypotheses
+from import_result import LIMIT, unique, validate
 from screen import ask, machine, screen
 from translations import check_submission
 
@@ -33,8 +34,8 @@ def cleanup(db):
     db.execute("DELETE FROM items WHERE state='declined' AND declined <= ?", (time.time()-90*DAY,))
     db.execute('DELETE FROM hits WHERE stamp <= ?', (time.time()-3600,))
 
-def waiting(db):
-    return db.execute("SELECT count(*) FROM items WHERE kind='submission' AND state IN ('received','waiting','question')").fetchone()[0]
+def waiting(db, kind='submission'):
+    return db.execute("SELECT count(*) FROM items WHERE kind=? AND state IN ('received','waiting','question')", (kind,)).fetchone()[0]
 
 def verify(secret, token):
     if not secret: return os.getenv('INTAKE_TEST') == '1'
@@ -83,8 +84,13 @@ class Intake(ThreadingHTTPServer):
                 CREATE TABLE IF NOT EXISTS items(
                     id TEXT PRIMARY KEY, kind TEXT, body TEXT, state TEXT, author TEXT,
                     report TEXT, note TEXT, replied INTEGER DEFAULT 0, declined REAL);
-                CREATE UNIQUE INDEX IF NOT EXISTS open_author ON items(author)
-                    WHERE state NOT IN ('public','declined');
+                -- Replace the live queue's cross-kind constraint in this transaction.
+                DROP INDEX IF EXISTS open_author;
+                CREATE UNIQUE INDEX IF NOT EXISTS open_submission ON items(author)
+                    WHERE kind='submission' AND state NOT IN ('public','declined');
+                CREATE UNIQUE INDEX IF NOT EXISTS open_result ON items(
+                    author, json_extract(body,'$.hypothesis'), json_extract(body,'$.result.test'))
+                    WHERE kind='result' AND state NOT IN ('public','declined');
                 CREATE TABLE IF NOT EXISTS hits(address BLOB, stamp REAL);
                 CREATE INDEX IF NOT EXISTS expiry ON hits(stamp);
                 CREATE INDEX IF NOT EXISTS by_address ON hits(address);
@@ -196,18 +202,19 @@ class Handler(BaseHTTPRequestHandler):
             return 400, 'length required'
         length = self.headers['Content-Length']
         if not re.fullmatch('[0-9]+', length): return 400, 'invalid length'
-        if len(length) > 5 or int(length) > 20*1024: return 413, 'too large'
+        if len(length) > 5 or int(length) > LIMIT: return 413, 'too large'
         if self.headers.get_content_type() != 'application/json': return 415, 'JSON required'
         try:
             raw = self.rfile.read(int(length))
             if len(raw) != int(length): return 400, 'incomplete'
-            data = json.loads(raw.decode())
+            data = json.loads(raw.decode(), object_pairs_hook=unique if self.path == '/v1/results' else None)
             json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
         except (ValueError, RecursionError): return 400, 'invalid JSON'
         if not isinstance(data, dict): return 422, ['expected an object']
         if self.path == '/v1/translations': return self.translation(data)
         if match and match[2]: return self.submit(data.get('submission', data), match[1])
-        if self.path != '/v1/submissions': return 404, 'not found'
+        if self.path not in ('/v1/submissions', '/v1/results'): return 404, 'not found'
+        kind = 'result' if self.path == '/v1/results' else 'submission'
         if not enabled: return 503, 'closed'
         if data.get('website'): return 202, {'id': secrets.token_urlsafe(16)}
         address = self.client_address[0]
@@ -217,10 +224,27 @@ class Handler(BaseHTTPRequestHandler):
             db.execute('DELETE FROM hits WHERE stamp <= ?', (time.time()-3600,))
             if db.execute('SELECT count(*) FROM hits WHERE address=?', (digest,)).fetchone()[0] >= 3:
                 return 429, 'try later'
-            if waiting(db) > 8: return 503, 'closed'
+            if waiting(db, kind) > 8: return 503, 'closed'
             db.execute('INSERT INTO hits VALUES (?,?)', (digest, time.time()))
         if not verify(secret, data.get('human')): return 403, 'human check failed'
+        if kind == 'result': return self.result(data)
         return self.submit(data.get('submission'))
+
+    def result(self, data):
+        data.pop('human', None)
+        if data.pop('website', '') != '': return 422, ['invalid website']
+        try: validate(data, self.server.H)
+        except ValueError: return 422, ['invalid rerun']
+        key = secrets.token_urlsafe(16)
+        author = data['result']['runner']['human'].casefold()
+        with database(self.server.path, True) as db:
+            if waiting(db, 'result') > 8: return 503, 'closed'
+            try:
+                db.execute("INSERT INTO items(id,kind,body,state,author) VALUES (?,'result',?,'waiting',?)",
+                           (key, json.dumps(data), author))
+            except sqlite3.IntegrityError: return 409, 'open result for this test'
+        notify(key, 'result')
+        return 202, {'id': key}
 
     def submit(self, s, reply=None):
         bad = machine(s, [h['title'] for h in self.server.H.values()])
@@ -229,7 +253,7 @@ class Handler(BaseHTTPRequestHandler):
         if reply:
             with database(self.server.path, True) as db:
                 changed = db.execute("""UPDATE items SET body=?, state='waiting', replied=1, note=NULL
-                    WHERE id=? AND author=? AND state='question' AND replied=0""", (json.dumps(s), reply, author))
+                    WHERE id=? AND kind='submission' AND author=? AND state='question' AND replied=0""", (json.dumps(s), reply, author))
             if not changed.rowcount: return 409, 'reply unavailable'
             notify(reply, 'submission')
             return 202, {'state': 'waiting'}

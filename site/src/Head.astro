@@ -1,0 +1,10 @@
+---
+import Head from '@astrojs/starlight/components/Head.astro';
+const route = Astro.locals.starlightRoute;
+// Only the localized routes have counterparts; the shared 404 does not.
+if (!Astro.params.lang) route.head = route.head.filter(tag => !tag.attrs?.hreflang);
+const image = new URL('/preview.png', Astro.site).href;
+---
+<Head/>
+<meta property="og:image" content={image}/>
+<meta name="twitter:image" content={image}/>

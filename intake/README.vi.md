@@ -25,6 +25,12 @@ docker compose exec -T intake python intake/admin.py export ID > "$HOME/ID.json"
 
 Thay vì duyệt, có thể dùng cùng phần đầu lệnh với `ask ID "câu hỏi"` (tác giả trả lời một lần) hoặc `decline ID "lý do"`. Không ghi tên vào lời nhắn. Chép riêng tệp JSON đã duyệt về máy mình, tạo bản nháp, kiểm tra và duyệt thay đổi trong kho mã như thường lệ. Khi bài đã công khai mới chạy `docker compose exec intake python intake/admin.py published ID`. Lệnh chỉ ghi nhận trạng thái, không đăng bài.
 
+### Kết quả chạy lại
+
+Sao lưu trước khi cập nhật. Khi khởi động, máy chủ tự thay chỉ mục cũ và giữ các bài đã nhận. `POST /v1/results` nhận `{hypothesis, result, human, website}` (mã giả thuyết, đối tượng JSON, mã Turnstile, ô bẫy để trống). Dùng chung giới hạn theo giờ nhưng hàng chờ riêng, đóng khi quá tám kết quả chờ duyệt. Mỗi tên chỉ được gửi một kết quả cho mỗi cặp giả thuyết/phép thử đến khi bị từ chối hoặc đã công khai. Không qua AI, không có lượt trả lời.
+
+Dùng các lệnh trên. Xem `show` để so với các lần chạy hiện hành, tự kiểm tra tính độc lập, phần AI hỗ trợ và phép kiểm chuẩn. Không giấu kết quả chỉ vì số khác nhau. Từ chối kèm lý do hoặc duyệt rồi xuất tệp. Trên máy mình, ở thư mục gốc, chạy `python tools/import_result.py ID.json` một lần rồi `python tools/check.py --base HEAD`. Công cụ kiểm tra lại và dùng hàm ghi của run.py, không ghi đè. Xem thay đổi trước khi công khai, sau đó đánh dấu `published ID`. Dựng lại intake khi đăng ký hoặc kết quả trong kho thay đổi.
+
 ## Bảo trì
 
 Dừng nhận bài khi sao lưu toàn bộ vùng dữ liệu. Giữ kín bản sao và xoá các bản quá hạn.

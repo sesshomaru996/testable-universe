@@ -1,6 +1,19 @@
 """Local only: list | show ID | approve ID | ask ID TEXT | decline ID TEXT | published ID | export ID"""
 import json, sys
 from server import database, location
+from common import hypotheses
+from check import runs, sane
+from import_result import validate
+
+def compare(body):
+    try: h, t = validate(body, hypotheses())
+    except ValueError: return print('No longer valid for the current registration')
+    r = body['result']
+    values = [old['value'] for old in runs(h, t) if old['version'] == h['version']]
+    within = all(abs(v - r['value']) <= t['tolerance'] for v in values)
+    print('value:', r['value'], 'recorded:', values, 'tolerance:', t['tolerance'],
+          'within tolerance:', ('yes' if within else 'no') if values else 'unknown',
+          'sanity:', 'ok' if sane(r, t) else 'FAILED')
 
 def visible(value):
     return ''.join(c if c.isprintable() else ascii(c)[1:-1] for c in str(value))
@@ -20,7 +33,9 @@ def main(args):
         state = r['state']
         if cmd == 'show':
             print(r['kind'], state, '(untrusted text)')
-            for k, v in json.loads(r['body']).items(): print(visible(k)+':', visible(v))
+            body = json.loads(r['body'])
+            for k, v in body.items(): print(visible(k)+':', visible(v))
+            if r['kind'] == 'result': compare(body)
             if r['report']:
                 print('AI (untrusted; before reply)' if r['replied'] else 'AI (untrusted)')
                 for k, v in json.loads(r['report']).items(): print(k+':', visible(v))
@@ -33,7 +48,7 @@ def main(args):
             db.execute("UPDATE items SET state='approved' WHERE id=?", (key,))
         elif cmd == 'decline' and state in ('waiting','question','approved') and rest[1].strip():
             db.execute("UPDATE items SET state='declined', note=?, declined=strftime('%s','now') WHERE id=?", (rest[1], key))
-        elif cmd == 'ask' and state in ('waiting','question') and r['author'] and not r['replied'] and rest[1].strip():
+        elif cmd == 'ask' and state in ('waiting','question') and r['kind'] == 'submission' and not r['replied'] and rest[1].strip():
             db.execute("UPDATE items SET state='question', note=? WHERE id=?", (rest[1], key))
         else: sys.exit('Action not available')
 

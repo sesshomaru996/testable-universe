@@ -1,6 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { article, localize, languages, project } from '../../data.js';
+import { article, localize, languages, project, facts } from '../../data.js';
 import Contents from '../../Contents.astro';
 import Catalogue from '../../Catalogue.astro';
 import Facts from '../../Facts.astro';
@@ -40,8 +40,17 @@ const rerun = path==='rerun' && fromMarkdown(rerunText.split(/^---\r?$/m)[lang==
 const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);
 const title = rerun ? toString(rerun[0]) : path==='rules' ? heading.trim().slice(2) :
   h?.page.title ?? (path ? ctx.ui['nav.'+(path==='hypotheses' ? 'catalogue' : path)] : project.name[lang]);
+const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.missing']) :
+  blocks ? toString(blocks[0]) : rerun ? toString(rerun[1]) : {
+    rules: sections[0]?.split(/^\d+\. /m)[1]?.trim().replace(/\s+/g, ' '),
+    hypotheses: ctx.ui.browse + ': ' + project.tagline[lang],
+    facts: title + ': ' + facts.slice(0, 2).map(f => f.what[lang]).join('; '),
+    tests: title + '. ' + ctx.ui.instructions,
+    submit: ctx.ui.process + ' ' + ctx.ui.steps[0],
+    translate: ctx.ui.contribute + '. ' + ctx.ui.pr,
+  }[path] || project.tagline[lang];
 ---
-<StarlightPage hasSidebar={false} frontmatter={{ title, description: h?.summary || project.tagline[lang], template:'splash' }}>
+<StarlightPage hasSidebar={false} frontmatter={{ title, description, template:'splash' }}>
   {blocks ? <article class="reading prose">
     {vi && <small>{ctx.ui['translation.unchecked']}</small>}
     <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
