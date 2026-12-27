@@ -27,7 +27,7 @@ Creating a repository or an account, pushing, making anything public, deploying,
     python tools/translations.py status      state of each language
     python tools/translations.py check       the language contract
     python tools/screen.py FILE.json         sort a submission
-    python tools/test_tools.py               30 tests of the tools; run after every change to them
+    python tools/test_tools.py               46 tests of the tools; run after every change to them
 Needs Python 3.9 or newer with PyYAML, and Node. Git for history. On Windows `python` may be `py`.
 
 ## Now: phase 0, one full pass

@@ -42,19 +42,19 @@ def export():
                 languages={c: langs[c]['name'] for c in ('en', 'vi')},
                 translations={c: l['name'] for c, l in langs.items() if l['role'] != 'source'},
                 ui={c: json.loads(read(ROOT / f'i18n/{c}/ui.json')) for c in ('en', 'vi')},
-                items=[record(h, items, langs) for h in items.values()])
+                items=[record(h, items, langs) for h in items.values() if h['stage'] != 'draft'])
 
 
 def self_check(data):
     original = hypotheses()
-    assert data['items'] and len(data['items']) == len(original)
+    assert {i['id'] for i in data['items']} == {k for k, h in original.items() if h['stage'] != 'draft'}
     for item in data['items']:
         h = original[item['id']]
         assert item['model'] == check.model_label(h)
         assert not CALL.search(dump(item['pages']))
         assert [(t['verdict'], t['runs']) for t in item['tests']] == [
             (check.verdict(h, t), check.runs(h, t)) for t in h['tests']]
-    print('Export OK:', len(original))
+    print('Export OK:', len(data['items']))
 
     h = original['H-0001']
     expected = float(re.search(r'([\d.]+) Gyr', h['claim']['consequence'])[1])

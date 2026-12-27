@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Reads every hypothesis, computes every label, and fails on a broken rule.
    python tools/check.py            check everything
+   python tools/check.py --base HEAD   also protect registrations and results in HEAD
    python tools/check.py --lock H-0001   print the lock line for a hypothesis being registered"""
-import json, re, sys
+import argparse, json, math, re, subprocess, sys, yaml
 from common import ROOT, TYPED, fingerprint, hypotheses, load, page
 
 NEED = ['id', 'version', 'rules', 'stage', 'title', 'topic', 'level', 'author', 'claim', 'baseline', 'links', 'tests']
@@ -21,15 +22,34 @@ def lock_of(h):
     body = json.dumps([h['version'], h['claim'], h['baseline'], tests], sort_keys=True, ensure_ascii=False, default=str)
     return f"{h['version']}:{fingerprint(body)}"
 
-def runs(h, t):
-    every = (json.loads(p.read_text(encoding='utf-8')) for p in sorted((h['dir'] / 'results').glob('*.json')))
-    return [r for r in every if r['test'] == t['id']]
+def finite(v):
+    try: return type(v) in (int, float) and math.isfinite(v)
+    except OverflowError: return False
+
+def results(h, err=None):
+    ids = [t.get('id') for t in h['tests']]
+    for p in sorted((h['dir'] / 'results').glob('*.json')):
+        try:
+            r = json.loads(p.read_text(encoding='utf-8'))
+            if not isinstance(r, dict): raise ValueError('expected an object')
+            if r.get('test') not in ids: raise ValueError(f"unknown test {r.get('test')}")
+            if not r.get('version'): raise ValueError('no version')
+            for k in ('value', 'sanity'):
+                if not finite(r.get(k)): raise ValueError(f'expected finite {k}')
+            if not finite(r.get('gain_over_baseline', 0)): raise ValueError('expected finite gain_over_baseline')
+            yield r
+        except ValueError as e:
+            if err is not None: err.append(f"{h['id']} {p.name}: {e}")
+
+def runs(h, t): return [r for r in results(h) if r['test'] == t['id']]
+
+def sane(r, t): return abs(r['sanity'] - t['sanity']['published']) <= t['sanity']['error']
 
 def verdict(h, t):
     every = runs(h, t); now = [r for r in every if r['version'] == h['version']]
     if not every: return 'not run'
     if not now: return 'needs rerun'
-    if any(abs(r['sanity'] - t['sanity']['published']) > t['sanity']['error'] for r in now): return 'void: sanity check failed'
+    if not all(sane(r, t) for r in now): return 'void: sanity check failed'
     values = sorted(r['value'] for r in now)
     if values[-1] - values[0] > t['tolerance']: return 'void: runs disagree'
     middle = values[len(values) // 2]; gain = min(r.get('gain_over_baseline', 0) for r in now)
@@ -38,10 +58,26 @@ def verdict(h, t):
     if limit(t['refuted_if'])(middle): return 'refuted'
     return 'compatible, not proven' if limit(t['compatible_if'])(middle) else 'undecided'
 
+def human(r):
+    runner = r.get('runner'); name = runner.get('human') if isinstance(runner, dict) else None
+    return name.strip().casefold() if isinstance(name, str) else ''
+
 def model_label(h):
-    every = [r for t in h['tests'] for r in runs(h, t)]; others = [r for r in every if r['independent_of_author']]
-    if any(r.get('rewritten') for r in others): return 'M3 rewritten by someone else'
-    return 'M2 rerun by someone else' if others else 'M1 runs, author only' if every else 'M0 no runs'
+    label = 0; authors = {h['author']['human'].strip().casefold()}
+    if (h['id'], h['version']) == ('H-0001', '1.0.0'): authors.add('@owner')  # original runner name
+    for t in h['tests']:
+        now = [r for r in runs(h, t) if r['version'] == h['version'] and sane(r, t)]
+        own = [r['value'] for r in now if human(r) in authors]
+        if not own: continue
+        label = max(label, 1)
+        for r in now:
+            if r.get('independent_of_author') is not True or not human(r) or human(r) in authors: continue
+            if any(abs(r['value'] - v) > t['tolerance'] for v in own): continue
+            code = r.get('code')
+            if r.get('rewritten') is True and isinstance(code, str) and code.split() and code.split() != t['run'].split():
+                return 'M3 rewritten by someone else'
+            label = 2
+    return ('M0 no runs', 'M1 runs, author only', 'M2 rerun by someone else')[label]
 
 def base_changed(h, H, seen=()):
     if h['id'] in seen: return ['circular links']
@@ -54,6 +90,32 @@ def base_changed(h, H, seen=()):
             out += base_changed(base, H, seen + (h['id'],))
     return out
 
+def version(h):
+    v = str(h.get('version'))
+    if re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', v): return tuple(map(int, v.split('.')))
+
+def history(H, base):
+    def git(*args): return subprocess.check_output(['git', *args], cwd=ROOT)
+    if not base or base.startswith('-'): sys.exit('invalid --base ref')
+    err = []
+    for path in git('ls-tree', '-rz', '--name-only', base, '--', 'hypotheses').decode().split('\0'):
+        if re.fullmatch(r'hypotheses/[^/]+/results/[^/]+\.json', path):
+            p = ROOT / path
+            if not p.is_file() or p.read_bytes() != git('show', f'{base}:{path}'): err.append(f'{path}: result changed or deleted')
+        elif re.fullmatch(r'hypotheses/[^/]+/hypothesis\.yml', path):
+            old = yaml.safe_load(git('show', f'{base}:{path}'))
+            if old['stage'] == 'draft': continue
+            i = old['id']; h = H.get(i)
+            if not h: err.append(f'{i}: registered hypothesis disappeared'); continue
+            if h.get('stage') == 'draft': err.append(f'{i}: went back to draft')
+            current, previous = version(h), version(old)
+            if not current: continue
+            if current < previous: err.append(f'{i}: version went down')
+            if current == previous:
+                if h.get('registered_on') != old.get('registered_on'): err.append(f'{i}: registered_on changed')
+                if all(k in h for k in NEED) and lock_of(h) != lock_of(old): err.append(f'{i}: registered content changed without a new version')
+    return err
+
 def problems(H, root=ROOT):
     err = []; cat = load(root / 'catalogue/catalogue.yml')
     topics, levels = {t['id'] for t in cat['topics']}, {l['id'] for l in cat['levels']}
@@ -62,6 +124,13 @@ def problems(H, root=ROOT):
         missing = [k for k in NEED if k not in h]
         for t in h.get('tests') or []: missing += [f"{t.get('id')}.{k}" for k in TEST_NEED if k not in t]
         if missing: err.append(f"{n}: missing {', '.join(missing)}"); continue
+        if h['stage'] not in ('draft', 'registered', 'closed'): err.append(f'{n}: unknown stage')
+        if not version(h): err.append(f'{n}: version must be x.y.z')
+        ids = [t['id'] for t in h['tests']]
+        for i in ids:
+            if not re.fullmatch(r'T[0-9]', str(i)): err.append(f'{n}: invalid test id {i}')
+            if ids.count(i) > 1: err.append(f'{n}: duplicate test id {i}')
+        list(results(h, err))
         if not h['dir'].name.startswith(n + '-'): err.append(f'{n}: folder name must start with {n}-')
         if h['topic'] not in topics: err.append(f"{n}: topic {h['topic']} is not in catalogue.yml")
         if h['level'] not in levels: err.append(f"{n}: level {h['level']} is not in catalogue.yml")
@@ -78,9 +147,14 @@ def problems(H, root=ROOT):
     return err
 
 if __name__ == '__main__':
-    H = hypotheses()
-    if sys.argv[1:2] == ['--lock']: print(f'lock: "{lock_of(H[sys.argv[2]])}"'); sys.exit()
+    a = argparse.ArgumentParser(); a.add_argument('--base'); a.add_argument('--lock'); a = a.parse_args()
+    try: H = hypotheses()
+    except ValueError as e: sys.exit(str(e))
+    if a.lock: print(f'lock: "{lock_of(H[a.lock])}"'); sys.exit()
     err = problems(H)
+    if a.base is not None:
+        try: err += history(H, a.base)
+        except subprocess.CalledProcessError: sys.exit(f'cannot read base {a.base}')
     if not any('missing' in e for e in err):
         for h in H.values():
             print(f"\n{h['id']}@{h['version']}  {h['title']}\n  model: {model_label(h)}")

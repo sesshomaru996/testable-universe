@@ -11,7 +11,8 @@ FIELDS = {'title': 120, 'idea': 3000, 'number': 600, 'wrong_if': 600, 'prior_wor
 REQUIRED = {'title', 'idea', 'wrong_if', 'author', 'language'}
 KINDS = {'hidden_instructions', 'abuse', 'invented', 'no_number', 'no_wrong_if', 'already_open', 'unclear'}
 HIDDEN = re.compile('[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\U000e0000-\U000e007f]|[\x00-\x08\x0b\x0c\x0e-\x1f]')
-RISKY = [('html', re.compile(r'<\s*/?\s*[a-zA-Z!]')), ('script link', re.compile(r'\b(javascript|data|file|vbscript):', re.I)),
+RISKY = [('html', re.compile(r'<!--|<!doctype\b|</?(?:[a-z][\w:-]+|[abipqsu])(?:[\s/][^<>]*)?>', re.I)),
+         ('script link', re.compile(r'\b(?:(?:javascript|vbscript):|file://|data:(?:[^\s,]*;base64|[^\s,]*,))', re.I)),
          ('packed data', re.compile(r'[A-Za-z0-9+/=]{200,}'))]
 
 def machine(s, titles=()):

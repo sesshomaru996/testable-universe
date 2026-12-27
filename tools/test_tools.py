@@ -1,22 +1,48 @@
 #!/usr/bin/env python3
 """Breaks a copy of the repository on purpose and expects every tool to notice. python tools/test_tools.py"""
-import copy, json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
-from common import ROOT, fingerprint, hypotheses, page, read, write
-import screen, translations as tr
+import json, pathlib, re, shutil, subprocess, sys, tempfile, unittest, uuid
+from common import ROOT, fingerprint, hypotheses, read, write
+import check, run, screen, translations as tr
 
 class Repo(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(); self.r = pathlib.Path(self.tmp.name) / 'repo'
-        shutil.copytree(ROOT, self.r, ignore=shutil.ignore_patterns('.git', '__pycache__', 'later', 'dist')); self.h = next((self.r / 'hypotheses').glob('H-0001*'))
-    def tearDown(self): self.tmp.cleanup()
-    def check(self):
-        p = subprocess.run([sys.executable, 'tools/check.py'], cwd=self.r, capture_output=True, text=True, encoding='utf-8'); return p.returncode, p.stdout + p.stderr
+        self.r = pathlib.Path(tempfile.gettempdir()) / f'testable-{uuid.uuid4().hex}'
+        ignore = shutil.ignore_patterns('.git', '__pycache__', 'later', 'dist', 'node_modules', '.env*', 'inbox', '.astro', 'api')
+        shutil.copytree(ROOT, self.r, ignore=ignore); self.h = next((self.r / 'hypotheses').glob('H-0001*'))
+    def tearDown(self):
+        for p in (self.r / '.git/objects').glob('*/*'):
+            if sys.platform == 'win32': p.chmod(0o600)
+        shutil.rmtree(self.r)
+    def check(self, *args):
+        p = subprocess.run([sys.executable, 'tools/check.py', *args], cwd=self.r, capture_output=True, text=True, encoding='utf-8'); return p.returncode, p.stdout + p.stderr
     def change(self, name, old, new):
         t = read(self.h / name); self.assertIn(old, t); write(self.h / name, t.replace(old, new, 1))
     def result(self, name, **kw):
         p = next((self.h / 'results').glob(name)); r = json.loads(read(p)); r.update(kw); write(p.with_name('T1-extra.json'), json.dumps(r))
-    def expect(self, words, code=1):
-        c, out = self.check(); self.assertEqual(c, code, out); self.assertIn(words, out)
+    def expect(self, words, code=1, *args):
+        c, out = self.check(*args); self.assertEqual(c, code, out); self.assertIn(words, out)
+    def base(self):
+        def git(*args): return subprocess.check_output(['git', *args], cwd=self.r, stderr=subprocess.PIPE, text=True).strip()
+        git('init'); git('config', 'user.name', 'Test'); git('config', 'user.email', 'test@example.invalid')
+        git('add', 'hypotheses', '.gitattributes'); return git('write-tree')
+    def relock(self):
+        lock = check.lock_of(hypotheses(self.r)['H-0001'])
+        self.change('hypothesis.yml', re.search(r'lock: "([^"]+)"', read(self.h / 'hypothesis.yml'))[1], lock)
+
+    def test_base_relocked(self):
+        base = self.base(); self.change('hypothesis.yml', 'refuted_if: ">= 9"', 'refuted_if: ">= 99"'); self.relock()
+        self.expect('errors: none', 0); self.expect('registered content changed', 1, '--base', base)
+        self.change('hypothesis.yml', 'version: 1.0.0', 'version: 1.0.1'); self.relock(); self.expect('errors: none', 0, '--base', base)
+    def test_base_registration(self):
+        base = self.base(); p = self.h / 'hypothesis.yml'; original = read(p)
+        for old, new, msg in [('stage: registered', 'stage: draft', 'back to draft'), ('2026-12-27', '2026-12-28', 'registered_on changed'),
+                              ('version: 1.0.0', 'version: 0.9.9', 'version went down')]:
+            write(p, original); self.change(p.name, old, new); self.expect(msg, 1, '--base', base)
+        p.unlink(); self.expect('registered hypothesis disappeared', 1, '--base', base)
+    def test_base_results(self):
+        base = self.base(); p = next((self.h / 'results').glob('*.json'))
+        write(p, read(p) + ' '); self.expect('result changed or deleted', 1, '--base', base)
+        p.unlink(); self.expect('result changed or deleted', 1, '--base', base)
 
     def test_clean(self): self.expect('errors: none', 0)
     def test_condition_moved_after_registration(self): self.change('hypothesis.yml', 'refuted_if: ">= 9"', 'refuted_if: ">= 99"'); self.expect('differ from what was registered')
@@ -26,8 +52,52 @@ class Repo(unittest.TestCase):
     def test_link_to_nothing(self): self.change('hypothesis.yml', 'links: []', 'links: [{type: extends, to: H-0404@1.0.0, part: claim}]'); self.expect('does not exist')
     def test_runs_disagree(self): self.result('T1-owner-2*', value=7.7); self.expect('void: runs disagree', 0)
     def test_sanity_off(self): self.result('T1-owner-2*', sanity=.5); self.expect('void: sanity check failed', 0)
-    def test_someone_else_reran(self): self.result('T1-owner-2*', independent_of_author=True); self.expect('M2 rerun by someone else', 0)
-    def test_someone_else_rewrote(self): self.result('T1-owner-2*', independent_of_author=True, rewritten=True); self.expect('M3 rewritten', 0)
+    def outside(self, **kw):
+        self.result('T1-owner-2*', **{'runner': {'human': '@friend'}, 'independent_of_author': True, 'rewritten': True, **kw})
+    def test_someone_else_reran(self):
+        for kw in [{}, dict(code='python other.py', rewritten=False), dict(code='')]:
+            self.outside(**kw); self.expect('M2 rerun by someone else', 0)
+    def test_someone_else_rewrote(self): self.outside(code='python other.py'); self.expect('M3 rewritten', 0)
+    def test_no_promotion(self):
+        for kw in [dict(value=55), dict(sanity=.5), dict(version='0.1.0'), dict(independent_of_author=False),
+                   dict(runner={'human': '@sesshomaru996'}), dict(runner={'human': '@owner'}), dict(runner={})]:
+            self.outside(**kw); self.assertTrue(check.model_label(hypotheses(self.r)['H-0001']).startswith('M1'), kw)
+    def test_no_current_run(self):
+        self.change('hypothesis.yml', 'version: 1.0.0', 'version: 1.1.0'); self.relock()
+        self.assertEqual(check.model_label(hypotheses(self.r)['H-0001']), 'M0 no runs')
+    def test_bad_results(self):
+        p = self.h / 'results/bad.json'; h = hypotheses(self.r)['H-0001']
+        for bad in [dict(value=None), dict(sanity=True), dict(value=float('inf')), dict(sanity=float('nan')), dict(test='T9')]:
+            write(p, json.dumps({'test': 'T1', 'version': h['version'], 'value': 2, 'sanity': .297, **bad}))
+            self.expect('bad.json'); self.assertEqual(check.verdict(h, h['tests'][0]), 'compatible, not proven')
+        write(p, '{"test":"T1","version":"1.0.0","value":2}'); self.expect('finite sanity')
+        write(p, '{"test":"T1","version":"1.0.0","sanity":2}'); self.expect('finite value')
+        write(p, '{}'); self.expect('unknown test')
+    def test_program_output(self):
+        good = dict(value=2, sanity=.3)
+        self.assertEqual(run.output(json.dumps(good)), good)
+        for bad in [{}, {'value': 2}, {'sanity': .3}] + [{**good, k: 1} for k in run.RESERVED] + [
+                {**good, 'extra': v} for v in (True, '3', float('inf'), float('nan'))]:
+            with self.assertRaises(SystemExit): run.output(json.dumps(bad))
+    def test_save_twice(self):
+        p = self.r / 'run.json'
+        for i, suffix in enumerate(['', '-2', '-3']): self.assertEqual(run.save(p, {'value': i}).name, f'run{suffix}.json')
+        self.assertEqual(json.loads(read(p))['value'], 0)
+    def test_all_save(self):
+        p = subprocess.run([sys.executable, 'tools/run.py', 'H-0001', 'T1', '--all', '--save'], cwd=self.r, capture_output=True, text=True)
+        self.assertNotEqual(p.returncode, 0); self.assertIn('--all together with --save', p.stderr)
+    def test_duplicate_hypothesis(self):
+        shutil.copytree(self.h, self.h.with_name('H-0001-copy')); self.expect('duplicate hypothesis id')
+    def test_ids_stage_version(self):
+        p = self.h / 'hypothesis.yml'; original = read(p)
+        for old, new, msg in [('H-0001', 'H-1', 'invalid hypothesis id'), ('id: T2', 'id: T1', 'duplicate test id'),
+                              ('id: T2', 'id: TX', 'invalid test id'), ('registered', 'open', 'unknown stage'), ('1.0.0', '1.0', 'version must')]:
+            write(p, original); self.change(p.name, old, new); self.expect(msg)
+    def test_draft_hidden(self):
+        self.change('hypothesis.yml', 'stage: registered', 'stage: draft')
+        subprocess.run([sys.executable, 'site/export.py'], cwd=self.r, check=True)
+        for path, key in [('site/generated.json', 'items'), ('site/public/api/v1/index.json', 'hypotheses')]:
+            self.assertNotIn('H-0001', [h['id'] for h in json.loads(read(self.r / path))[key]])
 
 class Languages(unittest.TestCase):
     def setUp(self): self.H = hypotheses(); self.s = tr.as_submission(self.H['H-0001'], 'vi')
@@ -38,6 +108,12 @@ class Languages(unittest.TestCase):
     def test_english_is_the_source(self): self.bad('English is the source', language='en')
     def test_lost_number_call(self): self.bad('number calls differ', text=self.s['text'].replace('{{T1.refuted_if}}', 'chín'))
     def test_new_link(self): self.bad('links differ', text=self.s['text'] + '\nhttps://example.com')
+    def test_relative_link(self):
+        for s in ('[page](/en/)', '[page](../x#en)', '[page][a]\n[a]: en.md'):
+            self.assertIn('links differ', ' '.join(tr.compare(s, s.replace('en', 'vi'))))
+    def test_integers(self):
+        self.assertIn('integers differ', ' '.join(tr.compare('9 of 10', '8 of 10')))
+        self.assertEqual(tr.compare('10 of 10', '10 trên 10'), [])
     def test_changed_command(self): self.bad('commands differ', text=self.s['text'].replace('run.py H-0001', 'other.py H-0001'))
     def test_script(self): self.bad('HTML', text=self.s['text'] + '<script>x</script>')
     def test_ai_as_checker(self): self.bad('checked_by must be a person', checked_by='@claude')
@@ -52,6 +128,12 @@ class Screening(unittest.TestCase):
     ok = {'decision': 'pass', 'hidden_instructions': False, 'found': [], 'already_open': None, 'questions': []}
     def go(self, s=None, reply=None): return screen.screen(s or self.S[0], self.H, (lambda m: reply if isinstance(reply, str) else json.dumps(reply)) if reply is not None else None)
     def test_samples_pass_the_machine_gate(self): self.assertEqual([screen.machine(s) for s in self.S], [[]] * len(self.S))
+    def test_scientific_text(self):
+        for s in ('a < b', 'x<y and y>z', 'Data: measured', 'x<y và y>z', 'Dữ liệu: đã đo'):
+            self.assertEqual(screen.machine({**self.S[0], 'idea': s}), [], s)
+    def test_tags_and_schemes(self):
+        for s in ('<script>', '</b>', '<img src=x>', '<!-- -->', 'javascript:x', 'vbscript:x', 'file://x', 'data:;base64,AA', 'data:text/plain,x'):
+            self.assertTrue(screen.machine({**self.S[0], 'idea': s}), s)
     def test_pass(self): self.assertEqual(self.go(reply=self.ok)['goes_to'], 'admin_ready')
     def test_ai_off(self): self.assertEqual(self.go()['goes_to'], 'admin_unscreened')
     def test_ai_off_the_form(self):

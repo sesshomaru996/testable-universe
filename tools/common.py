@@ -23,7 +23,10 @@ def page(path):
 def hypotheses(root=ROOT):
     out = {}
     for f in sorted((root / 'hypotheses').glob('*/hypothesis.yml')):
-        h = load(f); h['dir'] = f.parent; out[h.get('id')] = h
+        h = load(f); h['dir'] = f.parent; i = h.get('id')
+        if not isinstance(i, str) or not re.fullmatch(r'H-[0-9]{4}', i): raise ValueError(f'{f}: invalid hypothesis id {i}')
+        if i in out: raise ValueError(f'{i}: duplicate hypothesis id')
+        out[i] = h
     return out
 
 def languages(root=ROOT): return {p.stem: load(p) for p in sorted((root / 'languages').glob('*.yml'))}

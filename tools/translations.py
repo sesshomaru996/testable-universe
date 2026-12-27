@@ -13,12 +13,17 @@ LINK = re.compile(r'https?://[^\s)>\]]+'); HEAD = re.compile(r'^#{1,4} ', re.M);
 CODE = re.compile(r'`[^`]+`'); HTML = re.compile(r'<\s*/?\s*[a-zA-Z!]'); HIDDEN = re.compile('[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]')
 SLOT = re.compile(r'\{[a-z]+\}'); AI = re.compile(r'\b(ai|claude|gpt|gemini|copilot|llama|bot|deepl)\b', re.I)
 
+DEST = re.compile(r'(?:\]\(\s*|^ {0,3}\[[^\]\n]+\]:\s*)(<[^>\n]*>|(?:\\.|[^\s()\\]|\([^()]*\))*)', re.M)
+INTEGER = re.compile(r'\b\d+\b')
+
 def compare(source, text):
     """Everything a machine can say about a translation without knowing the language."""
     err = []
-    for name, rule in (('number calls', CALL), ('links', LINK), ('commands', CODE)):
+    for name, rule in (('number calls', CALL), ('links', LINK), ('links', DEST), ('commands', CODE)):
         a, b = sorted(rule.findall(source)), sorted(rule.findall(text))
         if a != b: err.append(f'{name} differ: expected {a}, got {b}')
+    def integers(s): return sorted(INTEGER.findall(CALL.sub(' ', CODE.sub(' ', s))))
+    if integers(source) != integers(text): err.append('standalone integers differ')
     if len(HEAD.findall(source)) != len(HEAD.findall(text)): err.append('the number of headings differs')
     if len(BOLD.findall(source)) != len(BOLD.findall(text)): err.append('the number of bold labels differs')
     if TYPED.findall(CODE.sub('', text)): err.append(f'numbers typed in the text: {TYPED.findall(CODE.sub("", text))}')
@@ -77,6 +82,7 @@ def filled(h, text): return CALL.sub(lambda m: call(h, m.group(1)), text)
 
 def api(out, root=ROOT):
     out = pathlib.Path(out) / 'api/v1'; H = hypotheses(root); L = languages(root); others = [c for c, l in L.items() if l['role'] != 'source']
+    H = {i: h for i, h in H.items() if h['stage'] != 'draft'}
     cards = []
     for h in H.values():
         titles = {c: page(h['dir'] / f'index.{c}.md')[1].strip().splitlines()[0].lstrip('# ') for c in L if (h['dir'] / f'index.{c}.md').exists()}
