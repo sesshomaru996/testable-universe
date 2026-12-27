@@ -4,9 +4,19 @@ This takes a computer with Windows 10 or 11, an internet connection and about 30
 
 1. **Python.** Get it from <https://www.python.org/downloads/> and run the installer. Say yes to what it offers.
 2. **Node.js.** Get the LTS installer for Windows from <https://nodejs.org/en/download> and keep the default choices.
-3. **The files.** Get the zip file: the one you were sent, or <https://github.com/sesshomaru996/testable-universe/archive/refs/heads/main.zip>. Right-click it, choose *Extract All*, and open the new folder. You should see `tools` and `hypotheses` in it.
+3. **The files.** Get the zip file: the one you were sent, or <https://github.com/sesshomaru996/testable-universe/archive/refs/heads/main.zip>. Right-click it, choose *Extract All*, and open the new folder. If there is only one folder inside, open that one too, until you see `tools` and `hypotheses`.
 4. **PowerShell.** Click the address bar of that folder, type `powershell` and press Enter.
-5. Run these two commands, one at a time. If Python asks to install a runtime, answer yes.
+5. Check the two programs. Each command should print a version number. If Python asks to install a runtime, answer yes. If Windows says it does not recognize `py` or `node`, close PowerShell and do step 4 again. If it still does, run that installer again.
+
+```powershell
+py --version
+```
+
+```powershell
+node --version
+```
+
+6. Run these two commands, one at a time.
 
 ```powershell
 py -m pip install pyyaml
@@ -28,9 +38,19 @@ Bạn cần một máy Windows 10 hoặc 11, có mạng, và khoảng 30 phút t
 
 1. **Python.** Tải ở <https://www.python.org/downloads/> rồi chạy tệp cài. Nó hỏi gì thì đồng ý.
 2. **Node.js.** Tải bản cài LTS cho Windows ở <https://nodejs.org/en/download>, giữ các lựa chọn mặc định.
-3. **Tệp của dự án.** Lấy tệp zip: tệp bạn được gửi, hoặc tải ở <https://github.com/sesshomaru996/testable-universe/archive/refs/heads/main.zip>. Bấm chuột phải vào nó, chọn *Extract All*, rồi mở thư mục mới. Trong đó phải thấy `tools` và `hypotheses`.
+3. **Tệp của dự án.** Lấy tệp zip: tệp bạn được gửi, hoặc tải ở <https://github.com/sesshomaru996/testable-universe/archive/refs/heads/main.zip>. Bấm chuột phải vào nó, chọn *Extract All*, rồi mở thư mục mới. Nếu bên trong chỉ có một thư mục thì mở tiếp, tới khi thấy `tools` và `hypotheses`.
 4. **PowerShell.** Bấm vào thanh địa chỉ của thư mục đó, gõ `powershell` rồi Enter.
-5. Chạy hai lệnh dưới đây, từng lệnh một. Python hỏi có cài bản chạy không thì đồng ý.
+5. Kiểm hai chương trình. Mỗi lệnh phải in ra một số phiên bản. Python hỏi có cài bản chạy không thì đồng ý. Nếu Windows báo không nhận ra `py` hoặc `node`, đóng PowerShell rồi làm lại bước 4. Vẫn vậy thì chạy lại tệp cài của chương trình đó.
+
+```powershell
+py --version
+```
+
+```powershell
+node --version
+```
+
+6. Chạy hai lệnh dưới đây, từng lệnh một.
 
 ```powershell
 py -m pip install pyyaml
