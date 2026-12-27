@@ -3,7 +3,7 @@ lang: vi
 source: index.en.md
 source_hash: "5ad9b7f35dac"
 translated_by: {human: "@sesshomaru996", ai: "Claude"}
-checked_by: none
+checked_by: "@sesshomaru996"
 ---
 # Có phải một chiều không gian đã trở thành thời gian?
 

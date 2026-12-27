@@ -3,7 +3,7 @@ lang: vi
 source: index.en.md
 source_hash: "b0dcc9f11d0d"
 translated_by: {human: "@sesshomaru996", ai: "Claude"}
-checked_by: none
+checked_by: "@sesshomaru996"
 ---
 # Chuỗi biết tự sao chép có thể tự xuất hiện không?
 

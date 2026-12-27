@@ -3,7 +3,7 @@ lang: vi
 source: index.en.md
 source_hash: "fdadc99a843c"
 translated_by: {human: "@sesshomaru996", ai: "Claude"}
-checked_by: none
+checked_by: "@sesshomaru996"
 ---
 # Năng lượng tối yếu dần khi vũ trụ lớn lên
 
