@@ -5,6 +5,8 @@ import { toString } from 'mdast-util-to-string';
 export const { project, catalogue, languages, translations, facts } = data;
 const extra = {
   en: {
+    'short.tests':'Tests',
+    'nav.about':'About', 'nav.guide':'Guide', 'nav.contact':'Contact', 'nav.rerun':'Rerun a test',
     noMatch: 'No matches for these filters', copyFailed: 'Copy failed. Copy the selected command manually.',
     contribute: 'Help translate a page', closed: 'New hypothesis submissions are not open yet.',
     statistic: 'Test statistic', modelOnly: 'Model only', single: '1 hypothesis',
@@ -21,8 +23,8 @@ const extra = {
     process: 'What happens to a submission?',
     steps: [
       'Send text only, without files or code. It goes into a private queue. Automated checks catch missing fields and other errors.',
-      'AI sorts the queue and may ask questions. It cannot approve or publish anything.',
-      'An administrator reads the submission, including anything the AI flagged, and can approve it, ask questions or explain why it was declined.',
+      'AI screening is currently off.',
+      'The project owner reads every submission and can approve it, ask questions or explain why it was declined.',
       'After approval, an administrator adds it to the public repository. The page goes live after the usual checks. Approval means the format is right, not that the idea is true.',
     ],
     status: 'Translation status', pr: 'Send a translation now by pull request',
@@ -40,6 +42,8 @@ const extra = {
     send: 'Sending via POST /v1/translations is not open yet. When it opens, use templates/translation.json with the same source_hash. Both routes use the same checks and review.',
   },
   vi: {
+    'short.catalogue':'Giả thuyết', 'short.tests':'Phép thử',
+    'nav.about':'Giới thiệu', 'nav.guide':'Hướng dẫn', 'nav.contact':'Liên hệ', 'nav.rerun':'Chạy lại phép thử',
     noMatch: 'Không có kết quả khớp với bộ lọc', copyFailed: 'Không sao chép được. Hãy tự sao chép lệnh đã chọn.',
     contribute: 'Giúp dịch một trang', closed: 'Chưa mở nhận giả thuyết mới.',
     statistic: 'Giá trị thống kê', modelOnly: 'Chỉ trong mô hình',
@@ -56,8 +60,8 @@ const extra = {
     process: 'Bài gửi được xử lý thế nào?',
     steps: [
       'Chỉ gửi văn bản, không kèm tệp hay mã. Bài vào hàng chờ riêng tư. Máy kiểm tra xem bài có thiếu mục hay mắc lỗi khác không.',
-      'AI phân loại bài và có thể đặt câu hỏi. AI không được duyệt hay công khai bài.',
-      'Quản trị viên đọc bài, kể cả những chỗ AI đánh dấu, rồi duyệt, hỏi thêm hoặc từ chối và nêu lý do.',
+      'Hiện dự án không dùng AI để sàng lọc bài.',
+      'Chủ dự án đọc từng bài rồi duyệt, hỏi thêm hoặc từ chối và nêu lý do.',
       'Sau khi duyệt, quản trị viên đưa bài vào kho công khai. Trang lên mạng sau khi qua các kiểm tra như thường lệ. Được duyệt chỉ có nghĩa là đúng mẫu, không có nghĩa là giả thuyết đúng.',
     ],
     own: 'Hoặc tự làm trọn vẹn rồi gửi pull request',
@@ -84,7 +88,7 @@ function resultKey(verdict) {
 }
 
 // CommonMark sees pipe tables as paragraphs. Keep inline markdown in each cell.
-function article(body) {
+export function article(body) {
   return fromMarkdown(body).children.map((node,i) => {
     if (node.type === 'heading') return { ...node, id:'section-'+i, title:toString(node) };
     if (node.type !== 'paragraph') return node;
@@ -98,8 +102,12 @@ function article(body) {
   });
 }
 
+export function interfaceText(lang) {
+  return { ...extra[lang], ...data.ui[lang], 'nav.submit': lang === 'vi' ? 'Đóng góp' : 'Contribute' };
+}
+
 export function localize(lang) {
-  const ui = { ...extra[lang], ...data.ui[lang], 'nav.submit': lang === 'vi' ? 'Đóng góp' : 'Contribute' };
+  const ui = interfaceText(lang);
   const items = data.items.map(h => {
     const page = h.pages[lang];
     const blocks = article(page.body);

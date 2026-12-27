@@ -1,0 +1,48 @@
+For a first visit, open [H-0001](H-0001) alongside this guide. Try answering one question: **what does the second test add to the first?** You don't need to run anything to find out.
+
+## Read a hypothesis
+
+1. In the [catalogue](/en/hypotheses/), pick a topic and reading level. Note the hypothesis ID and, once inside, the version. A test ID such as T1 only makes sense together with its hypothesis.
+2. Read the opening and any notices. A translation may be unchecked or out of date. If the explanation predates a new run, start with the recorded numbers.
+3. Find the claim and its baseline. In H-0001, compare changing dark energy with constant dark energy. T1 uses galaxy measurements; T2 adds information from the early universe and an assumption about how physics worked then.
+4. Use the contents to find the argument and its limits. Separate what was measured from what was calculated or guessed. Follow the [facts](/en/facts/) back to their sources.
+5. At each test, compare the statistic with its own rejection and compatibility conditions. Check what was left out. Moving a slider explores the model; it doesn't change the registered claim or record a run.
+
+## Decode the labels
+
+Read **M** as a record of work: M0 no runs, M1 author run, M2 someone else reran it, M3 someone else rewrote it from scratch. Then read each test separately. **Model only** limits the conclusion to the simulation, regardless of the M label.
+
+| Verdict | How to read it |
+| --- | --- |
+| Not testable yet | There is no checkable prediction yet. |
+| Not run yet | There is a test but no run yet. |
+| Void | Don't infer anything about the claim. See whether the model reproduced the reference result. |
+| Needs a rerun | A fresh run is needed for the current version. |
+| Refuted | The result met the rejection condition under these assumptions. |
+| Undecided | The result settles neither side. |
+| Compatible, not proven | The result fits the allowed range. Other explanations may fit too. |
+| Beats the standard model on unseen data | The comparison favours the claim on data nobody involved had seen at registration. |
+
+## Rerun a test
+
+1. Choose a row in [Tests to run](/en/tests/). Write down both IDs and the tolerance. For a first try, use H-0001 T1.
+2. Follow the [Windows walkthrough](/en/rerun/) to download the files, check the software and run the command from the project folder. For another test use its own pair of IDs.
+3. Compare the printed value with recorded runs for that version. **Tolerance** is how far runs can differ, not the threshold for rejecting the claim.
+4. Keep the output even if it differs. Note your system and elapsed time. Share a rerun by [pull request](https://github.com/sesshomaru996/testable-universe/pulls), or report where the instructions failed.
+
+## Send an idea
+
+1. Open the [submission form](/en/submit/). Give your idea a title and describe it in your own words. What number could we measure? What outcome would change your mind? If it can't be measured yet, say why.
+2. Cite earlier work or say you haven't found any. Name any AI you used and what it did. Choose a display name. Send text only, without code or attachments.
+3. Complete the human check and submit. Keep the status link private: anyone with it can see the status. If the form is closed, try later rather than posting a new hypothesis publicly. The owner reads every submission; AI screening is off.
+
+## Translate a hypothesis
+
+1. Check [translation status and commands](/en/translate/). Choose a page and compare it with the current English source in the hypothesis folder.
+2. Use the translation template. Preserve number references, links, commands, integers, headings and bold labels. Translate the explanation, never replace a number reference with its displayed value.
+3. Credit the translator and any AI used. Leave `checked_by` as `none` until someone who reads both languages has compared both texts.
+4. Stamp the matching English source, run the translation check and fix any differences it reports. Open a pull request for review. If the English changed, update the translation before stamping again.
+
+## Report a mistake
+
+Copy the page URL and quote the shortest passage that shows the problem. Include the language, version and relevant test ID. Give the expected and actual results, plus a source or steps to reproduce the error. Remove private details and [choose the right contact channel](/en/contact/).

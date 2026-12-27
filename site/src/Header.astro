@@ -1,13 +1,15 @@
 ---
-import { project, languages } from './data.js';
-import data from '../generated.json';
+import { project, languages, interfaceText } from './data.js';
 const lang = Astro.locals.starlightRoute.lang;
 const path = Astro.url.pathname.slice(4);
-const links = [['','start'], ['hypotheses/','catalogue'], ['tests/','tests']];
+const ui = interfaceText(lang);
+const links = [['about/','about'], ['guide/','guide'], ['hypotheses/','catalogue'], ['tests/','tests'], ['contact/','contact']];
 ---
 <div class="bar">
   <a class="brand" href={`/${lang}/`}><img src="/orbit.svg" width="36" height="36" alt="" />{project.name[lang]}</a>
-  <nav>{links.map(([url,key]) => <a href={`/${lang}/${url}`} aria-current={path === url ? 'page' : undefined}>{data.ui[lang]['nav.'+key]}</a>)}</nav>
+  <nav>{links.map(([url,key]) =>
+    <a href={`/${lang}/${url}`} aria-current={path === url ? 'page' : undefined}>{ui['short.'+key] ?? ui['nav.'+key]}</a>
+  )}</nav>
   <div class="languages">{Object.entries(languages).map(([code,name]) =>
     <a href={`/${code}/${path}`} lang={code} aria-label={name} aria-current={lang===code?'true':undefined}>{code.toUpperCase()}</a>)}</div>
 </div>

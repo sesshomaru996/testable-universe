@@ -13,7 +13,10 @@ const icons = {
 <div class="hero">
   <Planet/>
   <p>{project.tagline[lang]}</p>
-  <a class="action" href={base+'hypotheses/'}>{ui.browse} <span>→</span></a>
+  <div class="actions">
+    <a class="action" href={base+'hypotheses/'}>{ui.browse} <span>→</span></a>
+    <a href={base+'guide/'}>{ui['nav.guide']} →</a>
+  </div>
 </div>
 <h2>{ui['nav.start']}</h2>
 <div class="doors">

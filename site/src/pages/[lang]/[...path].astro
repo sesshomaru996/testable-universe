@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { localize, languages, project } from '../../data.js';
+import { article, localize, languages, project } from '../../data.js';
+import Contents from '../../Contents.astro';
 import Catalogue from '../../Catalogue.astro';
 import Facts from '../../Facts.astro';
 import Detail from '../../Detail.astro';
@@ -12,33 +13,72 @@ import Translate from '../../Translate.astro';
 import rulesEn from '../../../../RULES.md?raw';
 import rulesVi from '../../../../RULES.vi.md?raw';
 import Markdown from '../../Markdown.astro';
-import guide from '../../../../docs/RERUN.md?raw';
+import aboutEn from '../../text/about.en.md?raw';
+import aboutVi from '../../text/about.vi.md?raw';
+import guideEn from '../../text/guide.en.md?raw';
+import guideVi from '../../text/guide.vi.md?raw';
+import contactEn from '../../text/contact.en.md?raw';
+import contactVi from '../../text/contact.vi.md?raw';
+import rerunText from '../../../../docs/RERUN.md?raw';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { toString } from 'mdast-util-to-string';
 
 export function getStaticPaths() {
   return Object.keys(languages).flatMap(lang => {
     const ctx = localize(lang);
-    return [undefined, 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
+    return [undefined, 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', 'about', 'guide', 'contact', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
       ({params:{ lang, path }, props:{ ctx }}));
   });
 }
 const { ctx } = Astro.props;
 const { path, lang } = Astro.params;
+const vi = lang==='vi';
+const prose = vi ? {about:aboutVi, guide:guideVi, contact:contactVi} : {about:aboutEn, guide:guideEn, contact:contactEn};
+const blocks = prose[path] && article(prose[path]);
+const groups = [
+  [vi ? 'Khám phá' : 'Explore', ['hypotheses','facts','tests']],
+  [vi ? 'Tham gia' : 'Participate', ['rerun','submit','translate']],
+  [vi ? 'Dự án' : 'Project', ['about','guide','rules','contact']],
+];
 const h = ctx.items.find(item => path === 'h/'+item.id);
-const rerun = path==='rerun' && fromMarkdown(guide.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]).children;
+const rerun = path==='rerun' && fromMarkdown(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]).children;
 const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);
 const title = rerun ? toString(rerun[0]) : path==='rules' ? heading.trim().slice(2) :
   h?.page.title ?? (path ? ctx.ui['nav.'+(path==='hypotheses' ? 'catalogue' : path)] : project.name[lang]);
 ---
 <StarlightPage hasSidebar={false} frontmatter={{ title, description: h?.summary || project.tagline[lang], template:'splash' }}>
-  {rerun ? <div class="reading"><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
-    path==='rules' ? <div class="reading">{sections.map(section => <Rules {section}/>)}</div> :
+  {blocks ? <article class="reading prose">
+    {vi && <small>{ctx.ui['translation.unchecked']}</small>}
+    <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
+    {path!=='contact' && <Contents headings={blocks.filter(b => b.depth===2)} {vi}/>}
+    <Markdown nodes={blocks.slice(1)} {...ctx}/>
+  </article> :
+    rerun ? <div class="reading"><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
+    path==='rules' ? <div class="reading">
+      {sections.map(section => <>
+        {section.startsWith('J. ') && <aside>{vi
+          ? 'Lưu ý về mục J: hiện đã tắt sàng lọc bằng AI. Chủ dự án đọc từng bài gửi đến.'
+          : 'Note on section J: AI screening is currently off. The project owner reads every submission.'}</aside>}
+        <Rules {section}/>
+      </>)}
+    </div> :
     path==='facts' ? <Facts {...ctx}/> :
-    path==='submit' ? <Submit {...ctx} limits={sections.find(s => s.startsWith('I. '))}/> :
+    path==='submit' ? <>
+      {project.intake.url && project.intake.turnstile && <noscript><aside>
+        {vi ? 'Cần bật JavaScript để gửi bài qua biểu mẫu.' : 'Enable JavaScript to submit the form.'}
+      </aside></noscript>}
+      <Submit {...ctx} limits={sections.find(s => s.startsWith('I. '))}/>
+    </> :
     path==='translate' ? <Translate {...ctx}/> :
     h ? <Detail {...ctx} {h} /> : path==='tests' ? <Tests {...ctx}/> :
     path==='hypotheses' ? <Catalogue {...ctx}/> : <Start {...ctx}/>}
-  <footer>{['submit','rules','translate','facts'].map(key =>
-    <a href={ctx.base+key+'/'} aria-current={key===path?'page':undefined}>{ctx.ui['nav.'+key]}</a>)}</footer>
+  <footer>
+    {groups.map(([name,keys]) => <div>
+      <strong>{name}</strong>
+      {keys.map(key => <a href={ctx.base+key+'/'} aria-current={key===path?'page':undefined}>
+        {ctx.ui['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
+      </a>)}
+    </div>)}
+    <a href="#_top">{vi ? 'Đầu trang' : 'Back to top'} ↑</a>
+  </footer>
 </StarlightPage>

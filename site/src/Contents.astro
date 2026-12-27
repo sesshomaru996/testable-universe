@@ -1,0 +1,7 @@
+---
+const { headings, vi } = Astro.props;
+---
+<details class="contents" open>
+  <summary>{vi ? 'Trong bài này' : 'On this page'}</summary>
+  <ol>{headings.map(b => <li><a href={'#'+b.id}>{b.title}</a></li>)}</ol>
+</details>

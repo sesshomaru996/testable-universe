@@ -1,4 +1,5 @@
 ---
+import Contents from './Contents.astro';
 import Field from './Field.astro';
 import Markdown from './Markdown.astro';
 import Facts from './Facts.astro';
@@ -58,10 +59,7 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   {h.id==='H-0002' && <Sprouting {h} {ui} {lang}/>}
   {headings.length>0 && <article lang={h.page.lang}>
-    <div class="contents">
-      <strong>{vi ? 'Trong bài này' : 'On this page'}</strong>
-      <ol>{headings.map(b => <li><a href={'#'+b.id}>{b.title}</a></li>)}</ol>
-    </div>
+    <Contents {headings} {vi}/>
     <Markdown nodes={h.blocks.slice(split)} {names} {base} {ui}/>
   </article>}
   <Facts {lang} {base} id={h.id}/>
