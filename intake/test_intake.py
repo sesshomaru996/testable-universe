@@ -239,12 +239,13 @@ class Tests(unittest.TestCase):
             def __init__(self, *a, **k): pass
             def __enter__(self): return self
             def __exit__(self, *a): pass
-            def login(self, *a): pass
+            def login(self, *a): mails.append(a)
             def send_message(self, mail): mails.append(mail); sent.set()
-        with patch.object(server.smtplib, 'SMTP_SSL', Fake), patch.dict(os.environ, SMTP_USER='a@example.invalid', SMTP_PASSWORD='x'):
+        with patch.object(server.smtplib, 'SMTP_SSL', Fake), patch.dict(os.environ, SMTP_USER='a\ufffd@example.invalid', SMTP_PASSWORD='ab\xa0cd'):
             key = self.request(BASE, {'submission': GOOD}, 202)['id']
             self.assertTrue(sent.wait(3))
-        text = mails[0].get_content()
+        self.assertEqual(mails[0], ('a@example.invalid', 'abcd'))
+        text = mails[1].get_content()
         self.assertIn('admin.py show ' + key, text)
         self.assertNotIn(GOOD['title'], text)
 
