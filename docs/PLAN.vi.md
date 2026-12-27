@@ -863,7 +863,7 @@ rules: 1.0.0
 stage: registered
 registered_on: 2026-12-27
 title: Dark energy weakens by a fixed share each time the universe doubles in size
-author: {human: "@owner", ai: "Claude, wrote text and code"}
+author: {human: "@sesshomaru996", ai: "Claude, wrote text and code"}
 written_in: vi
 claim:
   formula: "rho(a) = rho_0 * (1 + x * log2(a))"

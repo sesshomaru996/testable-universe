@@ -7,7 +7,7 @@ lock: "1.0.0:c59b92a06b66"
 title: Dark energy weakens by a fixed share each time the universe doubles in size
 topic: dark-energy           # an id from catalogue/catalogue.yml
 level: intermediate          # an id from catalogue/catalogue.yml
-author: {human: "@owner", ai: "Claude, wrote text and code"}
+author: {human: "@sesshomaru996", ai: "Claude, wrote text and code"}
 written_in: vi               # language the author first wrote in
 claim:
   formula: "rho(a) = rho_0 * (1 + x * log2(a))"

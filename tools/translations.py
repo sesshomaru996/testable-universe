@@ -111,6 +111,6 @@ if __name__ == '__main__':
             found = {f"{h['id']} {c}": [e for e in check_submission(as_submission(h, c)) if 'older English' not in e] for h in H.values() for c in others if state(h, c) != 'missing'}
             for c in others:
                 p = ROOT / f'i18n/{c}/ui.json'
-                if p.exists(): found[f'ui {c}'] = check_submission({'language': c, 'target': 'ui', 'source_hash': fingerprint(read(ROOT / 'i18n/en/ui.json')), 'text': read(p), 'translated_by': {'human': '@owner'}, 'checked_by': 'none'})
+                if p.exists(): found[f'ui {c}'] = check_submission({'language': c, 'target': 'ui', 'source_hash': fingerprint(read(ROOT / 'i18n/en/ui.json')), 'text': read(p), 'translated_by': {'human': '@sesshomaru996'}, 'checked_by': 'none'})
         for k, e in found.items(): print(k, 'ok' if not e else ''); [print('  -', x) for x in e]
         sys.exit(any(found.values()))

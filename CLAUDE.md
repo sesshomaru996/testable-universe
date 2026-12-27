@@ -48,4 +48,4 @@ Phase 1 ends when two people other than the owner have rerun a test. Only then d
 - The tools don't yet show "a correction is waiting" or drop a label after 90 days without a rerun (rules G and the plan, section 6).
 - Screening has been tested with made-up AI answers, never with a real AI. The ten samples have not been scored.
 - The Vietnamese page of H-0001 has been checked by nobody.
-- Tested on Linux only. The code avoids what usually breaks on Windows, and nobody has run it there.
+- All checks ran on the owner's Windows computer on 27 December 2026. Nobody has tried `docs/RERUN.md` on a clean computer.

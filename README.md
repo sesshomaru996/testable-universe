@@ -12,4 +12,9 @@ People and AI write them together, as numbers and models. Every hypothesis here 
 
 A model that runs shows where its own rules lead. By itself it says nothing about the real universe.
 
-Planned licences: code MIT, text and pictures CC BY 4.0, results CC0, data under their own licence. The licence files are added when the project goes public.
+Licences:
+
+- Code: [MIT](LICENSE).
+- Text and pictures: [CC BY 4.0](LICENSE-CONTENT).
+- Result files in `hypotheses/*/results/`: [CC0](LICENSE-RESULTS).
+- Data in `datasets/` keep their own licence, named in each folder.

@@ -19,6 +19,8 @@ Tệp này đứng trên mọi tài liệu khác khi có chỗ khác nhau. Mỗi
 | Nơi đặt trang | GitHub Pages với tên miền riêng |
 | Cách làm | Làm trên máy local trước, rồi mới đẩy lên GitHub hoặc máy chủ |
 | Kho mã | Công khai trên GitHub từ 27/12/2026, sớm hơn thứ tự giai đoạn trong CLAUDE.md |
+| Giấy phép | Mã MIT, chữ và hình CC BY 4.0, kết quả tự chạy CC0, số liệu giữ giấy phép gốc |
+| Tên hiển thị | @sesshomaru996. Tệp kết quả đã ghi trước đó giữ nguyên tên cũ |
 
 ## Đang chờ chủ dự án
 
@@ -27,7 +29,6 @@ Tệp này đứng trên mọi tài liệu khác khi có chỗ khác nhau. Mỗi
 | Mua tên miền nào | testableuniverse.org nếu còn trống. Chưa ai kiểm | Mở công khai |
 | API endpoint nói theo định dạng nào, dùng mô hình AI nào | Dạng chat phổ biến, xem hàm `ask()` trong tools/screen.py | Bật AI sàng lọc |
 | N100 đang ra internet bằng cách nào | Hỏi khi tới giai đoạn 2 | Mở cổng nhận bài |
-| Tên hiển thị thay cho `@owner` | Tên tài khoản GitHub cá nhân | Đẩy lên GitHub lần đầu |
 
 ## Đề xuất của AI, chưa ai bàn riêng
 
