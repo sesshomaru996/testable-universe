@@ -16,7 +16,7 @@ const series = n => Array.from({length:n},(_,i)=>i);
     </g>
   </defs>
   <ellipse rx="300" ry="160" fill="url(#sky)"/>
-  {series(130).map(i => <circle cx={270*Math.sin(i*58)} cy={145*Math.cos(i*711)} r={i%13===0?1.7:.8} fill="white" opacity={.55+.35*Math.sin(i)}/>)}
+  {series(130).map(i => <circle cx={270*Math.sqrt((i*.7548)%1)*Math.cos(i*2.4)} cy={145*Math.sqrt((i*.7548)%1)*Math.sin(i*2.4)} r={i%13===0?1.7:.8} fill="white" opacity={.55+.35*Math.sin(i)}/>)}
   <g transform="rotate(-19)">
     <use href="#orbit"/>
     <circle r="103" fill="url(#surface)"/>

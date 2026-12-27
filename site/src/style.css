@@ -19,9 +19,7 @@ body {background:#080b18; color:var(--soft); line-height:1.6; overflow-wrap:anyw
 body::before {
   content:"";position:fixed;inset:0;pointer-events:none;
   background:
-    radial-gradient(circle at 22% 14%,#def9ff88 1px,transparent 1.4px) 0 0/213px 187px,
-    radial-gradient(circle at 66% 85%,#c6b7ff55 .8px,transparent 1.3px) 0 0/97px 113px,
-    radial-gradient(circle at 35% 61%,#afffff42 .7px,transparent 1px) 0 0/71px 59px,
+    url('/stars.svg'),
     radial-gradient(ellipse at 83% 12%,#39296d99,transparent 52%),
     radial-gradient(ellipse at 5% 65%,#0c485e66,transparent 48%);
 }
