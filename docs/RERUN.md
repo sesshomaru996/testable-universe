@@ -1,5 +1,7 @@
 # Rerun test T1 on Windows
 
+No tests run on this website. Download the project to your computer and type a command in a terminal (PowerShell).
+
 This takes a computer with Windows 10 or 11, an internet connection and about 30 minutes or less. You need no account.
 
 1. **Python.** Get it from <https://www.python.org/downloads/> and run the installer. Say yes to what it offers.
@@ -28,11 +30,17 @@ py tools/run.py H-0001 T1
 
 It worked if the last line says `agrees with the recorded runs`. The `value` should be within 0.05 of 2.3253.
 
+The command prints numbers only. It draws no picture. Look on the hypothesis page for a picture, if there is one.
+
+For another test, replace `H-0001 T1` with the two IDs shown on its page. `H-0002 T1` takes about nine minutes on a computer with twelve threads and longer on one with fewer threads.
+
 Please send back a picture of the window and how many minutes it took. If you got stuck, say at which step and copy the error. That is just as useful.
 
 ---
 
 # Chạy lại phép thử T1 trên Windows
+
+Không có phép thử nào chạy trên trang web này. Bạn tải dự án về máy rồi gõ lệnh trong cửa sổ dòng lệnh (PowerShell).
 
 Bạn cần một máy Windows 10 hoặc 11, có mạng, và khoảng 30 phút trở xuống. Không cần tài khoản nào.
 
@@ -61,5 +69,9 @@ py tools/run.py H-0001 T1
 ```
 
 Được là khi dòng cuối ghi `agrees with the recorded runs`. Số ở `value` phải lệch không quá 0,05 so với 2,3253.
+
+Lệnh chỉ in ra các con số, không vẽ hình. Nếu có hình, bạn sẽ thấy trên trang giả thuyết.
+
+Để chạy phép thử khác, thay `H-0001 T1` bằng hai mã ghi trên trang của phép thử đó. `H-0002 T1` mất khoảng chín phút trên máy có mười hai luồng xử lý, lâu hơn trên máy có ít luồng hơn.
 
 Xong thì gửi lại ảnh chụp cửa sổ và số phút bạn đã mất. Nếu bị kẹt, hãy nói kẹt ở bước nào và chép lại lỗi. Thông tin đó cũng có ích như vậy.

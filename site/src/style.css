@@ -118,3 +118,4 @@ code,pre {font:.95rem/1.55 ui-monospace,Consolas,monospace;color:var(--mint);whi
   .languages {margin:0}
   .reading h2 {flex-wrap:wrap}
 }
+.reading pre {margin:.8rem 0}

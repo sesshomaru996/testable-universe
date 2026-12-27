@@ -1,6 +1,8 @@
 """Build the site input without running any hypothesis code."""
 import json
 from pathlib import Path
+import re
+import subprocess
 import sys
 
 SITE = Path(__file__).resolve().parent
@@ -51,6 +53,15 @@ def self_check(data):
         assert [(t['verdict'], t['runs']) for t in item['tests']] == [
             (check.verdict(h, t), check.runs(h, t)) for t in h['tests']]
     print('Export OK:', len(original))
+
+    h = original['H-0001']
+    expected = float(re.search(r'([\d.]+) Gyr', h['claim']['consequence'])[1])
+    source = read(h['dir'] / 'model/model.js') + '\n' + read(SITE / 'src/expansion.js')
+    subprocess.run(['node', '--permission', '-'], check=True, input=(source + f"""
+const turn = expansion(Space, {h['claim']['value']['x']}).turn;
+if (!(Math.abs(turn - {expected}) < 5)) throw Error('Unexpected turnaround: ' + turn);
+console.log('H-0001 turnaround (Gyr):', turn);
+""").encode())
 
 
 if __name__ == '__main__':

@@ -1,6 +1,7 @@
 ---
 import Markdown from './Markdown.astro';
-const { h, items, ui, base } = Astro.props;
+import Expansion from './Expansion.astro';
+const { h, items, ui, base, lang } = Astro.props;
 const values = obj => Object.entries(obj ?? {}).map(([k,v]) => k+' = '+v).join(', ');
 const related = items.filter(other => other.links.some(l => l.to.split('@')[0]===h.id));
 ---
@@ -9,7 +10,8 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   <div class="meta"><b>{h.id}</b> · v{h.version} · {h.levelText} · {ui.model}: {h.modelText}</div>
   {h.page.state!=='source' && <aside>{ui['translation.'+h.page.state].replace('{name}',h.page.reviewer)}</aside>}
   {h.warnings.map(message => <aside lang="en">{message}</aside>)}
-  <div lang={h.page.lang}><Markdown nodes={h.blocks}/></div>
+  <div lang={h.page.lang}><Markdown nodes={h.blocks} {base} {ui}/></div>
+  {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   <section class="panel">
     <h2>{ui.claim}</h2>
     <code lang="en">{h.claim.formula}</code>
@@ -36,7 +38,8 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
         <br/><small>{r.machine} · {ui.sanity}: {r.sanity}</small></div>
       <strong>{r.sprouted != null && `${r.sprouted} / ${r.universes} · `}{r.value}</strong>
     </div>)}
-    <code>{t.command}</code>
+    <code>{t.command}</code><br/>
+    <a href={base+'rerun/'}>{ui.first} →</a>
   </section>)}
   {h.links.length > 0 && <h2>{ui.links}</h2>}
   {h.links.map(l => <p>{l.type}: <a href={base+'h/'+l.to.split('@')[0]+'/'}>{l.to}</a></p>)}

@@ -5,20 +5,26 @@ import Catalogue from '../../Catalogue.astro';
 import Detail from '../../Detail.astro';
 import Tests from '../../Tests.astro';
 import Start from '../../Start.astro';
+import Markdown from '../../Markdown.astro';
+import guide from '../../../../docs/RERUN.md?raw';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { toString } from 'mdast-util-to-string';
 
 export function getStaticPaths() {
   return Object.keys(languages).flatMap(lang => {
     const ctx = localize(lang);
-    return [undefined, 'hypotheses', 'tests', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
+    return [undefined, 'hypotheses', 'tests', 'rerun', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
       ({params:{ lang, path }, props:{ ctx }}));
   });
 }
 const { ctx } = Astro.props;
 const { path, lang } = Astro.params;
 const h = ctx.items.find(item => path === 'h/'+item.id);
-const title = h?.page.title ?? (path ? ctx.ui[path === 'tests' ? 'nav.tests' : 'nav.catalogue'] : project.name[lang]);
+const rerun = path==='rerun' && fromMarkdown(guide.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]).children;
+const title = rerun ? toString(rerun[0]) : h?.page.title ?? (path ? ctx.ui[path === 'tests' ? 'nav.tests' : 'nav.catalogue'] : project.name[lang]);
 ---
 <StarlightPage hasSidebar={false} frontmatter={{ title, description: h?.summary || project.tagline[lang], template:'splash' }}>
-  {h ? <Detail {...ctx} {h} /> : path==='tests' ? <Tests {...ctx}/> :
+  {rerun ? <div class="reading"><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
+    h ? <Detail {...ctx} {h} /> : path==='tests' ? <Tests {...ctx}/> :
     path==='hypotheses' ? <Catalogue {...ctx}/> : <Start {...ctx}/>}
 </StarlightPage>

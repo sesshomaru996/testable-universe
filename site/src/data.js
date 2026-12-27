@@ -12,6 +12,7 @@ const extra = {
     tolerance: 'Tolerance', runs: 'Recorded runs', sanity: 'Sanity check', data: 'Data',
     links: 'Related hypotheses', incoming: 'Linked from', copy: 'Copy', copied: 'Copied',
     instructions: 'Run from the project folder. On Windows, use py if python is unavailable.',
+    first: 'First time? Download the project first', guide: 'How to download and run a test',
     waiting: 'Waiting for a run or independent check', more: 'Other tests to rerun',
   },
   vi: {
@@ -22,6 +23,7 @@ const extra = {
     tolerance: 'Sai số cho phép', runs: 'Các lần chạy', sanity: 'Kiểm tra đối chiếu', data: 'Dữ liệu',
     links: 'Giả thuyết liên quan', incoming: 'Được dẫn bởi', copy: 'Sao chép', copied: 'Đã chép',
     instructions: 'Chạy lệnh từ thư mục dự án. Trên Windows, nếu không có python thì dùng py.',
+    first: 'Lần đầu chạy? Tải dự án về máy trước', guide: 'Cách tải dự án và chạy phép thử',
     waiting: 'Chờ chạy hoặc kiểm tra độc lập', more: 'Các phép thử khác có thể chạy lại',
     M0: 'chưa chạy', M1: 'chỉ tác giả chạy', M2: 'người khác đã chạy lại', M3: 'người khác đã viết lại',
   },
