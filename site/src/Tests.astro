@@ -1,5 +1,6 @@
 ---
 import Field from './Field.astro';
+import SendResult from './SendResult.astro';
 const { items, ui, base, lang } = Astro.props;
 const rows = items.flatMap(h => h.stage==='closed' ? [] : h.tests.map(t => ({h,t})));
 // Keep source order for ties; do not estimate runtimes from the command.
@@ -8,6 +9,7 @@ rows.sort((a,b) => (a.t.seconds ?? Infinity) - (b.t.seconds ?? Infinity) ||
 ---
 <p>{ui.instructions} <a href={base+'rerun/'}>{ui.guide} →</a></p>
 {!rows.length && <p>{ui.empty}</p>}
+<SendResult {items} {lang}/>
 {[true,false].map(waiting => {
   const group = rows.filter(({t}) => t.waiting === waiting);
   return group.length > 0 && <section>

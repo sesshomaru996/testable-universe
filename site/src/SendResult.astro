@@ -1,0 +1,65 @@
+---
+import { project } from './data.js';
+const { items, lang } = Astro.props;
+const { url, turnstile } = project.intake;
+const choices = items.filter(h => h.stage === 'registered' && h.tests.length);
+const vi = lang === 'vi';
+const words = vi ? {
+  sending:'Đang gửi…', sent:'Đã nhận. Chủ dự án sẽ xem xét trước khi công khai.',
+  invalid:'Hãy chọn đúng giả thuyết và tệp JSON mới tạo bằng lệnh trên.',
+  403:'Hãy xác nhận bạn là người rồi thử lại.', 409:'Tên này đã gửi kết quả đang chờ cho phép thử này.',
+  429:'Hãy thử lại sau một giờ.', down:'Chưa gửi được. Vui lòng thử lại sau.'
+} : {
+  sending:'Sending…', sent:'Received. The owner will review it before publication.',
+  invalid:'Check the hypothesis and choose the new JSON file saved by the command above.',
+  403:'Complete the human check and try again.', 409:'This name already has a pending result for this test.',
+  429:'Try again in an hour.', down:'Not sent. Please try later.'
+};
+---
+{url && turnstile && choices.length > 0 && <details class="panel">
+  <summary>{vi ? 'Gửi kết quả chạy lại' : 'Send a rerun result'}</summary>
+  <p>{vi ? 'Nếu bạn chạy độc lập với tác giả, thêm phần này vào cuối lệnh bên dưới. Thay @name bằng bút danh công khai:'
+         : 'If you ran independently of the author, append this to a command below. Replace @name with your public handle:'}
+    {' '}<code>--save --by "@name" --independent</code></p>
+  <form id="rerun" class="intake" data-url={url} data-words={JSON.stringify(words)}>
+    <p><label>{vi ? 'Giả thuyết' : 'Hypothesis'} <select name="hypothesis" required>
+      <option value="">—</option>
+      {choices.map(h => <option value={h.id}>{h.id} · {h.page.title}</option>)}
+    </select></label></p>
+    <p><label>{vi ? 'Chọn tệp mới trong' : 'Choose the new file in'} <code>hypotheses/*/results/</code>
+      <input type="file" required accept=".json,application/json"/></label></p>
+    <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"/></label></p>
+    <div class="cf-turnstile" data-sitekey={turnstile} data-language={lang}></div>
+    <button>{vi ? 'Gửi để duyệt' : 'Send for review'}</button>
+    <p role="status"></p>
+  </form>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</details>}
+<script>
+  const form = document.querySelector<HTMLFormElement>('#rerun');
+  if (form) form.onsubmit = async event => {
+    event.preventDefault();
+    const button = form.querySelector('button')!, status = form.querySelector('[role=status]')!;
+    const words = JSON.parse(form.dataset.words!);
+    const file = form.querySelector<HTMLInputElement>('[type=file]')!.files?.[0];
+    if (!file || file.size > 20480) { status.textContent = words.invalid; return; }
+    button.disabled = true;
+    status.textContent = words.sending;
+    try {
+      const raw = new TextDecoder('utf-8', {fatal:true}).decode(await file.arrayBuffer());
+      JSON.parse(raw); // One complete value. Preserve duplicate keys and numeric precision for the server.
+      const { hypothesis, website, 'cf-turnstile-response': human } = Object.fromEntries(new FormData(form));
+      const prefix = JSON.stringify({ hypothesis, website, human }).slice(0,-1);
+      const response = await fetch(form.dataset.url!.replace(/\/$/, '')+'/v1/results', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:prefix+',"result":'+raw+'}'
+      });
+      if (response.ok) { form.reset(); status.textContent = words.sent; }
+      else status.textContent = [400,413,422].includes(response.status) ? words.invalid : words[response.status] ?? words.down;
+    } catch (error) {
+      status.textContent = error instanceof SyntaxError ? words.invalid : words.down;
+    } finally {
+      button.disabled = false;
+      window.turnstile?.reset();
+    }
+  };
+</script>

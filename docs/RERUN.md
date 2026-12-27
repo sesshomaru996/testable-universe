@@ -34,7 +34,13 @@ The command prints numbers only. It draws no picture. Look on the hypothesis pag
 
 For another test, replace `H-0001 T1` with the two IDs shown on its page. `H-0002 T1` takes about nine minutes on a computer with twelve threads and longer on one with fewer threads.
 
-Please send back a picture of the window and how many minutes it took. If you got stuck, say at which step and copy the error. That is just as useful.
+**Send your result without Git.** If you ran independently of the author, use this command instead of the last one. Replace @name with your public handle. If AI helped, add `--ai "tool and task"`.
+
+```powershell
+py tools/run.py H-0001 T1 --save --by "@name" --independent
+```
+
+On the open tests page, open **Send a rerun result**, select H-0001, choose the new JSON named after `written:` in `hypotheses/*/results/`, complete the human check and send. Send the unedited file even if the numbers disagree. The owner reviews it privately before publication.
 
 ---
 
@@ -74,4 +80,10 @@ Lệnh chỉ in ra các con số, không vẽ hình. Nếu có hình, bạn sẽ
 
 Để chạy phép thử khác, thay `H-0001 T1` bằng hai mã ghi trên trang của phép thử đó. `H-0002 T1` mất khoảng chín phút trên máy có mười hai luồng xử lý, lâu hơn trên máy có ít luồng hơn.
 
-Xong thì gửi lại ảnh chụp cửa sổ và số phút bạn đã mất. Nếu bị kẹt, hãy nói kẹt ở bước nào và chép lại lỗi. Thông tin đó cũng có ích như vậy.
+**Gửi kết quả không cần Git.** Nếu chạy độc lập với tác giả, hãy thay lệnh cuối bằng lệnh sau. Thay @name bằng bút danh công khai. Nếu có AI giúp, thêm `--ai "tên công cụ và việc đã làm"`.
+
+```powershell
+py tools/run.py H-0001 T1 --save --by "@name" --independent
+```
+
+Trên trang các phép thử đang mở, mở **Gửi kết quả chạy lại**, chọn H-0001, chọn tệp JSON mới có tên sau chữ `written:` trong `hypotheses/*/results/`, xác nhận bạn là người rồi gửi. Giữ nguyên tệp kể cả khi số khác nhau. Chủ dự án sẽ xem riêng trước khi công khai.

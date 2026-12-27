@@ -25,6 +25,12 @@ docker compose exec -T intake python intake/admin.py export ID > "$HOME/ID.json"
 
 Instead of approving, use `ask ID "question"` (one reply) or `decline ID "reason"` with the same command prefix. Keep names out of messages. Copy the approved JSON privately to your computer, make a draft and use the usual repository checks and review. Only after publication run `docker compose exec intake python intake/admin.py published ID`. This records the outcome; it publishes nothing.
 
+### Rerun results
+
+Back up before updating. Startup replaces the old unique index automatically, keeping existing items. `POST /v1/results` takes `{hypothesis, result, human, website}` (ID, JSON object, Turnstile token, empty trap). It shares the hourly rate limit but has its own queue, closed above eight waiting. One open result per handle and hypothesis/test until declined or published. No AI screening or replies.
+
+Use the commands above. Compare `show` with current runs and check independence, AI credit and sanity yourself. Disagreement is not a reason to hide a run. Decline with a reason or approve and export. On your computer, from the repository root, run `python tools/import_result.py ID.json` once, then `python tools/check.py --base HEAD`. The importer rechecks the data and uses run.py’s non-overwriting writer. Review the changes before publication, then mark `published ID`. Rebuild intake when registrations or recorded runs change.
+
 ## Maintenance
 
 Back up the whole queue volume while stopped. Keep copies private and expire old backups.

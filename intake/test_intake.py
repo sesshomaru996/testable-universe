@@ -3,10 +3,12 @@ import hashlib, io, json, os, secrets, shutil, threading, time, unittest
 from contextlib import redirect_stdout
 from http.client import HTTPConnection
 from unittest.mock import patch
-import server, admin
+import server, admin, import_result
+from check import runs
 from common import ROOT, read, fingerprint
 
 BASE = '/v1/submissions'
+RESULTS = '/v1/results'
 GOOD = dict(title='A new pendulum', idea='Change its length.', wrong_if='The period stays the same.',
             author='@Writer', language='en')
 ORIGIN = 'https://example.invalid'
@@ -56,7 +58,7 @@ class Tests(unittest.TestCase):
     def request(self, path, data=None, status=200, headers=None, method=None):
         conn = HTTPConnection(*self.http.server_address, timeout=3)
         try:
-            body = json.dumps(data) if data is not None else None
+            body = data if isinstance(data, bytes) or data is None else json.dumps(data)
             conn.request(method or ('POST' if body else 'GET'), path, body,
                          {'Content-Type':'application/json', **(headers or {})})
             res = conn.getresponse()
@@ -84,6 +86,115 @@ class Tests(unittest.TestCase):
         buf = io.StringIO()
         with redirect_stdout(buf): admin.main(list(args))
         return buf.getvalue()
+
+    def rerun(self, name='@Writer', i='H-0001', test='T1'):
+        h = self.http.H[i]
+        t = next(t for t in h['tests'] if t['id'] == test)
+        r = next(r for r in runs(h, t) if r['version'] == h['version'])
+        return dict(hypothesis=i, human='fake', website='',
+                    result=dict(r, runner=dict(human=name, ai='none'), independent_of_author=True))
+
+    def test_result_review_and_import(self):
+        data = self.rerun()
+        with patch.object(server, 'notify') as mail:
+            key = self.request(RESULTS, data, 202)['id']
+            mail.assert_called_once_with(key, 'result')
+        self.assertEqual(self.calls, 0)
+        self.request(BASE+'/'+key, status=404)
+        self.assertIn('result waiting', self.cli('list'))
+        self.assertIn('within tolerance: yes', self.cli('show', key))
+        with self.assertRaises(SystemExit): self.cli('ask', key, 'why?')
+        with self.assertRaises(SystemExit): self.cli('export', key)
+        self.cli('approve', key)
+        exported = self.cli('export', key)
+        self.assertEqual(json.loads(exported), {k:data[k] for k in ('hypothesis','result')})
+        folder = server.location().parent
+        path = folder / 'export.json'
+        path.write_text(exported, encoding='utf-8')
+        local = dict(self.http.H['H-0001'], dir=folder)
+        with patch.object(import_result, 'hypotheses', return_value={'H-0001':local}):
+            first = import_result.import_result(path)
+            self.assertEqual(first.parent, folder / 'results')
+            self.assertNotEqual(first, import_result.import_result(path))
+            self.assertEqual(json.loads(read(first)), data['result'])
+            local['version'] = '2.0.0'
+            with self.assertRaises(ValueError): import_result.import_result(path)
+            local['version'] = data['result']['version']
+            path.write_text(exported.replace('@Writer', '@../bad'), encoding='utf-8')
+            with self.assertRaises(ValueError): import_result.import_result(path)
+        self.cli('published', key)
+        self.assertNotIn(key, self.cli('list'))
+
+    def test_result_disagreement(self):
+        data = self.rerun()
+        data['result']['value'] += 100
+        key = self.request(RESULTS, data, 202)['id']
+        self.assertIn('within tolerance: no', self.cli('show', key))
+        self.cli('decline', key, 'not reproducible')
+        with self.assertRaises(SystemExit): self.cli('export', key)
+        self.request(RESULTS, data, 202)
+
+    def test_result_migration_and_scope(self):
+        key = self.item()
+        self.stop()
+        with server.database(server.location()) as db:
+            db.executescript("""DROP INDEX open_result; DROP INDEX open_submission;
+                CREATE UNIQUE INDEX open_author ON items(author) WHERE state NOT IN ('public','declined');""")
+        self.start()
+        self.assertIn(key, self.cli('list'))
+        self.request(RESULTS, self.rerun(), 202)
+        self.request(RESULTS, self.rerun('@WRITER'), 409)
+        self.request(RESULTS, self.rerun(test='T2'), 202)
+        self.send(429, author='other')
+        self.stop()
+        self.start()
+        self.send(409)
+        self.request(RESULTS, self.rerun(i='H-0002'), 202)
+        self.request(RESULTS, self.rerun(), 409)
+
+    def test_result_cap(self):
+        os.environ['TRUST_CF'] = '1'
+        for i in range(9):
+            key = self.request(RESULTS, self.rerun('@n'+str(i)), 202, {'CF-Connecting-IP':str(i)})['id']
+        self.request(RESULTS, self.rerun(), 503)
+        self.assertTrue(self.request('/v1/health')['open'])
+        self.send()
+        self.cli('approve', key)
+        self.request(RESULTS, self.rerun(), 202)
+
+    def test_result_gate(self):
+        data = self.rerun()
+        self.request(RESULTS, data, 403, {'Origin':ORIGIN+'.bad'})
+        self.request(RESULTS, dict(data, website='trap'), 202)
+        self.request(RESULTS, dict(data, extra='x'*20480), 413)
+        with patch.object(server, 'verify', return_value=False) as verify:
+            self.request(RESULTS, data, 403)
+            verify.assert_called_once_with('', 'fake')
+        del os.environ['INTAKE_TEST']
+        self.request(RESULTS, data, 503)
+        self.assertEqual(self.cli('list'), '')
+
+    def test_result_invalid(self):
+        os.environ['TRUST_CF'] = '1'
+        data = self.rerun()
+        r = data['result']
+        bad = [dict(data, hypothesis='H-9999'), dict(data, hypothesis=[]), dict(data, extra=True),
+               dict(data, result=[]), dict(data, result={k:v for k,v in r.items() if k!='sanity'})]
+        for change in [dict(test='T9'), dict(version='old'), dict(value=True), dict(best_x='1'),
+                       dict(sanity=None), dict(unknown=2), dict(machine='a\u200bb'), dict(machine='x\n'),
+                       dict(machine='a'*161), dict(code='other'), dict(ran_on='2026-02-30'),
+                       dict(rewritten=0), dict(independent_of_author=False), dict(independent_of_author=1),
+                       dict(runner=dict(r['runner'], more='x')), dict(runner=dict(r['runner'], ai=[]))]:
+            bad.append(dict(data, result=dict(r, **change)))
+        bad.extend(self.rerun(n) for n in ['@SESSHOMARU996', '@../bad', '@'+'x'*40, 'name', '@a\u3164'])
+        for i, payload in enumerate(bad):
+            with self.subTest(i=i): self.request(RESULTS, payload, 422, {'CF-Connecting-IP':str(i)})
+        self.request(RESULTS, dict(data, result=dict(r, value=float('inf'))), 400)
+        duplicate = json.dumps(data).replace('"result": {', '"result": {"value":0,')
+        self.request(RESULTS, duplicate.encode(), 400)
+        self.http.H['H-0001']['stage'] = 'closed'
+        self.request(RESULTS, data, 422)
+        self.assertEqual(self.cli('list'), '')
 
     def test_admin(self):
         key = self.item(idea='x\ny')
