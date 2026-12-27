@@ -1,0 +1,24 @@
+id: H-0003
+version: 1.0.0
+rules: 1.1.0
+stage: draft
+registered_on:
+lock: ""
+title: Did one dimension of space become time?
+topic: space-time
+level: advanced
+author: {human: "@sesshomaru996", ai: "Claude and Codex, wrote the text"}
+written_in: vi
+claim:
+  formula: "At the start there were four dimensions of space and no time. One of them then became time."
+  value: {}
+  consequence: "Three dimensions remained spatial."
+baseline: {name: "", value: {}}
+prior_work:
+  - "https://www.ctc.cam.ac.uk/outreach/origins/quantum_cosmology_two.php"
+  - "arXiv:2207.02689"
+  - "arXiv:1207.4657"
+  - "arXiv:1510.08766"
+links: []
+why_not_testable: "The general idea predicts no number we can check. We need a version that fixes where to set the initial conditions and predicts a number for what we should see in the sky before we look at the data."
+tests: []

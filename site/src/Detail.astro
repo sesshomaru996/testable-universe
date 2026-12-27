@@ -15,7 +15,7 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
     <code lang="en">{h.claim.formula}</code>
     <p>{values(h.claim.value)}</p>
     <p lang="en">{h.claim.consequence}</p>
-    <p><strong>{ui.baseline}:</strong> {h.baseline.name} {values(h.baseline.value)}</p>
+    {h.baseline.name && <p><strong>{ui.baseline}:</strong> {h.baseline.name} {values(h.baseline.value)}</p>}
   </section>
   {!h.tests.length && <p><strong>{ui['label.untestable']}</strong> — {h.why_not_testable}</p>}
   {h.tests.map(t => <section id={t.id}>
