@@ -18,7 +18,8 @@ const icons = {
 <h2>{ui['nav.start']}</h2>
 <div class="doors">
   {catalogue.start_here.map(door => {
-    const href = door.goes_to === 'submit' ? base+'translate/' :
+    const open = project.intake.url && project.intake.turnstile;
+    const href = door.goes_to === 'submit' ? base+(open ? 'submit/' : 'translate/') :
       door.goes_to === 'open_tests' ? base+'rerun/' : items.find(h => h.id===door.goes_to)?.href;
     const Tag = href ? 'a' : 'div';
     return <Tag class="panel door" href={href}>
@@ -26,7 +27,7 @@ const icons = {
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[door.id]}/></svg>
         <small>{href ? door[lang].minutes+' '+ui.minutes : ui.soon}</small>
       </div>
-      <h3>{door.id==='contribute' ? ui.contribute : door[lang].title} {href && '→'}</h3><p>{door.id==='contribute' ? ui.closed : door[lang].text}</p>
+      <h3>{door.id==='contribute' && !open ? ui.contribute : door[lang].title} {href && '→'}</h3><p>{door.id==='contribute' && !open ? ui.closed : door[lang].text}</p>
     </Tag>;
   })}
 </div>
