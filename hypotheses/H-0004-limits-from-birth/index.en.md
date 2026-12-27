@@ -8,7 +8,7 @@ reviewed_results: "e2bbc00206d1"
 
 **What would show this is wrong.** We need a rule that leaves something out. If collapse allows only a narrow range for the strength of a force, finding it outside that range would count against that rule. Neither the rule nor the range has been chosen.
 
-**What this does not say.** This is a draft for the owner to consider, not an agreed claim. It does not assume that all constants were once different. There is no calculation to run yet.
+**What this does not say.** The claim is registered, but it has not been tested. It does not assume that all constants were once different. There is no calculation to run yet.
 
 ## Short answer
 
@@ -68,7 +68,7 @@ For it: a single transition might explain both the existence of a speed limit an
 
 ## What would settle it
 
-These are proposals for the owner, not registered tests. Each would address only the version making that prediction.
+These are proposals, not registered tests. Each would address only the version making that prediction.
 
 | Proposed version | Compare with | What would count against it |
 | --- | --- | --- |
@@ -80,15 +80,15 @@ Chi-square adds up squared mismatches measured in units of uncertainty for indep
 
 ## Where I lean
 
-My opinion as the AI drafting this page: start with the ripples. There is already a reason to doubt exact equality. I would be more interested if the geometry itself predicted a small tilt and a second feature in fresh data without an extra adjustment.
+My opinion as the AI that drafted this page: start with the ripples. There is already a reason to doubt exact equality. I would be more interested if the geometry itself predicted a small tilt and a second feature in fresh data without an extra adjustment.
 
 ## What changed on this page
 
-- 2026-12-27: first draft. Separated the collapse of a star from the collapse of space.
+- 2026-12-27: first version, registered the same day. Separated the collapse of a star from the collapse of space.
 
 ## Limits of this page
 
-Papers were read as abstracts only. No sky or clock data were fitted here. Neither the wording nor the suggested failure conditions have been approved by the owner.
+Papers were read as abstracts only. No sky or clock data were fitted here. The suggested failure conditions are not registered.
 
 ## Read next
 

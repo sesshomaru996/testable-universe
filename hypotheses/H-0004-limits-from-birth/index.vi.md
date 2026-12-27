@@ -1,7 +1,7 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "5089c1fe18b9"
+source_hash: "5058e265176c"
 translated_by: {human: "@sesshomaru996", ai: "Codex"}
 checked_by: none
 ---
@@ -11,7 +11,7 @@ checked_by: none
 
 **Điều gì cho thấy ý này sai.** Cần một quy luật loại được ít nhất một khả năng. Nếu sau khi co sập, độ mạnh của một lực chỉ có thể nằm trong một khoảng hẹp, đo được giá trị ngoài khoảng ấy sẽ là bằng chứng chống lại quy luật đó. Hiện chưa chọn quy luật hay khoảng nào.
 
-**Điều chưa nói.** Đây là bản nháp để chủ dự án cân nhắc, chưa phải mệnh đề đã chốt. Không giả định rằng mọi hằng số đều từng có giá trị khác. Hiện chưa có phép tính để chạy.
+**Điều chưa nói.** Mệnh đề đã được đăng ký nhưng chưa được kiểm. Không giả định rằng mọi hằng số đều từng có giá trị khác. Hiện chưa có phép tính để chạy.
 
 ## Trả lời ngắn
 
@@ -71,7 +71,7 @@ Có một khác biệt quan trọng so với câu hỏi của chủ dự án. Sa
 
 ## Phép đo nào sẽ phân định
 
-Đây là đề xuất để chủ dự án cân nhắc, chưa phải phép thử đã đăng ký. Mỗi cách chỉ xét phiên bản đưa ra đúng dự đoán ấy.
+Đây là các đề xuất, chưa phải phép thử đã đăng ký. Mỗi cách chỉ xét phiên bản đưa ra đúng dự đoán ấy.
 
 | Phiên bản đề xuất | So với | Điều gì sẽ chống lại phiên bản ấy |
 | --- | --- | --- |
@@ -83,15 +83,15 @@ Với số liệu độc lập, ta chia từng độ lệch cho độ bất đ�
 
 ## Mình nghiêng về đâu
 
-Đây là ý kiến của AI soạn bản nháp: nên bắt đầu từ các gợn. Đã có lý do để nghi ngờ sự bằng nhau tuyệt đối. Mình sẽ chú ý hơn nếu chính hình học dự đoán được một độ nghiêng nhỏ và thêm một đặc điểm trong dữ liệu mới mà không cần chỉnh thêm gì.
+Đây là ý kiến của AI soạn trang này: nên bắt đầu từ các gợn. Đã có lý do để nghi ngờ sự bằng nhau tuyệt đối. Mình sẽ chú ý hơn nếu chính hình học dự đoán được một độ nghiêng nhỏ và thêm một đặc điểm trong dữ liệu mới mà không cần chỉnh thêm gì.
 
 ## Trang này đã đổi gì
 
-- 2026-12-27: bản nháp đầu tiên. Tách chuyện sao sụp khỏi chuyện không gian sụp.
+- 2026-12-27: bản đầu tiên, đăng ký cùng ngày. Tách chuyện sao sụp khỏi chuyện không gian sụp.
 
 ## Giới hạn của trang này
 
-Các bài báo chỉ được đọc ở phần tóm tắt. Ở đây chưa khớp dữ liệu bầu trời hay đồng hồ. Chủ dự án chưa duyệt lời phát biểu hay các điều kiện sai đề xuất.
+Các bài báo chỉ được đọc ở phần tóm tắt. Ở đây chưa khớp dữ liệu bầu trời hay đồng hồ. Các điều kiện sai đề xuất chưa được đăng ký.
 
 ## Đọc tiếp
 
