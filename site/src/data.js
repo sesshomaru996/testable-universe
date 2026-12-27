@@ -2,7 +2,7 @@ import data from '../generated.json';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { toString } from 'mdast-util-to-string';
 
-export const { project, catalogue, languages } = data;
+export const { project, catalogue, languages, translations } = data;
 const extra = {
   en: {
     modelOnly: 'Model only', single: '1 hypothesis',
@@ -14,6 +14,20 @@ const extra = {
     instructions: 'Run from the project folder. On Windows, use py if python is unavailable.',
     first: 'First time? Download the project first', guide: 'How to download and run a test',
     waiting: 'Waiting for a run or independent check', more: 'Other tests to rerun',
+    'nav.translate': 'Translate',
+    intake: 'The form is not open yet. Please don’t send a new hypothesis by GitHub pull request: it would be public right away.',
+    process: 'What happens when the form opens?',
+    steps: [
+      'Send text only, without files or code. It goes into a private queue. Automated checks catch missing fields and other errors.',
+      'AI sorts the queue and may ask questions. It cannot approve or publish anything.',
+      'An administrator reads the submission, including anything the AI flagged, and can approve it, ask questions or explain why it was declined.',
+      'After approval, a bot opens a public pull request. The page goes live after checks and an administrator’s merge. Approval means the format is right, not that the idea is true.',
+    ],
+    status: 'Translation status', pr: 'Send a translation now by pull request',
+    prepare: 'From the project folder, check the status. Use templates/index.vi.md to write index.<code>.md in the hypothesis folder.',
+    stamp: 'Replace <code> with the language code and <id> with the hypothesis ID. Stamp the translation, run the checks, then open a pull request for the language keeper to review.',
+    api: 'Read the API files', read: 'These static JSON files need no key. The translation file contains the English text and its source_hash. Keep every number reference, link, command, heading and bold label.',
+    send: 'Sending via POST /v1/translations is not open yet. When it opens, use templates/translation.json with the same source_hash. Both routes use the same checks and review.',
   },
   vi: {
     modelOnly: 'Chỉ trong mô hình',
@@ -25,6 +39,20 @@ const extra = {
     instructions: 'Chạy lệnh từ thư mục dự án. Trên Windows, nếu không có python thì dùng py.',
     first: 'Lần đầu chạy? Tải dự án về máy trước', guide: 'Cách tải dự án và chạy phép thử',
     waiting: 'Chờ chạy hoặc kiểm tra độc lập', more: 'Các phép thử khác có thể chạy lại',
+    'nav.translate': 'Dịch trang',
+    intake: 'Biểu mẫu chưa mở. Đừng gửi giả thuyết mới bằng pull request trên GitHub vì bài sẽ công khai ngay.',
+    process: 'Khi mở biểu mẫu, bài gửi sẽ được xử lý thế nào?',
+    steps: [
+      'Chỉ gửi văn bản, không kèm tệp hay mã. Bài vào hàng chờ riêng tư. Máy kiểm tra xem bài có thiếu mục hay mắc lỗi khác không.',
+      'AI phân loại bài và có thể đặt câu hỏi. AI không được duyệt hay công khai bài.',
+      'Quản trị viên đọc bài, kể cả những chỗ AI đánh dấu, rồi duyệt, hỏi thêm hoặc từ chối và nêu lý do.',
+      'Sau khi bài được duyệt, bot mở một pull request công khai. Bài lên trang sau khi máy kiểm tra và quản trị viên gộp thay đổi. Được duyệt chỉ có nghĩa là đúng mẫu, không có nghĩa là giả thuyết đúng.',
+    ],
+    status: 'Tình trạng bản dịch', pr: 'Gửi bản dịch ngay bằng pull request',
+    prepare: 'Trong thư mục dự án, kiểm tra tình trạng bản dịch. Dựa vào templates/index.vi.md để viết index.<code>.md trong thư mục giả thuyết.',
+    stamp: 'Thay <code> bằng mã ngôn ngữ và <id> bằng mã giả thuyết. Ghi dấu bản gốc, chạy kiểm tra rồi mở pull request để người phụ trách ngôn ngữ xem xét.',
+    api: 'Đọc các tệp API', read: 'Bạn không cần khoá để đọc các tệp JSON tĩnh này. Tệp dành cho người dịch có bản tiếng Anh và dấu source_hash của bản đó. Giữ đủ mọi chỗ gọi số, liên kết, câu lệnh, tiêu đề và chữ đậm.',
+    send: 'Chưa thể gửi qua POST /v1/translations. Khi mở, hãy dùng templates/translation.json và giữ nguyên source_hash. Cả hai cách gửi đều qua cùng các bước kiểm tra và xét duyệt.',
     M0: 'chưa chạy', M1: 'chỉ tác giả chạy', M2: 'người khác đã chạy lại', M3: 'người khác đã viết lại',
   },
 };

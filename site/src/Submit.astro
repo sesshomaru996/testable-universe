@@ -1,0 +1,13 @@
+---
+import Rules from './Rules.astro';
+const { ui, base, limits } = Astro.props;
+---
+<div class="reading">
+  <aside>{ui.intake}</aside>
+  <section>
+    <h2>{ui.process}</h2>
+    <ol>{ui.steps.map(step => <li>{step}</li>)}</ol>
+  </section>
+  <Rules section={limits}/>
+  <p><a href={base+'rules/'}>{ui['nav.rules']} →</a></p>
+</div>

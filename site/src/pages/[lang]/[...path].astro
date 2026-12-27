@@ -5,6 +5,11 @@ import Catalogue from '../../Catalogue.astro';
 import Detail from '../../Detail.astro';
 import Tests from '../../Tests.astro';
 import Start from '../../Start.astro';
+import Submit from '../../Submit.astro';
+import Rules from '../../Rules.astro';
+import Translate from '../../Translate.astro';
+import rulesEn from '../../../../RULES.md?raw';
+import rulesVi from '../../../../RULES.vi.md?raw';
 import Markdown from '../../Markdown.astro';
 import guide from '../../../../docs/RERUN.md?raw';
 import { fromMarkdown } from 'mdast-util-from-markdown';
@@ -13,7 +18,7 @@ import { toString } from 'mdast-util-to-string';
 export function getStaticPaths() {
   return Object.keys(languages).flatMap(lang => {
     const ctx = localize(lang);
-    return [undefined, 'hypotheses', 'tests', 'rerun', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
+    return [undefined, 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
       ({params:{ lang, path }, props:{ ctx }}));
   });
 }
@@ -21,10 +26,17 @@ const { ctx } = Astro.props;
 const { path, lang } = Astro.params;
 const h = ctx.items.find(item => path === 'h/'+item.id);
 const rerun = path==='rerun' && fromMarkdown(guide.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]).children;
-const title = rerun ? toString(rerun[0]) : h?.page.title ?? (path ? ctx.ui[path === 'tests' ? 'nav.tests' : 'nav.catalogue'] : project.name[lang]);
+const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);
+const title = rerun ? toString(rerun[0]) : path==='rules' ? heading.trim().slice(2) :
+  h?.page.title ?? (path ? ctx.ui['nav.'+(path==='hypotheses' ? 'catalogue' : path)] : project.name[lang]);
 ---
 <StarlightPage hasSidebar={false} frontmatter={{ title, description: h?.summary || project.tagline[lang], template:'splash' }}>
   {rerun ? <div class="reading"><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
+    path==='rules' ? <div class="reading">{sections.map(section => <Rules {section}/>)}</div> :
+    path==='submit' ? <Submit {...ctx} limits={sections.find(s => s.startsWith('I. '))}/> :
+    path==='translate' ? <Translate {...ctx}/> :
     h ? <Detail {...ctx} {h} /> : path==='tests' ? <Tests {...ctx}/> :
     path==='hypotheses' ? <Catalogue {...ctx}/> : <Start {...ctx}/>}
+  <footer>{['submit','rules','translate'].map(key =>
+    <a href={ctx.base+key+'/'} aria-current={key===path?'page':undefined}>{ctx.ui['nav.'+key]}</a>)}</footer>
 </StarlightPage>

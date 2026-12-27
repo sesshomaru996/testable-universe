@@ -1,0 +1,30 @@
+---
+import { translations } from './data.js';
+const { ui, items } = Astro.props;
+const targets = Object.entries(translations);
+const files = ['index', ...targets.map(([code]) => 'translate/'+code), ...items.map(h => 'hypotheses/'+h.id)];
+---
+<div class="reading">
+  <h2>{ui.status}</h2>
+  {targets.map(([code, name]) => <div class="panel">
+    <h3 lang={code}>{name} ({code})</h3>
+    {items.map(h => {
+      const page = h.pages[code];
+      return <p><a href={h.href}>{h.id} · {h.page.title}</a><br/>
+        {ui['translation.'+page.state].replace('{name}', page.reviewer)}</p>;
+    })}
+  </div>)}
+  <section>
+    <h2>{ui.pr}</h2>
+    <pre>python tools/translations.py status</pre>
+    <p>{ui.prepare}</p>
+    <p>{ui.stamp}</p>
+    <pre>{'python tools/translations.py stamp <code> <id>\npython tools/translations.py check'}</pre>
+  </section>
+  <section>
+    <h2>{ui.api}</h2>
+    <p>{ui.read}</p>
+    {files.map(file => <p><a href={'/api/v1/'+file+'.json'}>/api/v1/{file}.json</a></p>)}
+    <aside>{ui.send}</aside>
+  </section>
+</div>

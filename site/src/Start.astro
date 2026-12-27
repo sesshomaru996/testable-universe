@@ -18,7 +18,8 @@ const icons = {
 <h2>{ui['nav.start']}</h2>
 <div class="doors">
   {catalogue.start_here.map(door => {
-    const href = door.goes_to === 'open_tests' ? base+'rerun/' : items.find(h => h.id===door.goes_to)?.href;
+    const href = door.goes_to === 'submit' ? base+'submit/' :
+      door.goes_to === 'open_tests' ? base+'rerun/' : items.find(h => h.id===door.goes_to)?.href;
     const Tag = href ? 'a' : 'div';
     return <Tag class="panel door" href={href}>
       <div class="doorhead">

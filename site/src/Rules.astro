@@ -1,0 +1,16 @@
+---
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import Markdown from './Markdown.astro';
+const { section } = Astro.props;
+const [title, ...lines] = section.trim().split(/\r?\n/);
+const body = lines.join('\n');
+// The source uses spaces for the stage table and indents continuation lines in C.
+---
+<section>
+  <h2>{title}</h2>
+  {title.startsWith('B. ') ? <table><tbody>{lines.map(line => {
+    const [stage, meaning] = line.split(/ {2,}/);
+    return <tr><th scope="row">{stage}</th><td>{meaning}</td></tr>;
+  })}</tbody></table> :
+    <Markdown nodes={title.startsWith('C. ') ? [{type:'code', value:body}] : fromMarkdown(body).children}/>}
+</section>

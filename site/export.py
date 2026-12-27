@@ -39,6 +39,7 @@ def export():
     langs = languages()
     return dict(project=load(ROOT / 'project.yml'), catalogue=load(ROOT / 'catalogue/catalogue.yml'),
                 languages={c: langs[c]['name'] for c in ('en', 'vi')},
+                translations={c: l['name'] for c, l in langs.items() if l['role'] != 'source'},
                 ui={c: json.loads(read(ROOT / f'i18n/{c}/ui.json')) for c in ('en', 'vi')},
                 items=[record(h, items, langs) for h in items.values()])
 
@@ -69,4 +70,5 @@ if __name__ == '__main__':
     if '--check' in sys.argv:
         self_check(json.loads(output))
     else:
+        translations.api(SITE / 'public')
         write(SITE / 'generated.json', output)
