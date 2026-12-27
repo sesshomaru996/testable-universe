@@ -53,6 +53,9 @@ def export():
 
 
 def self_check(data):
+    if (SITE / 'dist/index.html').exists():
+        sitemap = (SITE / 'dist/sitemap-0.xml').read_text(encoding='utf8')
+        assert not re.search(r'<loc>https?://[^/<]+/?</loc>', sitemap), 'Root redirect in sitemap'
     original = hypotheses()
     assert {i['id'] for i in data['items']} == {k for k, h in original.items() if h['stage'] != 'draft'}
     for item in data['items']:
