@@ -14,4 +14,4 @@
 
 ## A new hypothesis
 
-[Use the submission form](/en/submit/), not a public GitHub thread or pull request. Your text goes into a private queue for review before publication.
+[Use the submission form](/submit/), not a public GitHub thread or pull request. Your text goes into a private queue for review before publication.

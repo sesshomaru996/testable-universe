@@ -20,8 +20,8 @@ jobs:
         with: {node-version: "24"}
       - run: |
           npm ci
-          npm test
           npm run build
+          npm test
         working-directory: site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with: {path: site/dist}

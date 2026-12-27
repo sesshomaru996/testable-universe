@@ -1,5 +1,7 @@
 """Build the site input without running any hypothesis code."""
+from html.parser import HTMLParser
 import json
+from urllib.parse import unquote, urljoin, urlsplit
 from pathlib import Path
 import re
 import subprocess
@@ -52,10 +54,36 @@ def export():
                 items=[record(h, items, langs, shared) for h in public.values()])
 
 
+class LinkCheck(HTMLParser):
+    def __init__(self, page, files):
+        super().__init__()
+        self.page = page
+        self.files = files
+
+    def handle_starttag(self, tag, attrs):
+        href = dict(attrs).get('href')
+        if not href or href.startswith('#'):
+            return
+        url = urlsplit(urljoin(self.page, href))
+        if url.hostname != 'testableuniverse.com':
+            return
+        path = unquote(url.path)
+        assert path != '/en' and not path.startswith('/en/'), f'{self.page}: legacy link {href}'
+        assert path in self.files or path.rstrip('/') + '/index.html' in self.files, f'{self.page}: broken link {href}'
+
+
 def self_check(data):
-    if (SITE / 'dist/index.html').exists():
-        sitemap = (SITE / 'dist/sitemap-0.xml').read_text(encoding='utf8')
-        assert not re.search(r'<loc>https?://[^/<]+/?</loc>', sitemap), 'Root redirect in sitemap'
+    dist = SITE / 'dist'
+    if dist.exists():
+        sitemap = (dist / 'sitemap-0.xml').read_text(encoding='utf8')
+        assert '<loc>https://testableuniverse.com/</loc>' in sitemap, 'Missing English homepage'
+        assert 'testableuniverse.com/en/' not in sitemap, 'Legacy URL in sitemap'
+        files = {'/' + p.relative_to(dist).as_posix() for p in dist.rglob('*') if p.is_file()}
+        for page in dist.rglob('*.html'):
+            path = page.relative_to(dist).as_posix().removesuffix('index.html')
+            links = LinkCheck('https://testableuniverse.com/' + path, files)
+            links.feed(page.read_text(encoding='utf8'))
+            links.close()
     original = hypotheses()
     assert {i['id'] for i in data['items']} == {k for k, h in original.items() if h['stage'] != 'draft'}
     for item in data['items']:

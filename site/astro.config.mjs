@@ -4,12 +4,10 @@ import data from './generated.json' with { type: 'json' };
 
 export default defineConfig({
   site: 'https://testableuniverse.com',
-  redirects: { '/': '/en/' },
   integrations: [starlight({
     title: data.project.name,
     description: data.project.tagline.en,
-    defaultLocale: 'en',
-    locales: Object.fromEntries(Object.entries(data.languages).map(([lang, label]) => [lang, { label, lang }])),
+    locales: Object.fromEntries(Object.entries(data.languages).map(([lang, label]) => [lang === 'en' ? 'root' : lang, { label, lang }])),
     pagefind: false,
     favicon: '/orbit.svg',
     tableOfContents: false,

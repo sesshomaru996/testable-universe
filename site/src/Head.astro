@@ -2,9 +2,17 @@
 import Head from '@astrojs/starlight/components/Head.astro';
 const route = Astro.locals.starlightRoute;
 // Only the localized routes have counterparts; the shared 404 does not.
-if (!Astro.params.lang) route.head = route.head.filter(tag => !tag.attrs?.hreflang);
+if (route.id === '404') {
+  route.head = route.head.filter(({ attrs }) =>
+    !attrs?.hreflang && attrs?.rel !== 'canonical' && attrs?.property !== 'og:url');
+}
+const canonical = route.head.find(tag => tag.attrs?.rel === 'canonical')?.attrs.href;
 const image = new URL('/preview.png', Astro.site).href;
 ---
 <Head/>
+{canonical && <script type="application/ld+json" is:inline set:html={JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'WebPage', url: canonical, inLanguage: route.lang,
+  name: route.entry.data.title,
+}).replace(/</g, '\\u003c')}/>}
 <meta property="og:image" content={image}/>
 <meta name="twitter:image" content={image}/>
