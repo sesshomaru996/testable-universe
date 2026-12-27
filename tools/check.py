@@ -45,14 +45,18 @@ def runs(h, t): return [r for r in results(h) if r['test'] == t['id']]
 
 def sane(r, t): return abs(r['sanity'] - t['sanity']['published']) <= t['sanity']['error']
 
-def verdict(h, t):
-    every = runs(h, t); now = [r for r in every if r['version'] == h['version']]
+def middle_value(now):
+    values = sorted(r['value'] for r in now)
+    return values[len(values) // 2] if values else None
+
+def verdict(h, t, get_runs=runs):
+    every = get_runs(h, t); now = [r for r in every if r['version'] == h['version']]
     if not every: return 'not run'
     if not now: return 'needs rerun'
     if not all(sane(r, t) for r in now): return 'void: sanity check failed'
-    values = sorted(r['value'] for r in now)
-    if values[-1] - values[0] > t['tolerance']: return 'void: runs disagree'
-    middle = values[len(values) // 2]; gain = min(r.get('gain_over_baseline', 0) for r in now)
+    values = [r['value'] for r in now]
+    if max(values) - min(values) > t['tolerance']: return 'void: runs disagree'
+    middle = middle_value(now); gain = min(r.get('gain_over_baseline', 0) for r in now)
     if t['data_known_before'] == 'unseen' and 'beats_baseline_if' in t and limit(t['beats_baseline_if'])(gain):
         return 'beats the baseline on unseen data'
     if limit(t['refuted_if'])(middle): return 'refuted'
@@ -62,11 +66,11 @@ def human(r):
     runner = r.get('runner'); name = runner.get('human') if isinstance(runner, dict) else None
     return name.strip().casefold() if isinstance(name, str) else ''
 
-def model_label(h):
+def model_label(h, get_runs=runs):
     label = 0; authors = {h['author']['human'].strip().casefold()}
     if (h['id'], h['version']) == ('H-0001', '1.0.0'): authors.add('@owner')  # original runner name
     for t in h['tests']:
-        now = [r for r in runs(h, t) if r['version'] == h['version'] and sane(r, t)]
+        now = [r for r in get_runs(h, t) if r['version'] == h['version'] and sane(r, t)]
         own = [r['value'] for r in now if human(r) in authors]
         if not own: continue
         label = max(label, 1)
@@ -119,6 +123,11 @@ def history(H, base):
 HEADINGS = ['Short answer', 'The idea, step by step', 'Next to the other hypotheses', 'What would settle it',
             'Where I lean', 'What changed on this page', 'Limits of this page', 'Read next']
 
+def counted_value(text):
+    roots = [json.loads(line)['root'] for line in text.splitlines() if line.strip()]
+    if not all(map(finite, roots)): raise ValueError('invalid root')
+    return f'{sum(x > 0 for x in roots)}/{len(roots)}'
+
 def facts(root=ROOT, err=None):
     """Validate shared facts and resolve counts inside the repository."""
     out = {}
@@ -144,9 +153,7 @@ def facts(root=ROOT, err=None):
                 p = (root / f['count']).resolve()
                 if not p.is_relative_to(root.resolve()) or not p.is_file(): raise ValueError('expected a file inside the repository')
                 if p.name.lower().startswith('.env'): raise ValueError('not a run file')
-                roots = [json.loads(line)['root'] for line in read(p).splitlines() if line.strip()]
-                if not all(map(finite, roots)): raise ValueError('invalid root')
-                f['value'] = f'{sum(x > 0 for x in roots)}/{len(roots)}'
+                f['value'] = counted_value(read(p))
             except (OSError, RuntimeError, KeyError, TypeError, ValueError) as e:
                 report(f'{i}: invalid count: {e}'); continue
         else:

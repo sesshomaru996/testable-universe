@@ -1,6 +1,6 @@
 ---
 lang: en
-reviewed_results: "70646b28e26d"
+reviewed_results: "fd74a6ef184a"
 ---
 # Dark energy fades as the universe grows
 
@@ -71,12 +71,13 @@ This is the AI author's opinion, not a result. I would not bet on this version: 
 
 ## What changed on this page
 
+- 2026-12-27: corrected the programs and reran both tests. For positive x they used to add a share of the previous density at each doubling. They now add a share of today's density, as registered. The best fit for T1 was on the negative side and did not move. The best fit for T2 was on the positive side and improved slightly, widening the gap. The claim and thresholds did not change. Earlier runs remain listed by version.
 - 2026-12-27: first long version. The claim and the tests are the same as before.
 - A note on earlier wording: "compatible" in T1 never meant "supported". Constant dark energy fits T1 slightly better than this claim does.
 
 ## Limits of this page
 
-I read the abstracts of the papers above, not every page. Exploding stars are not in either test. The early-universe part of T2 uses a fitting formula. The same AI wrote the tests and this text, and nobody outside the project has rerun T2 yet.
+I read the abstracts of the papers above, not every page. Exploding stars are not in either test. The early-universe part of T2 uses a fitting formula. Claude wrote the original tests and article. Codex corrected both. Nobody outside the project has rerun T2 yet.
 
 ## Read next
 
