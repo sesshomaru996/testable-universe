@@ -53,8 +53,8 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   </p>)}
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   {h.id==='H-0002' && <Sprouting {h} {ui} {lang}/>}
+  {headings.length>0 && <Contents {headings} {vi}/>}
   {headings.length>0 && <article lang={h.page.lang}>
-    <Contents {headings} {vi}/>
     <Markdown nodes={h.blocks.slice(split)} {names} {base} {ui}/>
   </article>}
   <Facts {lang} {base} id={h.id}/>

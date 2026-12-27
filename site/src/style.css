@@ -120,7 +120,9 @@ output {display:block;padding-top:.85rem}
 .command,aside,.conditions {background:#0b1020;border-radius:.6rem;padding:1rem;margin-top:1rem}
 .command code {user-select:all}
 button {font-size:.9rem;font-weight:600}
-.reading {max-width:70ch;font-size:1.07rem;line-height:1.75}
+.reading {font-size:1.07rem;line-height:1.75}
+/* Text keeps a readable line length; tables, models and panels may use the whole column. */
+.reading :is(p,ul,ol,h2,h3,aside,blockquote,pre,.meta),.contents {max-width:70ch}
 main:has(.reading) h1 {max-width:none;font-size:clamp(2rem,4vw,3rem)}
 .reading article h2,.reading>h2,.contents {margin-top:2.4rem}
 .reading :target {border-left:3px solid var(--mint);padding-left:.75rem}
@@ -133,7 +135,14 @@ summary:hover,li::marker,summary::marker {color:var(--mint)}
 .prose>p:first-child {margin-top:0}
 .prose>h2 {border-top:1px solid var(--line);padding-top:1.6rem}
 .reading li {padding-left:.25rem}
-.contents ol {columns:17rem;line-height:1.45}
+.contents ol {columns:17rem;column-gap:2.5rem;line-height:1.45}
+@media(width > 68rem) {
+  .reading:has(>.contents) {display:grid;grid-template-columns:minmax(0,1fr) 19rem;column-gap:3rem;align-content:start}
+  .reading:has(>.contents)>* {grid-column:1;min-width:0}
+  .reading>.contents {grid-column:2;grid-row:1/span 500;align-self:start;position:sticky;top:calc(var(--sl-nav-height) + 1rem);
+    max-height:calc(100vh - var(--sl-nav-height) - 2rem);overflow:auto;margin-top:0}
+  .reading>.contents ol {columns:1}
+}
 .contents li {break-inside:avoid}
 .scroll {max-width:100%;overflow-x:auto;margin:1.25rem 0}
 .scroll table {width:100%;border-collapse:collapse;font-size:.96rem;line-height:1.5}

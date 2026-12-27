@@ -24,7 +24,6 @@ import fasterVi from '../text/faster-than-light.vi.md?raw';
 import contactEn from '../text/contact.en.md?raw';
 import contactVi from '../text/contact.vi.md?raw';
 import rerunText from '../../../docs/RERUN.md?raw';
-import { fromMarkdown } from 'mdast-util-from-markdown';
 import { toString } from 'mdast-util-to-string';
 
 export function getStaticPaths() {
@@ -42,7 +41,7 @@ const vi = lang==='vi';
 const prose = vi ? {about:aboutVi, guide:guideVi, 'black-holes':holesVi, 'faster-than-light':fasterVi, contact:contactVi} : {about:aboutEn, guide:guideEn, 'black-holes':holesEn, 'faster-than-light':fasterEn, contact:contactEn};
 const blocks = prose[path] && article(prose[path]);
 const h = ctx.items.find(item => path === 'h/'+item.id);
-const rerun = path==='rerun' && fromMarkdown(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]).children;
+const rerun = path==='rerun' && article(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]);
 const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);
 const title = rerun ? toString(rerun[0]) : path==='rules' ? heading.trim().slice(2) :
   h?.page.title ?? (path ? ctx.ui['nav.'+(path==='hypotheses' ? 'catalogue' : path)] : project.name[lang]);
@@ -60,11 +59,12 @@ const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.
   {blocks ? <article class="reading prose">
     {vi && <small>{ctx.ui['translation.unchecked']}</small>}
     <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
-    {path!=='contact' && <Contents headings={blocks.filter(b => b.depth===2)} {vi}/>}
+    <Contents headings={blocks.filter(b => b.depth===2)} {vi}/>
     <Markdown nodes={blocks.slice(1)} {...ctx}/>
   </article> :
-    rerun ? <div class="reading"><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
+    rerun ? <div class="reading"><Contents headings={rerun.filter(b => b.depth===2)} {vi}/><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
     path==='rules' ? <div class="reading">
+      <Contents headings={sections.map(s => ({ id:'rule-'+s[0], title:s.split(/\r?\n/)[0] }))} {vi}/>
       {sections.map(section => <>
         {section.startsWith('J. ') && <aside>{vi
           ? 'Lưu ý về mục J: hiện đã tắt sàng lọc bằng AI. Chủ dự án đọc từng bài gửi đến.'
