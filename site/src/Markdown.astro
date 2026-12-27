@@ -1,14 +1,20 @@
 ---
-const { nodes, base, ui } = Astro.props;
+import Field from './Field.astro';
+const { nodes, base, ui, names = [] } = Astro.props;
 const tags = { paragraph:'p', strong:'strong', emphasis:'em', listItem:'li', blockquote:'blockquote',
   inlineCode:'code', code:'pre', break:'br', thematicBreak:'hr' };
 ---
 {nodes.map(node => {
+  const name = node.type==='text' && names.find(n => node.value.includes(n));
+  if (name) return node.value.split(name).map((value,i) => <>
+    {i>0 && <Field lang="vi" text={name}/>}
+    <Astro.self nodes={[{type:'text',value}]} {names}/>
+  </>);
   const link = node.type === 'link' && /^(https?:\/\/|#|\/(?!\/))/.test(node.url);
   const Tag = link ? 'a' : node.type === 'list' ? (node.ordered ? 'ol':'ul') :
     node.type === 'heading' ? 'h'+Math.max(2,node.depth) : tags[node.type] ?? 'span';
   return <>
-    <Tag href={link ? node.url : undefined} start={node.start}>{node.children ? <Astro.self nodes={node.children} {base} {ui}/> : node.value}</Tag>
+    <Tag href={link ? node.url : undefined} start={node.start}>{node.children ? <Astro.self nodes={node.children} {names} {base} {ui}/> : node.value}</Tag>
     {base && node.type==='inlineCode' && node.value.includes('tools/run.py ') &&
       <a href={base+'rerun/'}> {ui.first} →</a>}
   </>;

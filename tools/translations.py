@@ -7,7 +7,7 @@
    python tools/translations.py api OUT_DIR       write the read-only API as plain files"""
 import json, pathlib, re, sys
 from common import CALL, ROOT, TYPED, dump, fingerprint, hypotheses, languages, load, page, read, write
-from check import base_changed, model_label, verdict
+from check import base_changed, model_label, runs, verdict
 
 LINK = re.compile(r'https?://[^\s)>\]]+'); HEAD = re.compile(r'^#{1,4} ', re.M); BOLD = re.compile(r'\*\*[^*]+\*\*')
 CODE = re.compile(r'`[^`]+`'); HTML = re.compile(r'<\s*/?\s*[a-zA-Z!]'); HIDDEN = re.compile('[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]')
@@ -82,9 +82,11 @@ def api(out, root=ROOT):
         titles = {c: page(h['dir'] / f'index.{c}.md')[1].strip().splitlines()[0].lstrip('# ') for c in L if (h['dir'] / f'index.{c}.md').exists()}
         card = {'id': h['id'], 'version': h['version'], 'title': titles, 'topic': h['topic'], 'level': h['level'], 'stage': h['stage'],
                 'model': model_label(h), 'tests': {t['id']: verdict(h, t) for t in h['tests']}, 'base_changed': base_changed(h, H),
+                'model_only': {t['id']: t.get('about') == 'model' for t in h['tests']},
                 'languages': {c: state(h, c) for c in others}}
         cards.append(card)
         write(out / f"hypotheses/{h['id']}.json", dump({**card, 'claim': h['claim'], 'baseline': h['baseline'], 'links': h['links'],
+              'runs': {t['id']: runs(h, t) for t in h['tests']},
               'conditions': [{k: t.get(k) for k in ('id', 'data', 'data_known_before', 'refuted_if', 'compatible_if', 'tolerance', 'not_covered')} for t in h['tests']],
               'text': {c: filled(h, page(h['dir'] / f'index.{c}.md')[1]).strip() for c in titles}}))
     write(out / 'index.json', dump({'api': 'v1', 'project': load(root / 'project.yml'), 'languages': L, 'catalogue': load(root / 'catalogue/catalogue.yml'), 'hypotheses': cards}))

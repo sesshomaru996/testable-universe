@@ -1,4 +1,6 @@
-What this adds (one):  hypothesis | model | rerun | correction | translation | rule
+**Do not send new hypotheses by pull request. Pull requests are public immediately.**
+
+What this adds (one):  model | rerun | correction | translation | rule
 Hypothesis and version:
 Which number would show it wrong?   (your own words)
 Who has done this before?           (link)

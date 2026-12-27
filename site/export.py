@@ -27,6 +27,7 @@ def record(h, all_h, langs):
         tests.append({**t, 'verdict': check.verdict(h, t), 'runs': check.runs(h, t),
                       'command': f"python tools/run.py {h['id']} {t['id']}"})
     return {**{k: v for k, v in h.items() if k != 'dir'}, 'tests': tests,
+            'folder': h['dir'].relative_to(ROOT).as_posix(),
             'model': check.model_label(h), 'warnings': check.base_changed(h, all_h),
             'pages': {lang: article(h, lang) for lang in langs}}
 

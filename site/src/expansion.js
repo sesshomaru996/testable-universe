@@ -16,6 +16,10 @@ function initExpansion(loadSpace) {
   stop.onclick = halt;
   slider.oninput = () => {
     halt();
+    const exploring = slider.valueAsNumber !== Number(slider.defaultValue);
+    get('claim').hidden = exploring;
+    get('explore').hidden = get('notice').hidden = !exploring;
+    get('comparison').hidden = true;
     get('value').value = slider.value;
     get('turn').textContent = get('end').textContent = '—';
     get('prompt').style.display = '';
@@ -32,6 +36,7 @@ function initExpansion(loadSpace) {
     const Space = loadSpace();
     const selected = expansion(Space, slider.valueAsNumber), constant = expansion(Space, 0);
     get('prompt').style.display = 'none';
+    get('comparison').hidden = false;
     const end = selected.end;
     get('turn').textContent = format(selected.turn);
     get('end').textContent = format(end);

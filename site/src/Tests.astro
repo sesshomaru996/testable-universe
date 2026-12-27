@@ -1,5 +1,6 @@
 ---
-const { items, ui, base } = Astro.props;
+import Field from './Field.astro';
+const { items, ui, base, lang } = Astro.props;
 const rows = items.flatMap(h => h.stage==='closed' ? [] : h.tests.map(t => ({h,t})));
 // Keep source order for ties; do not estimate runtimes from the command.
 rows.sort((a,b) => (a.t.seconds ?? Infinity) - (b.t.seconds ?? Infinity) ||
@@ -14,10 +15,11 @@ rows.sort((a,b) => (a.t.seconds ?? Infinity) - (b.t.seconds ?? Infinity) ||
     {group.map(({h,t}) => <article class="panel">
       <div class="meta"><b>{h.id} / {t.id}</b> <span class="badge">{t.label}</span></div>
       <h3><a href={h.href+'#'+t.id}>{h.page.title} →</a></h3>
-      <p>{t.data.name} · {ui.tolerance}: {t.tolerance}</p>
+      <p><Field {lang} text={t.data.name}/> · {ui.tolerance}: {t.tolerance}</p>
       <div class="command"><code>{t.command}</code>
-        <button data-done={ui.copied}>{ui.copy}</button>
+        <button aria-label={ui.copy+' '+h.id+' '+t.id} data-done={ui.copied} data-failed={ui.copyFailed}>{ui.copy}</button>
       </div>
+      <div role="status" aria-live="polite"></div>
       <a href={base+'rerun/'}>{ui.first} →</a>
     </article>)}
   </section>;
@@ -25,13 +27,16 @@ rows.sort((a,b) => (a.t.seconds ?? Infinity) - (b.t.seconds ?? Infinity) ||
 <script>
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-done]')) {
     const code = btn.previousElementSibling!;
-    const label = btn.textContent;
+    const status = btn.parentElement!.nextElementSibling!;
     btn.addEventListener('click',async () => {
+      status.textContent = "";
       try {
         await navigator.clipboard.writeText(code.textContent!);
-        btn.textContent = btn.dataset.done!;
-        setTimeout(() => btn.textContent = label, 2000);
-      } catch { window.getSelection()?.selectAllChildren(code); }
+        status.textContent = btn.dataset.done!;
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        status.textContent = btn.dataset.failed!;
+      }
     });
   }
 </script>

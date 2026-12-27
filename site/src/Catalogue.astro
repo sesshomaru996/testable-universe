@@ -24,7 +24,8 @@ const filters = [
   return <section data-group={topic.id}>
     <h2>{topic[lang]}</h2>
     {group.map(h => <Card {h} {ui} />)}
-    <p class="empty" hidden={group.length>0}>{ui.empty} · <a href={base+'submit/'}>{ui['nav.submit']} →</a></p>
+    <p class="empty" hidden={group.length>0}>{group.length ? ui.noMatch : ui.empty} ·
+      {group.length ? <a href={base+'hypotheses/'}>{ui.clear}</a> : <a href={base+'translate/'}>{ui.contribute} →</a>}</p>
   </section>;
 })}
 <script>

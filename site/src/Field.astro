@@ -1,0 +1,33 @@
+---
+const { lang, text } = Astro.props;
+// Match the English wording, not the hypothesis ID: changed prose falls back to English.
+const vi = {
+  'DESI DR2 BAO, Table IV, # numbers': 'DESI DR2 BAO, bảng IV, # số liệu',
+  'T1 data + CMB angle and densities': 'Dữ liệu T1 cộng với góc và các mật độ suy ra từ bức xạ nền vi sóng (CMB)',
+  'constant dark energy (LCDM)': 'năng lượng tối không đổi (LCDM)',
+  'Expansion stops about # Gyr after the Big Bang, collapse at about # Gyr': 'Vũ trụ ngừng nở khoảng # tỷ năm sau Vụ Nổ Lớn và co sập khoảng # tỷ năm sau Vụ Nổ Lớn.',
+  'Flat space, ordinary matter and light behave as in the standard model': 'Không gian phẳng, vật chất thông thường và ánh sáng tuân theo mô hình chuẩn',
+  'Same as T1, and early-universe physics is standard': 'Như T1 và giả sử vũ trụ sơ khai cũng tuân theo các định luật vật lý chuẩn',
+  'omega_m at x=#': 'omega_m khi x=#',
+  'supernovae, early universe': 'siêu tân tinh, vũ trụ sơ khai',
+  'supernovae': 'siêu tân tinh',
+  'recombination redshift from a fitting formula, calibrated once': 'độ dịch đỏ lúc tái kết hợp được ước tính bằng công thức khớp dữ liệu, hiệu chuẩn một lần',
+  'Under the usual rules, a self-copying string takes root (nroot > #) in about half of model universes.': 'Theo luật thông thường, chuỗi tự sao chép nảy mầm (nroot > #) trong khoảng một nửa số vũ trụ mô hình.',
+  'Recorded frequency in model universes #..#': 'Tần suất ghi nhận trong các vũ trụ mô hình số # đến #',
+  'A similar share should take root in a fresh batch under the same rules.': 'Với cùng luật, tỷ lệ nảy mầm trong đợt mới dự kiến sẽ tương tự.',
+  'Model universes #..#': 'Các vũ trụ mô hình số # đến #',
+  'Count a universe once if nroot > # by tick T, even if the lineage later disappears.': 'Tính mỗi vũ trụ một lần nếu nroot > # chậm nhất ở bước T, dù dòng đó sau này biến mất.',
+  'Universes #..# matching the first root tick in tests/roots.json (# if none)': 'Số vũ trụ từ # đến # có bước nảy mầm đầu tiên khớp với tests/roots.json (# nếu không nảy mầm)',
+  'Other rules or the real universe.': 'Các luật khác hoặc vũ trụ thật.',
+  'At the start there were four dimensions of space and no time. One of them then became time.': 'Ban đầu có bốn chiều không gian và chưa có thời gian. Sau đó một chiều trở thành thời gian.',
+  'Three dimensions remained spatial.': 'Ba chiều còn lại vẫn là chiều không gian.',
+  'The general idea predicts no number we can check. We need a version that fixes where to set the initial conditions and predicts a number for what we should see in the sky before we look at the data.': 'Ý tưởng chung chưa dự đoán được con số nào để kiểm tra. Cần một phiên bản ấn định thời điểm đặt điều kiện ban đầu và dự đoán một con số sẽ đo được trên bầu trời trước khi xem dữ liệu.',
+  'Claude, wrote text and code': 'Claude, viết nội dung và mã',
+  'Claude and Codex, wrote text and code': 'Claude và Codex, viết nội dung và mã',
+  'Claude and Codex, wrote the text': 'Claude và Codex, viết nội dung',
+};
+const numbers = [];
+const key = text.replace(/\b\d+(?:\.\d+)?\b/g, n => { numbers.push(n); return '#'; });
+const translated = lang === 'vi' && vi[key]?.replace(/#/g, () => numbers.shift());
+---
+<span lang={translated ? 'vi' : 'en'}>{translated || text}</span>

@@ -1,7 +1,19 @@
 ---
+import Field from './Field.astro';
 import Markdown from './Markdown.astro';
 import Expansion from './Expansion.astro';
 const { h, items, ui, base, lang } = Astro.props;
+const vi = lang==='vi';
+const format = n => n.toLocaleString(lang, { maximumFractionDigits: 2 });
+const names = h.page.lang==='vi' ? h.tests.map(t => t.data.name).filter(Boolean) : [];
+const repo = 'https://github.com/sesshomaru996/testable-universe';
+const folder = repo+'/tree/main/'+h.folder;
+const refs = ref => ref.split(/(arXiv:\d+\.\d+)/g).filter(Boolean).map(text => {
+  const href = text.startsWith('arXiv:') ? 'https://arxiv.org/abs/'+text.slice(6) :
+    text.startsWith('https://') ? text : text.startsWith('later/') ? repo+'/blob/main/'+text :
+    text.startsWith('model/') ? repo+'/blob/main/'+h.folder+'/'+text : undefined;
+  return { text, href };
+});
 const values = obj => Object.entries(obj ?? {}).map(([k,v]) => k+' = '+v).join(', ');
 const related = items.filter(other => other.links.some(l => l.to.split('@')[0]===h.id));
 ---
@@ -10,22 +22,46 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   <div class="meta"><b>{h.id}</b> · v{h.version} · {h.levelText} · {ui.model}: {h.modelText}</div>
   {h.page.state!=='source' && <aside>{ui['translation.'+h.page.state].replace('{name}',h.page.reviewer)}</aside>}
   {h.warnings.map(message => <aside lang="en">{message}</aside>)}
-  <div lang={h.page.lang}><Markdown nodes={h.blocks} {base} {ui}/></div>
+  <div lang={h.page.lang}><Markdown nodes={h.blocks.slice(0,1)} {names} {base} {ui}/></div>
+  {h.tests.length>1 && <p>{vi
+    ? 'Các phép thử có thể cho kết luận khác nhau vì dùng dữ liệu và giả định khác nhau.'
+    : 'Tests can disagree because they use different data and assumptions.'}</p>}
+  {h.tests.map(t => <p>
+    <strong>{t.id}:</strong> <Field {lang} text={t.data.name}/>.
+    {h.tests.length>1 && <> <Field {lang} text={t.bridge}/>.</>}
+    {t.middle && t.key!=='void' && <>
+      {t.middle.sprouted != null && (vi
+        ? ' Số vũ trụ nảy mầm: ' : ' Universes with a new lineage: ')}
+      {t.middle.sprouted != null && t.middle.sprouted+' / '+t.middle.universes+'. '}
+      {h.id==='H-0001' ? (vi ? ' So với bản khớp nhất, mệnh đề kém ' : ' Compared with the best fit, the claim loses ') : ui.statistic+': '}
+      <b>{format(t.middle.value)}</b>{h.id==='H-0001' && (vi ? ' điểm' : ' points')},
+      {t.key==='compatible' ? (vi ? ' dưới ngưỡng tương thích ' : ' below the compatibility threshold of ')+t.compatible_if.replace(/^<\s*/, '') :
+       t.key==='refuted' ? (vi ? ' đạt hoặc vượt ngưỡng bác bỏ ' : ' at or above the rejection threshold of ')+t.refuted_if.replace(/^>=\s*/, '') :
+       ' '+ui.compatible+' '+t.compatible_if+'; '+ui.wrong+' '+t.refuted_if}.
+    </>}
+    <strong> {t.label}</strong>
+  </p>)}
+  {h.id==='H-0001' && <aside>
+    {vi ? 'Khi' : 'For'} <code>x &gt; 0</code>, {vi ? 'các chương trình dùng' : 'the programs use'} <code>(1+x)^log2(a)</code>
+    {vi ? ' thay cho hệ số trong công thức đã đăng ký. Một lần kiểm tra riêng dùng công thức đã đăng ký cho mọi x cho điểm chênh lệch T2 cao hơn một chút. Lần này không được ghi vào danh sách kết quả.'
+        : ' instead of the factor in the registered formula. A one-off check using the registered formula for every x gave a slightly larger T2 gap. It was not a recorded run.'}
+  </aside>}
+  <div lang={h.page.lang}><Markdown nodes={h.blocks.slice(1)} {names} {base} {ui}/></div>
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   <section class="panel">
     <h2>{ui.claim}</h2>
-    <code lang="en">{h.claim.formula}</code>
+    <code><Field {lang} text={h.claim.formula}/></code>
     <p>{values(h.claim.value)}</p>
-    <p lang="en">{h.claim.consequence}</p>
-    {h.baseline.name && <p><strong>{ui.baseline}:</strong> {h.baseline.name} {values(h.baseline.value)}</p>}
+    <p><Field {lang} text={h.claim.consequence}/></p>
+    {h.baseline.name && <p><strong>{ui.baseline}:</strong> <Field {lang} text={h.baseline.name}/> {values(h.baseline.value)}</p>}
   </section>
-  {!h.tests.length && <p><strong>{ui['label.untestable']}</strong> — {h.why_not_testable}</p>}
+  {!h.tests.length && <p><strong>{ui['label.untestable']}</strong> — <Field {lang} text={h.why_not_testable}/></p>}
   {h.tests.map(t => <section id={t.id}>
     <h2>{t.id} <span class="badge">{t.label}</span></h2>
     {t.about==='model' && <aside>{ui['model.caption']}</aside>}
-    <p><strong>{ui.data}:</strong> {t.data.name} · {t.data.ref}</p>
+    <p><strong>{ui.data}:</strong> <Field {lang} text={t.data.name}/></p>
     <p><code>{t.statistic}</code></p>
-    <p>{ui.sanity}: <span lang="en">{t.sanity.quantity}</span> = {t.sanity.published} ± {t.sanity.error}</p>
+    <p>{ui.sanity}: <Field {lang} text={t.sanity.quantity}/> = {t.sanity.published} ± {t.sanity.error}</p>
     <div class="conditions">
       <div>{ui.wrong}<b>{t.refuted_if}</b></div>
       <div>{ui.compatible}<b>{t.compatible_if}</b></div>
@@ -36,11 +72,24 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
     {t.runs.map(r => <div class="run">
       <div><b>{r.runner.human}</b> · {r.ran_on} · v{r.version}<br/><code>{r.code}</code>
         <br/><small>{r.machine} · {ui.sanity}: {r.sanity}</small></div>
-      <strong>{r.sprouted != null && `${r.sprouted} / ${r.universes} · `}{r.value}</strong>
+      <strong>{r.sprouted != null && `${r.sprouted} / ${r.universes} · `}{ui.statistic}: {format(r.value)}</strong>
     </div>)}
     <code>{t.command}</code><br/>
     <a href={base+'rerun/'}>{ui.first} →</a>
   </section>)}
+  <section>
+    <h2>{vi ? 'Nguồn, giả định và người đóng góp' : 'Sources, assumptions and contributors'}</h2>
+    <p>{vi ? 'Tác giả' : 'Author'}: {h.author.human} · AI: <Field {lang} text={h.author.ai}/></p>
+    <p>{vi ? 'Công trình trước' : 'Prior work'}: {h.prior_work.map(ref => refs(ref).map(({text,href}) => <a {href}>{text} </a>))}</p>
+    {h.tests.map(t => <p><strong>{t.id}</strong> · {refs(t.data.ref).map(({text,href}) => href ? <a {href}>{text}</a> : text)}<br/>
+      {vi ? 'Giả định' : 'Assumptions'}: <Field {lang} text={t.bridge}/><br/>
+      {vi ? 'Không xét' : 'Not covered'}: <Field {lang} text={t.not_covered}/>
+      {t.approximations?.map(text => <><br/>{vi ? 'Xấp xỉ' : 'Approximation'}: <Field {lang} {text}/></>)}
+    </p>)}
+    <p><a href={folder}>{h.id} · GitHub</a>
+      {h.tests.length>0 && <> · <a href={folder+'/model/'}>{ui.model}</a> · <a href={'/api/v1/hypotheses/'+h.id+'.json'}>{ui.runs} (JSON)</a></>}
+    </p>
+  </section>
   {h.links.length > 0 && <h2>{ui.links}</h2>}
   {h.links.map(l => <p>{l.type}: <a href={base+'h/'+l.to.split('@')[0]+'/'}>{l.to}</a></p>)}
   {related.length > 0 && <h2>{ui.incoming}</h2>}

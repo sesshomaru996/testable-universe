@@ -5,7 +5,9 @@ import { toString } from 'mdast-util-to-string';
 export const { project, catalogue, languages, translations } = data;
 const extra = {
   en: {
-    modelOnly: 'Model only', single: '1 hypothesis',
+    noMatch: 'No matches for these filters', copyFailed: 'Copy failed. Copy the selected command manually.',
+    contribute: 'Help translate a page', closed: 'New hypothesis submissions are not open yet.',
+    statistic: 'Test statistic', modelOnly: 'Model only', single: '1 hypothesis',
     all: 'All', clear: 'Reset', empty: 'Nothing here yet', latest: 'Latest verdicts',
     browse: 'Browse hypotheses', soon: 'Not open yet', minutes: 'min', model: 'Model',
     claim: 'Claim', baseline: 'Baseline', wrong: 'Refuted if', compatible: 'Compatible if',
@@ -30,7 +32,9 @@ const extra = {
     send: 'Sending via POST /v1/translations is not open yet. When it opens, use templates/translation.json with the same source_hash. Both routes use the same checks and review.',
   },
   vi: {
-    modelOnly: 'Chỉ trong mô hình',
+    noMatch: 'Không có kết quả khớp với bộ lọc', copyFailed: 'Không sao chép được. Hãy tự sao chép lệnh đã chọn.',
+    contribute: 'Giúp dịch một trang', closed: 'Chưa mở nhận giả thuyết mới.',
+    statistic: 'Giá trị thống kê', modelOnly: 'Chỉ trong mô hình',
     all: 'Tất cả', clear: 'Đặt lại', empty: 'Chưa có gì ở đây', latest: 'Kết luận mới nhất',
     browse: 'Xem các giả thuyết', soon: 'Chưa mở', minutes: 'phút', model: 'Mô hình',
     claim: 'Mệnh đề', baseline: 'Mốc so sánh', wrong: 'Bị bác nếu', compatible: 'Tương thích nếu',
@@ -64,7 +68,7 @@ function resultKey(verdict) {
 }
 
 export function localize(lang) {
-  const ui = { ...extra[lang], ...data.ui[lang] };
+  const ui = { ...extra[lang], ...data.ui[lang], 'nav.submit': lang === 'vi' ? 'Đóng góp' : 'Contribute' };
   const items = data.items.map(h => {
     const page = h.pages[lang];
     const blocks = fromMarkdown(page.body).children;
@@ -74,7 +78,8 @@ export function localize(lang) {
       const key = resultKey(t.verdict);
       const current = t.runs.filter(r => r.version === h.version);
       const verdict = ui['label.' + key] ?? t.verdict;
-      return { ...t, key, label: t.about === 'model' ? ui.modelOnly + ' · ' + verdict : verdict,
+      current.sort((a,b) => a.value - b.value); // Same middle run as check.verdict.
+      return { ...t, key, middle: current[Math.floor(current.length / 2)], label: t.about === 'model' ? ui.modelOnly + ' · ' + verdict : verdict,
         latest: current.map(r => r.ran_on).sort().at(-1),
         waiting: h.stage !== 'closed' && (['void', 'rerun', 'not_run'].includes(key) ||
           !current.some(r => r.independent_of_author)) };

@@ -19,6 +19,7 @@ body {background:#0a0d19; color:var(--soft); line-height:1.6; overflow-wrap:anyw
 :focus-visible {outline:3px solid var(--mint);outline-offset:4px}
 a {color:var(--violet);text-decoration:none}
 a:hover {color:var(--mint)}
+.reading a,main p a,.panel>a {text-decoration:underline;text-underline-offset:.18em}
 header.header {border-color:var(--line)}
 .bar,.sl-container {width:min(67.5rem,92%);margin:auto}
 .bar,.brand,nav,.languages,.doorhead,.command,.run,.action,.conditions,.labels a {
@@ -70,7 +71,7 @@ form {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:1rem;a
 form a {padding:.65rem}
 label {font-size:.9rem;min-width:0}
 select,button {font:inherit;padding:.66rem .85rem;border:0}
-select {display:block;width:100%;background:#14192c;color:var(--ink);border:1px solid #444961;border-radius:.5rem;margin-top:.4rem;text-overflow:ellipsis}
+select {display:block;width:100%;background:#14192c;color:var(--ink);border:1px solid #777f9d;border-radius:.5rem;margin-top:.4rem;text-overflow:ellipsis}
 output {display:block;padding-top:.85rem}
 .empty {padding-bottom:1rem;border-bottom:1px solid var(--line)}
 .card {display:grid;grid-template-columns:1.9fr 1fr;gap:2rem}
@@ -118,6 +119,7 @@ code,pre {font:.95rem/1.55 ui-monospace,Consolas,monospace;color:var(--mint);whi
   .languages {margin:0}
   .reading h2 {flex-wrap:wrap}
 }
+@media(width < 400px) {form {grid-template-columns:1fr}}
 .reading pre {margin:.8rem 0}
 .reading ol {list-style:decimal;padding-left:1.6rem}
 .reading li+li {margin-top:.6rem}
