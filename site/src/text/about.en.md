@@ -10,7 +10,7 @@ AI can help produce plausible explanations faster than people can check them. Th
 
 ## Who can use this?
 
-If you're curious, read the short answer and look for what remains unknown. If you work with data, trace a number to its [source](/en/facts/) or challenge an assumption. If you write code, try to reproduce a run. If you read both languages, check whether a translation makes a stronger claim than the original.
+If you're curious, read the short answer and look for what remains unknown. If you work with data, trace a number to its [source](/facts/) or challenge an assumption. If you write code, try to reproduce a run. If you read both languages, check whether a translation makes a stronger claim than the original.
 
 ## From idea to verdict
 
@@ -29,8 +29,8 @@ If you're curious, read the short answer and look for what remains unknown. If y
 
 People may use AI to write, code or translate. They must say which tool did what and take responsibility for the work. AI screening is off. The project owner reads every submission. Acceptance means the submission fits the format, not that its claim is correct.
 
-This isn't a vote on how the universe works. Votes can order work, never decide results. The [rules](/en/rules/) govern the checks, not the popularity of a particular explanation.
+This isn't a vote on how the universe works. Votes can order work, never decide results. The [rules](/rules/) govern the checks, not the popularity of a particular explanation.
 
 ## Where things stand
 
-The [catalogue](/en/hypotheses/) is still small, with only a few hypotheses. We particularly need people outside the project to [rerun a test](/en/rerun/). If you get stuck, knowing exactly where is useful too. The [guide](/en/guide/) shows how to share what you found.
+The [catalogue](/hypotheses/) is still small, with only a few hypotheses. We particularly need people outside the project to [rerun a test](/rerun/). If you get stuck, knowing exactly where is useful too. The [guide](/guide/) shows how to share what you found.

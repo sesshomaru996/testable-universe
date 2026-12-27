@@ -58,4 +58,4 @@ Papers were read as abstracts only. We did not reconstruct the images or fit the
 
 ## Read next
 
-Can a message outrun the flash? Try [faster than light](/en/faster-than-light/). For the difference between swapping the roles of two directions inside a hole and changing the number of time dimensions, see [H-0003](H-0003).
+Can a message outrun the flash? Try [faster than light](/faster-than-light/). For the difference between swapping the roles of two directions inside a hole and changing the number of time dimensions, see [H-0003](H-0003).

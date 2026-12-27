@@ -6,14 +6,14 @@ Static, built from this repository, English first, every page also at `/vi/`. As
 
 | Address | For | Holds |
 | --- | --- | --- |
-| `/en/` | A first visit | One sentence on what this is, the three doors from `catalogue.yml`, then the latest verdicts, refuted ones included |
-| `/en/hypotheses/` | Browsing | The catalogue below |
-| `/en/h/H-0001/` | One hypothesis | Opening, verdicts, interactive model where available, article and contents, numbers used, test conditions and runs |
-| `/en/facts/` and `/vi/facts/` | Checking a number | Every shared fact, its source and links to the hypotheses using it |
-| `/en/tests/` | Someone with half an hour | Tests waiting for a run, shortest first, with the command to copy |
-| `/en/submit/` | Someone with an idea | The form, what happens next, how many are waiting |
-| `/en/rules/` | Contributors | RULES.md |
-| `/en/translate/` | Translators | State of each language, both routes |
+| `/` | A first visit | One sentence on what this is, the three doors from `catalogue.yml`, then the latest verdicts, refuted ones included |
+| `/hypotheses/` | Browsing | The catalogue below |
+| `/h/H-0001/` | One hypothesis | Opening, verdicts, interactive model where available, article and contents, numbers used, test conditions and runs |
+| `/facts/` and `/vi/facts/` | Checking a number | Every shared fact, its source and links to the hypotheses using it |
+| `/tests/` | Someone with half an hour | Tests waiting for a run, shortest first, with the command to copy |
+| `/submit/` | Someone with an idea | The form, what happens next, how many are waiting |
+| `/rules/` | Contributors | RULES.md |
+| `/translate/` | Translators | State of each language, both routes |
 
 On each build, {{fact.age}}, {{T1.run.value}} and {{T1.verdict}} refresh from checked facts and recorded results. A notice flags results not yet reviewed against the article.
 
@@ -41,11 +41,11 @@ On each build, {{fact.age}}, {{T1.run.value}} and {{T1.verdict}} refresh from ch
 | Intake service and AI screening | N100 in its own container, or a free Cloudflare Worker | Phase 2 |
 | VPS | Not planned. Only if the N100 is off too often | |
 
-Use `www.` as the main address, let the bare domain redirect to it, and verify the domain in GitHub's settings before pointing it, so that nobody else can claim it.
+Use `https://testableuniverse.com/` for English and prefix other languages with their language code. Old `/en/...` URLs redirect to the corresponding English pages and stay out of the sitemap. Verify the domain in GitHub's settings before pointing it, so that nobody else can claim it.
 
 ## Done when
 
 - A stranger finds a hypothesis that interests them within one minute, on a phone.
-- Every page exists at `/en/` and `/vi/`, with a notice where a translation is missing.
+- Every page exists at `/` and `/vi/`, with a notice where a translation is missing.
 - Changing a number in `hypothesis.yml` changes it on every page after one build.
 - The site works with the intake service switched off.

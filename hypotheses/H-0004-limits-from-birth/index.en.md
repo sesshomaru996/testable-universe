@@ -92,6 +92,6 @@ Papers were read as abstracts only. No sky or clock data were fitted here. Neith
 
 ## Read next
 
-- No background: black holes ([English](/en/black-holes/), [Vietnamese](/vi/black-holes/)) and the speed limit ([English](/en/faster-than-light/), [Vietnamese](/vi/faster-than-light/)).
+- No background: black holes ([English](/black-holes/), [Vietnamese](/vi/black-holes/)) and the speed limit ([English](/faster-than-light/), [Vietnamese](/vi/faster-than-light/)).
 - School physics: compare the clock and merger measurements above.
 - University physics: read Pourhasan and colleagues alongside Planck, checking what each assumes about the ripples.

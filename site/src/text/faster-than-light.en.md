@@ -60,4 +60,4 @@ Papers were read as abstracts only. The clock example assumes flat spacetime and
 
 ## Read next
 
-See why even an outward flash can be trapped in [a black hole](/en/black-holes/), then ask what time itself means in [H-0003](H-0003).
+See why even an outward flash can be trapped in [a black hole](/black-holes/), then ask what time itself means in [H-0003](H-0003).

@@ -1,7 +1,7 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "775a5b5ce6f3"
+source_hash: "5089c1fe18b9"
 translated_by: {human: "@sesshomaru996", ai: "Codex"}
 checked_by: none
 ---
@@ -95,6 +95,6 @@ Các bài báo chỉ được đọc ở phần tóm tắt. Ở đây chưa kh�
 
 ## Đọc tiếp
 
-- Không cần nền tảng: lỗ đen ([tiếng Anh](/en/black-holes/), [tiếng Việt](/vi/black-holes/)) và giới hạn tốc độ ([tiếng Anh](/en/faster-than-light/), [tiếng Việt](/vi/faster-than-light/)).
+- Không cần nền tảng: lỗ đen ([tiếng Anh](/black-holes/), [tiếng Việt](/vi/black-holes/)) và giới hạn tốc độ ([tiếng Anh](/faster-than-light/), [tiếng Việt](/vi/faster-than-light/)).
 - Vật lý phổ thông: so hai phép đo bằng đồng hồ và bằng vụ hợp nhất ở trên.
 - Vật lý đại học: đọc bài của Pourhasan và cộng sự cạnh bài của Planck, đối chiếu giả định của mỗi bên về các gợn.

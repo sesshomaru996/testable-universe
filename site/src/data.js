@@ -3,6 +3,13 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { toString } from 'mdast-util-to-string';
 
 export const { project, catalogue, languages, translations, facts } = data;
+export const paths = ['', 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', 'about', 'guide', 'black-holes', 'faster-than-light', 'contact', ...data.items.map(h => 'h/'+h.id)];
+
+export function pageUrl(lang, path = '') {
+  const base = lang === 'en' ? '/' : `/${lang}/`;
+  return path ? base + path + '/' : base;
+}
+
 const extra = {
   en: {
     'short.tests':'Tests',
@@ -124,12 +131,12 @@ export function localize(lang) {
           !current.some(r => r.independent_of_author)) };
     });
     const code = h.model.split(' ')[0];
-    return { ...h, page, blocks, summary, tests, href: `/${lang}/h/${h.id}/`,
+    return { ...h, page, blocks, summary, tests, href: pageUrl(lang, 'h/'+h.id),
       modelText: ui[code] ? code + ' · ' + ui[code] : h.model,
       available: Object.keys(h.pages).filter(c => h.pages[c].state !== 'missing'),
       levelText: catalogue.levels.find(l => l.id === h.level)[lang],
       results: tests.length ? tests.map(t => t.key) : ['untestable'],
       waiting: tests.some(t => t.waiting) };
   }).sort((a,b) => Number(b.waiting) - Number(a.waiting));
-  return { lang, ui, items, base: '/' + lang + '/' };
+  return { lang, ui, items, base: pageUrl(lang) };
 }
