@@ -1,6 +1,7 @@
 """Private intake. Run one process; only the local admin can approve."""
-import hashlib, hmac, json, os, queue, re, secrets, sqlite3, sys, threading, time, urllib.request
+import hashlib, hmac, json, os, queue, re, secrets, smtplib, sqlite3, sys, threading, time, urllib.request
 from contextlib import contextmanager
+from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from socketserver import TCPServer
@@ -42,6 +43,26 @@ def verify(secret, token):
     req = urllib.request.Request(VERIFY, data, {'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=6) as r:
         return json.load(r).get('success') is True
+
+def notify(key, kind):
+    """Mail the owner that something waits. No submitted text goes in: it is a stranger's material."""
+    user, password, to = (os.getenv(k, '') for k in ('SMTP_USER', 'SMTP_PASSWORD', 'NOTIFY_TO'))
+    if not (user and password): return
+    command = os.getenv('NOTIFY_COMMAND') or 'docker compose exec intake python intake/admin.py {action} {id}'
+    def run(action, extra=''): return command.replace('{action}', action).replace('{id}', key + extra)
+    mail = EmailMessage()
+    mail['Subject'], mail['From'], mail['To'] = f'Testable Universe: a {kind} is waiting', user, to or user
+    mail.set_content('\n'.join([f'Một bài đang chờ bạn xét. A {kind} is waiting.', '',
+        'Đọc / read:', run('show'), '', 'Duyệt / approve:', run('approve'), '',
+        'Từ chối (thay LY-DO) / decline:', run('decline', " 'LY-DO'")]))
+    def send():
+        try:
+            with smtplib.SMTP_SSL(os.getenv('SMTP_HOST') or 'smtp.gmail.com', int(os.getenv('SMTP_PORT') or 465), timeout=20) as smtp:
+                smtp.login(user, password)
+                smtp.send_message(mail)
+        except Exception as e:  # the item stays in the queue; `admin.py list` still shows it
+            print('notify failed:', type(e).__name__, flush=True)
+    threading.Thread(target=send, daemon=True).start()
 
 class Intake(ThreadingHTTPServer):
     server_bind = TCPServer.server_bind  # no reverse DNS lookup on startup
@@ -111,6 +132,7 @@ class Intake(ThreadingHTTPServer):
             state = 'question' if report['goes_to']=='back_to_author' and report['questions'] else 'waiting'
             with database(self.path) as db:
                 db.execute("UPDATE items SET state=?, report=? WHERE id=? AND state='received'", (state, encoded, key))
+            if state == 'waiting': notify(key, 'submission')
 
 class Handler(BaseHTTPRequestHandler):
     job = None
@@ -202,11 +224,14 @@ class Handler(BaseHTTPRequestHandler):
         bad = machine(s, [h['title'] for h in self.server.H.values()])
         if bad: return 422, bad
         author = s['author'].strip().casefold()
-        with database(self.server.path, True) as db:
-            if reply:
+        if reply:
+            with database(self.server.path, True) as db:
                 changed = db.execute("""UPDATE items SET body=?, state='waiting', replied=1, note=NULL
                     WHERE id=? AND author=? AND state='question' AND replied=0""", (json.dumps(s), reply, author))
-                return (202, {'state': 'waiting'}) if changed.rowcount else (409, 'reply unavailable')
+            if not changed.rowcount: return 409, 'reply unavailable'
+            notify(reply, 'submission')
+            return 202, {'state': 'waiting'}
+        with database(self.server.path, True) as db:
             if waiting(db) > 8: return 503, 'closed'
             key = secrets.token_urlsafe(16)
             try:
@@ -226,9 +251,11 @@ class Handler(BaseHTTPRequestHandler):
         try: bad = check_submission(data)
         except (TypeError, ValueError, AttributeError, RecursionError): bad = ['invalid translation fields']
         if bad: return 422, bad
+        key = secrets.token_urlsafe(16)
         with database(self.server.path) as db:
             db.execute("INSERT INTO items(id,kind,body,state) VALUES (?,'translation',?,'waiting')",
-                       (secrets.token_urlsafe(16), json.dumps(data)))
+                       (key, json.dumps(data)))
+        notify(key, 'translation')
         return 202, 'accepted for review'
 
 if __name__ == '__main__':

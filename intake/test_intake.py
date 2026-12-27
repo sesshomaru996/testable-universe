@@ -21,7 +21,8 @@ class Tests(unittest.TestCase):
         folder.mkdir()
         self.addCleanup(shutil.rmtree, folder)
         env = patch.dict(os.environ, DATA_DIR=str(folder), INTAKE_TEST='1', TURNSTILE_SECRET='',
-                         TRUST_CF='0', ALLOWED_ORIGIN=ORIGIN, SCREEN_URL='', KEEPER_TOKENS='')
+                         TRUST_CF='0', ALLOWED_ORIGIN=ORIGIN, SCREEN_URL='', KEEPER_TOKENS='',
+                         SMTP_USER='', SMTP_PASSWORD='', NOTIFY_TO='', NOTIFY_COMMAND='')
         env.start()
         self.addCleanup(env.stop)
         # These throwaway databases need no power-loss protection.
@@ -231,5 +232,20 @@ class Tests(unittest.TestCase):
             if self.request(BASE+'/'+key)['state'] == 'waiting': break
             time.sleep(.01)
         self.assertEqual(self.calls, 3)
+
+    def test_mail_carries_commands_and_no_submitted_text(self):
+        sent = threading.Event(); mails = []
+        class Fake:
+            def __init__(self, *a, **k): pass
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def login(self, *a): pass
+            def send_message(self, mail): mails.append(mail); sent.set()
+        with patch.object(server.smtplib, 'SMTP_SSL', Fake), patch.dict(os.environ, SMTP_USER='a@example.invalid', SMTP_PASSWORD='x'):
+            key = self.request(BASE, {'submission': GOOD}, 202)['id']
+            self.assertTrue(sent.wait(3))
+        text = mails[0].get_content()
+        self.assertIn('admin.py show ' + key, text)
+        self.assertNotIn(GOOD['title'], text)
 
 if __name__ == '__main__': unittest.main()

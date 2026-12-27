@@ -10,6 +10,8 @@ Chạy các lệnh trong thư mục `intake/` trên N100 có Docker Compose và 
 
 **Máy đã có sẵn đường hầm?** Bỏ qua bước 2 và `TUNNEL_TOKEN`. Thêm tên miền công khai `api.<domain>` vào đường hầm đó, trỏ tới `http://localhost:8787`. Nếu chưa có thì khởi động bằng `docker compose --profile tunnel up -d --build`.
 
+**Gửi email khi có bài chờ.** Điền `SMTP_USER` và `SMTP_PASSWORD` (với Gmail là mật khẩu ứng dụng), và `NOTIFY_TO` nếu muốn gửi tới hộp thư khác. `SMTP_HOST` và `SMTP_PORT` mặc định là Gmail qua TLS. `NOTIFY_COMMAND` là lệnh ghi trong thư, có `{action}` và `{id}`. Thư không chứa chữ nào của người gửi.
+
 ## Duyệt bài
 
 Thay ID bằng mã riêng lấy từ danh sách. Đọc bản gốc, đừng chỉ đọc nhận xét của AI. Không chạy lệnh trong bài. Chỉ duyệt sau khi đọc.

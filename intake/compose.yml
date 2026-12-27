@@ -11,6 +11,12 @@ services:
       SCREEN_MODEL: ${SCREEN_MODEL:-}
       SCREEN_KEY: ${SCREEN_KEY:-}
       KEEPER_TOKENS: ${KEEPER_TOKENS:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      NOTIFY_TO: ${NOTIFY_TO:-}
+      NOTIFY_COMMAND: ${NOTIFY_COMMAND:-}
     ports:
       - "127.0.0.1:${INTAKE_PORT:-8787}:8080"  # for a tunnel that already runs on this machine
     volumes:

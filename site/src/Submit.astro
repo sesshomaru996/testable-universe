@@ -12,6 +12,13 @@ const open = project.intake.url && project.intake.turnstile;
     <h2>{ui.process}</h2>
     <ol>{ui.steps.map(step => <li>{step}</li>)}</ol>
   </section>
+  <section>
+    <h2>{ui.own}</h2>
+    <p>{ui.ownText}</p>
+    <ol>{ui.ownSteps.map(step => <li>{step}</li>)}</ol>
+    <p><a href="https://github.com/sesshomaru996/testable-universe">{ui.ownRepo} →</a></p>
+    <p><a href="https://github.com/sesshomaru996/testable-universe/blob/main/docs/PAGES.md">{ui.ownGuide} →</a></p>
+  </section>
   <Rules section={limits}/>
   <p><a href={base+'rules/'}>{ui['nav.rules']} →</a></p>
 </div>

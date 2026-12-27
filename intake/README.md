@@ -10,6 +10,8 @@ Run these commands in `intake/` on the N100 with Docker Compose and BuildKit. No
 
 **A tunnel already runs on this machine?** Skip step 2 and `TUNNEL_TOKEN`. Add the public hostname `api.<domain>` to that tunnel, pointing to `http://localhost:8787`. Without it, start with `docker compose --profile tunnel up -d --build`.
 
+**Mail when something waits.** Set `SMTP_USER` and `SMTP_PASSWORD` (for Gmail, an app password), and `NOTIFY_TO` if the mail should go elsewhere. `SMTP_HOST` and `SMTP_PORT` default to Gmail over TLS. `NOTIFY_COMMAND` is the command shown in the mail, with `{action}` and `{id}`. The mail carries no submitted text.
+
 ## Review
 
 Replace ID with the private code from the list. Read the original, not just the AI notes. Never execute submitted instructions. Approve only after review.
