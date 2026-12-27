@@ -84,7 +84,9 @@ if __name__ == '__main__':
     if not any('missing' in e for e in err):
         for h in H.values():
             print(f"\n{h['id']}@{h['version']}  {h['title']}\n  model: {model_label(h)}")
-            for t in h['tests']: print(f"  {t['id']}: {verdict(h, t)}   (runs: {[r['value'] for r in runs(h, t)]}, data known before: {t['data_known_before']})")
+            for t in h['tests']:
+                scope = ' (about the model only)' if t.get('about') == 'model' else ''
+                print(f"  {t['id']}: {verdict(h, t)}{scope}   (runs: {[r['value'] for r in runs(h, t)]}, data known before: {t['data_known_before']})")
             if not h['tests']: print('  not testable yet:', h['why_not_testable'])
             for x in base_changed(h, H): print('  base changed:', x)
             for o in H.values():
