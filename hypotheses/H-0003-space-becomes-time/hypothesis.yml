@@ -1,9 +1,9 @@
 id: H-0003
 version: 1.0.0
 rules: 1.1.0
-stage: draft
-registered_on:
-lock: ""
+stage: registered
+registered_on: 2026-12-27
+lock: "1.0.0:7fbcc3d39b7c"
 title: Did one dimension of space become time?
 topic: space-time
 level: advanced

@@ -41,7 +41,9 @@ def messages(s, H):
 def ask(msgs):
     """The one place that knows how your endpoint speaks. ASSUMED: the common chat format. Change it here if yours differs."""
     body = {'model': os.environ.get('SCREEN_MODEL', ''), 'messages': msgs, 'temperature': 0}
-    req = urllib.request.Request(os.environ['SCREEN_URL'], json.dumps(body).encode(), {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ.get('SCREEN_KEY', '')})
+    url = os.environ['SCREEN_URL'].rstrip('/')
+    if url.endswith('/v1'): url += '/chat/completions'        # a base address, as most providers print it
+    req = urllib.request.Request(url, json.dumps(body).encode(), {'Content-Type': 'application/json', 'User-Agent': 'testable-universe-screen', 'Authorization': 'Bearer ' + os.environ.get('SCREEN_KEY', '')})
     with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())['choices'][0]['message']['content']
 
 def parse(reply):
