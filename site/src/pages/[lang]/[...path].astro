@@ -35,11 +35,6 @@ const { path, lang } = Astro.params;
 const vi = lang==='vi';
 const prose = vi ? {about:aboutVi, guide:guideVi, contact:contactVi} : {about:aboutEn, guide:guideEn, contact:contactEn};
 const blocks = prose[path] && article(prose[path]);
-const groups = [
-  [vi ? 'Khám phá' : 'Explore', ['hypotheses','facts','tests']],
-  [vi ? 'Tham gia' : 'Participate', ['rerun','submit','translate']],
-  [vi ? 'Dự án' : 'Project', ['about','guide','rules','contact']],
-];
 const h = ctx.items.find(item => path === 'h/'+item.id);
 const rerun = path==='rerun' && fromMarkdown(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]).children;
 const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);
@@ -72,13 +67,4 @@ const title = rerun ? toString(rerun[0]) : path==='rules' ? heading.trim().slice
     path==='translate' ? <Translate {...ctx}/> :
     h ? <Detail {...ctx} {h} /> : path==='tests' ? <Tests {...ctx}/> :
     path==='hypotheses' ? <Catalogue {...ctx}/> : <Start {...ctx}/>}
-  <footer>
-    {groups.map(([name,keys]) => <div>
-      <strong>{name}</strong>
-      {keys.map(key => <a href={ctx.base+key+'/'} aria-current={key===path?'page':undefined}>
-        {ctx.ui['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
-      </a>)}
-    </div>)}
-    <a href="#_top">{vi ? 'Đầu trang' : 'Back to top'} ↑</a>
-  </footer>
 </StarlightPage>

@@ -16,7 +16,7 @@ export default defineConfig({
       Header: './src/Header.astro',
       MarkdownContent: './src/Slot.astro',
       ThemeProvider: './src/Slot.astro',
-      Footer: './src/Slot.astro',
+      Footer: './src/Footer.astro',
     },
     customCss: ['./src/style.css'],
   })],

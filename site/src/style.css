@@ -120,8 +120,7 @@ output {display:block;padding-top:.85rem}
 .command,aside,.conditions {background:#0b1020;border-radius:.6rem;padding:1rem;margin-top:1rem}
 .command code {user-select:all}
 button {font-size:.9rem;font-weight:600}
-.reading {max-width:70ch;margin-inline:auto;font-size:1.07rem;line-height:1.75}
-main:has(.reading) .sl-container {max-width:43rem}
+.reading {max-width:70ch;font-size:1.07rem;line-height:1.75}
 main:has(.reading) h1 {max-width:none;font-size:clamp(2rem,4vw,3rem)}
 .reading article h2,.reading>h2,.contents {margin-top:2.4rem}
 .reading :target {border-left:3px solid var(--mint);padding-left:.75rem}
