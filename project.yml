@@ -10,4 +10,4 @@ main_language: en
 rules: 1.1.0
 # Empty means switched off. These values are public. Secrets never go here.
 intake: {url: "", turnstile: ""}      # address of the intake service, and the public Turnstile site key
-giscus: {repo_id: "", category: "", category_id: ""}   # from giscus.app, after Discussions and the app are on
+giscus: {repo_id: "R_kgDOWjed4A", category: "Announcements", category_id: "DIC_kwDOWjed4M4DOf6s"}   # from giscus.app, after Discussions and the app are on
