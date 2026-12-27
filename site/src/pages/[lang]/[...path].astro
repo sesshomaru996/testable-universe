@@ -17,6 +17,10 @@ import aboutEn from '../../text/about.en.md?raw';
 import aboutVi from '../../text/about.vi.md?raw';
 import guideEn from '../../text/guide.en.md?raw';
 import guideVi from '../../text/guide.vi.md?raw';
+import holesEn from '../../text/black-holes.en.md?raw';
+import holesVi from '../../text/black-holes.vi.md?raw';
+import fasterEn from '../../text/faster-than-light.en.md?raw';
+import fasterVi from '../../text/faster-than-light.vi.md?raw';
 import contactEn from '../../text/contact.en.md?raw';
 import contactVi from '../../text/contact.vi.md?raw';
 import rerunText from '../../../../docs/RERUN.md?raw';
@@ -26,14 +30,16 @@ import { toString } from 'mdast-util-to-string';
 export function getStaticPaths() {
   return Object.keys(languages).flatMap(lang => {
     const ctx = localize(lang);
-    return [undefined, 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', 'about', 'guide', 'contact', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
+    return [undefined, 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', 'about', 'guide', 'black-holes', 'faster-than-light', 'contact', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
       ({params:{ lang, path }, props:{ ctx }}));
   });
 }
 const { ctx } = Astro.props;
 const { path, lang } = Astro.params;
 const vi = lang==='vi';
-const prose = vi ? {about:aboutVi, guide:guideVi, contact:contactVi} : {about:aboutEn, guide:guideEn, contact:contactEn};
+const prose = vi
+  ? {about:aboutVi, guide:guideVi, 'black-holes':holesVi, 'faster-than-light':fasterVi, contact:contactVi}
+  : {about:aboutEn, guide:guideEn, 'black-holes':holesEn, 'faster-than-light':fasterEn, contact:contactEn};
 const blocks = prose[path] && article(prose[path]);
 const h = ctx.items.find(item => path === 'h/'+item.id);
 const rerun = path==='rerun' && fromMarkdown(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]).children;

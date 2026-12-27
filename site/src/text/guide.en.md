@@ -1,5 +1,9 @@
 For a first visit, open [H-0001](H-0001) alongside this guide. Try answering one question: **what does the second test add to the first?** You don't need to run anything to find out.
 
+## Explore a question
+
+How do we know something is there if light cannot escape? Start with [black holes and white holes](/en/black-holes/). Then try sending a reply [faster than light](/en/faster-than-light/) and see which clock matters.
+
 ## Read a hypothesis
 
 1. In the [catalogue](/en/hypotheses/), pick a topic and reading level. Note the hypothesis ID and, once inside, the version. A test ID such as T1 only makes sense together with its hypothesis.

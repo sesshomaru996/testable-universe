@@ -1,0 +1,26 @@
+id: H-0004
+version: 1.0.0
+rules: 1.1.0
+stage: draft
+registered_on:
+lock: ""
+title: Did the universe acquire its limits at birth?
+topic: space-time
+level: intermediate
+author: {human: "@sesshomaru996", ai: "Codex, drafted both articles for this hypothesis and proposed possible tests"}
+written_in: vi
+claim:
+  formula: "The collapse of four-dimensional space, or another process at formation, set physical limits that shaped the universe we see."
+  value: {}
+  consequence: "A common origin could relate properties now treated as independent inputs."
+baseline: {name: "General relativity with fixed constants and a standard expanding universe", value: {}}
+prior_work:
+  - "arXiv:1309.1487v2"
+  - "arXiv:1207.4657v1"
+  - "arXiv:astro-ph/0511774v3"
+  - "arXiv:hep-th/0407213v3"
+  - "arXiv:astro-ph/9811018v2"
+links:
+  - {type: cites, to: H-0003@1.0.0, part: claim}
+why_not_testable: "Neither route specifies a rule that predicts a dimensionless ratio or a pattern in the sky. Constant values after formation are also expected in the baseline."
+tests: []

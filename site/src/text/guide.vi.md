@@ -1,5 +1,9 @@
 Lần đầu ghé trang, bạn thử mở [H-0001](H-0001) bên cạnh bài hướng dẫn này và tìm câu trả lời cho một câu hỏi: **Phép thử thứ hai xét thêm những gì so với phép thử đầu tiên?** Bạn chưa cần chạy chương trình nào cả.
 
+## Thử tìm lời giải cho một câu hỏi
+
+Ánh sáng không thoát ra được thì làm sao biết ở đó có gì? Hãy bắt đầu với [lỗ đen và lỗ trắng](/vi/black-holes/). Rồi thử gửi lời đáp [nhanh hơn ánh sáng](/vi/faster-than-light/) xem phải nhìn đồng hồ nào.
+
 ## Đọc một bài về giả thuyết
 
 1. Vào [danh mục](/vi/hypotheses/), chọn chủ đề và độ khó. Ghi lại mã giả thuyết rồi mở bài để xem phiên bản. Chỉ nói T1 thì chưa đủ, vì nhiều giả thuyết đều có phép thử mang mã này.

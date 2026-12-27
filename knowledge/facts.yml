@@ -1,6 +1,34 @@
 # Checked facts that any hypothesis page may use: {{fact.<id>}}. One number, one place, one source.
 # kind: measured | derived | simulated.  "read" is the day someone opened the source and compared the number.
 # A simulated fact has no typed value: tools/knowledge.py counts it in the file named under "count".
+- id: scalar_tilt
+  value: "0.965 ± 0.004"
+  unit: {en: "dimensionless", vi: "không đơn vị"}
+  what: {en: "Primordial scalar spectral index in the base Planck model", vi: "Chỉ số phổ vô hướng nguyên thủy trong mô hình cơ sở của Planck"}
+  kind: derived
+  source: {name: "Planck 2018 VI, abstract", url: "https://arxiv.org/abs/1807.06209v4"}
+  read: 2026-12-27
+- id: alpha_clock
+  value: "(1.0 ± 1.1) × 10⁻¹⁸"
+  unit: {en: "per year", vi: "mỗi năm"}
+  what: {en: "Fractional drift of the fine-structure constant from clock comparisons", vi: "Mức trôi tương đối của hằng số cấu trúc tinh tế suy từ so sánh đồng hồ"}
+  kind: derived
+  source: {name: "Lange et al., abstract", url: "https://arxiv.org/abs/2010.06620v2"}
+  read: 2026-12-27
+- id: gamma_delay
+  value: "+1.74 ± 0.05"
+  unit: {en: "seconds", vi: "giây"}
+  what: {en: "Delay of GRB 170817A relative to GW170817", vi: "Độ trễ của GRB 170817A so với GW170817"}
+  kind: measured
+  source: {name: "LIGO Scientific Collaboration et al., abstract", url: "https://arxiv.org/abs/1710.05834v2"}
+  read: 2026-12-27
+- id: gravity_speed
+  value: "−3 × 10⁻¹⁵ … +7 × 10⁻¹⁶"
+  unit: {en: "fraction of c", vi: "tính theo c"}
+  what: {en: "Bounds on the speed of gravity minus c from GW170817 and GRB 170817A", vi: "Giới hạn cho tốc độ sóng hấp dẫn trừ c từ GW170817 và GRB 170817A"}
+  kind: derived
+  source: {name: "LIGO Scientific Collaboration et al., abstract", url: "https://arxiv.org/abs/1710.05834v2"}
+  read: 2026-12-27
 - id: age
   value: "13.787 ± 0.020"
   unit: {en: billion years, vi: tỷ năm}
