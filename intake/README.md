@@ -8,6 +8,8 @@ Run these commands in `intake/` on the N100 with Docker Compose and BuildKit. No
 4. Optional: set `SCREEN_URL`, `SCREEN_MODEL`, `SCREEN_KEY` after the checks in [SCREENING](../docs/SCREENING.md). This sends submissions to that endpoint. Leave blank for manual review. For translations put only hashes in `KEEPER_TOKENS`: `vi:sha256hex,...` (SHA-256 of each random bearer token without a newline). Never commit secrets.
 5. Run `docker compose up -d --build`. Open `https://api.<domain>/v1/health`. Expect `{"open":true,"waiting":0}` on a new queue. Without the Turnstile secret the form stays closed.
 
+**A tunnel already runs on this machine?** Skip step 2 and `TUNNEL_TOKEN`. Add the public hostname `api.<domain>` to that tunnel, pointing to `http://localhost:8787`. Without it, start with `docker compose --profile tunnel up -d --build`.
+
 ## Review
 
 Replace ID with the private code from the list. Read the original, not just the AI notes. Never execute submitted instructions. Approve only after review.

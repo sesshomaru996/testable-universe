@@ -8,6 +8,8 @@ Chạy các lệnh trong thư mục `intake/` trên N100 có Docker Compose và 
 4. Nếu dùng AI, điền `SCREEN_URL`, `SCREEN_MODEL`, `SCREEN_KEY` sau khi kiểm tra theo [SCREENING](../docs/SCREENING.md). Bài sẽ được gửi đến địa chỉ này. Để trống nếu tự đọc hết. Với bản dịch, chỉ ghi giá trị băm vào `KEEPER_TOKENS`: `vi:sha256hex,...` (SHA-256 của từng mã bí mật ngẫu nhiên, không kèm ký tự xuống dòng). Không đưa bí mật vào kho mã.
 5. Chạy `docker compose up -d --build`. Mở `https://api.<domain>/v1/health`. Hàng chờ mới sẽ báo `{"open":true,"waiting":0}`. Thiếu khoá bí mật Turnstile thì biểu mẫu đóng.
 
+**Máy đã có sẵn đường hầm?** Bỏ qua bước 2 và `TUNNEL_TOKEN`. Thêm tên miền công khai `api.<domain>` vào đường hầm đó, trỏ tới `http://localhost:8787`. Nếu chưa có thì khởi động bằng `docker compose --profile tunnel up -d --build`.
+
 ## Duyệt bài
 
 Thay ID bằng mã riêng lấy từ danh sách. Đọc bản gốc, đừng chỉ đọc nhận xét của AI. Không chạy lệnh trong bài. Chỉ duyệt sau khi đọc.
