@@ -2,6 +2,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { localize, languages, project } from '../../data.js';
 import Catalogue from '../../Catalogue.astro';
+import Facts from '../../Facts.astro';
 import Detail from '../../Detail.astro';
 import Tests from '../../Tests.astro';
 import Start from '../../Start.astro';
@@ -18,7 +19,7 @@ import { toString } from 'mdast-util-to-string';
 export function getStaticPaths() {
   return Object.keys(languages).flatMap(lang => {
     const ctx = localize(lang);
-    return [undefined, 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
+    return [undefined, 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
       ({params:{ lang, path }, props:{ ctx }}));
   });
 }
@@ -33,10 +34,11 @@ const title = rerun ? toString(rerun[0]) : path==='rules' ? heading.trim().slice
 <StarlightPage hasSidebar={false} frontmatter={{ title, description: h?.summary || project.tagline[lang], template:'splash' }}>
   {rerun ? <div class="reading"><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
     path==='rules' ? <div class="reading">{sections.map(section => <Rules {section}/>)}</div> :
+    path==='facts' ? <Facts {...ctx}/> :
     path==='submit' ? <Submit {...ctx} limits={sections.find(s => s.startsWith('I. '))}/> :
     path==='translate' ? <Translate {...ctx}/> :
     h ? <Detail {...ctx} {h} /> : path==='tests' ? <Tests {...ctx}/> :
     path==='hypotheses' ? <Catalogue {...ctx}/> : <Start {...ctx}/>}
-  <footer>{['submit','rules','translate'].map(key =>
+  <footer>{['submit','rules','translate','facts'].map(key =>
     <a href={ctx.base+key+'/'} aria-current={key===path?'page':undefined}>{ctx.ui['nav.'+key]}</a>)}</footer>
 </StarlightPage>

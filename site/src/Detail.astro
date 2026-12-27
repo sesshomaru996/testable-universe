@@ -1,9 +1,15 @@
 ---
 import Field from './Field.astro';
 import Markdown from './Markdown.astro';
+import Facts from './Facts.astro';
+import Discussion from './Discussion.astro';
+import Sprouting from './Sprouting.astro';
 import Expansion from './Expansion.astro';
 const { h, items, ui, base, lang } = Astro.props;
 const vi = lang==='vi';
+const headings = h.blocks.filter(b => b.depth===2);
+const split = headings.length ? h.blocks.indexOf(headings[0]) : h.blocks.length;
+const exact = n => n.toLocaleString(lang,{maximumSignificantDigits:17});
 const format = n => n.toLocaleString(lang, { maximumFractionDigits: 2 });
 const names = h.page.lang==='vi' ? h.tests.map(t => t.data.name).filter(Boolean) : [];
 const repo = 'https://github.com/sesshomaru996/testable-universe';
@@ -21,11 +27,14 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   <a href={base+'hypotheses/'}>← {ui['nav.catalogue']}</a>
   <div class="meta"><b>{h.id}</b> · v{h.version} · {h.levelText} · {ui.model}: {h.modelText}</div>
   {h.page.state!=='source' && <aside>{ui['translation.'+h.page.state].replace('{name}',h.page.reviewer)}</aside>}
+  {h.stale && <aside>{vi ? 'Đã có kết quả mới kể từ khi viết bài này. Các con số và nhãn đã cập nhật, nhưng phần giải thích có thể chưa theo kịp.'
+    : 'New results have come in since this text was written. The numbers and labels are current; the explanation may lag behind.'}</aside>}
   {h.warnings.map(message => <aside lang="en">{message}</aside>)}
-  <div lang={h.page.lang}><Markdown nodes={h.blocks.slice(0,1)} {names} {base} {ui}/></div>
+  <div lang={h.page.lang}><Markdown nodes={h.blocks.slice(0,split)} {names} {base} {ui}/></div>
   {h.tests.length>1 && <p>{vi
     ? 'Các phép thử có thể cho kết luận khác nhau vì dùng dữ liệu và giả định khác nhau.'
     : 'Tests can disagree because they use different data and assumptions.'}</p>}
+  {!h.tests.length && <p><strong>{ui['label.untestable']}</strong> — <Field {lang} text={h.why_not_testable}/></p>}
   {h.tests.map(t => <p>
     <strong>{t.id}:</strong> <Field {lang} text={t.data.name}/>.
     {h.tests.length>1 && <> <Field {lang} text={t.bridge}/>.</>}
@@ -46,8 +55,19 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
     {vi ? ' thay cho hệ số trong công thức đã đăng ký. Một lần kiểm tra riêng dùng công thức đã đăng ký cho mọi x cho điểm chênh lệch T2 cao hơn một chút. Lần này không được ghi vào danh sách kết quả.'
         : ' instead of the factor in the registered formula. A one-off check using the registered formula for every x gave a slightly larger T2 gap. It was not a recorded run.'}
   </aside>}
-  <div lang={h.page.lang}><Markdown nodes={h.blocks.slice(1)} {names} {base} {ui}/></div>
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
+  {h.id==='H-0002' && <Sprouting {h} {ui} {lang}/>}
+  {headings.length>0 && <article lang={h.page.lang}>
+    <div class="contents">
+      <strong>{vi ? 'Trong bài này' : 'On this page'}</strong>
+      <ol>{headings.map(b => <li><a href={'#'+b.id}>{b.title}</a></li>)}</ol>
+    </div>
+    <Markdown nodes={h.blocks.slice(split)} {names} {base} {ui}/>
+  </article>}
+  <Facts {lang} {base} id={h.id}/>
+  {h.tests.map(t => t.gap && <aside>{t.id}: {vi
+    ? 'Hai lần chạy hợp lệ của phiên bản này cho kết quả chênh nhau quá mức cho phép'
+    : 'Two valid runs of this version differ by more than the tolerance'} ({exact(t.gap[0])} {vi ? 'và' : 'and'} {exact(t.gap[1])}).</aside>)}
   <section class="panel">
     <h2>{ui.claim}</h2>
     <code><Field {lang} text={h.claim.formula}/></code>
@@ -55,7 +75,6 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
     <p><Field {lang} text={h.claim.consequence}/></p>
     {h.baseline.name && <p><strong>{ui.baseline}:</strong> <Field {lang} text={h.baseline.name}/> {values(h.baseline.value)}</p>}
   </section>
-  {!h.tests.length && <p><strong>{ui['label.untestable']}</strong> — <Field {lang} text={h.why_not_testable}/></p>}
   {h.tests.map(t => <section id={t.id}>
     <h2>{t.id} <span class="badge">{t.label}</span></h2>
     {t.about==='model' && <aside>{ui['model.caption']}</aside>}
@@ -94,4 +113,5 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   {h.links.map(l => <p>{l.type}: <a href={base+'h/'+l.to.split('@')[0]+'/'}>{l.to}</a></p>)}
   {related.length > 0 && <h2>{ui.incoming}</h2>}
   {related.map(o => <p><a href={o.href}>{o.id} · {o.page.title}</a></p>)}
+  <Discussion term={h.id} {lang}/>
 </div>

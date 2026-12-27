@@ -1,10 +1,13 @@
 ---
+import Form from './Form.astro';
 import Rules from './Rules.astro';
-const { ui, base, limits } = Astro.props;
+import { project } from './data.js';
+const { ui, base, lang, limits } = Astro.props;
+const open = project.intake.url && project.intake.turnstile;
 ---
 <div class="reading">
   <p><a href={base+'translate/'}>{ui.contribute} →</a></p>
-  <aside>{ui.intake}</aside>
+  {open ? <Form {lang} {base}/> : <aside>{ui.intake}</aside>}
   <section>
     <h2>{ui.process}</h2>
     <ol>{ui.steps.map(step => <li>{step}</li>)}</ol>

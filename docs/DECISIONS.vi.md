@@ -24,12 +24,15 @@ Tệp này đứng trên mọi tài liệu khác khi có chỗ khác nhau. Mỗi
 | Giai đoạn 1 | 27/12/2026: chủ dự án coi là đạt. Việc người khác chạy lại phép thử để sau, chưa có kết quả nào của người ngoài trong kho. Cho sang giai đoạn 2 |
 | Tên miền | 27/12/2026: chủ dự án sẽ tự mua testableuniverse.com. Lúc ghi chưa mua |
 | N100 ra internet | 27/12/2026: dùng Cloudflare Tunnel |
+| Trang giả thuyết | 27/12/2026: luôn chi tiết như một bài phân tích, vừa cho người muốn kiểm chứng vừa cung cấp kiến thức cho người đọc. Kết quả chạy khác nhau thì sửa và bổ sung trang. Khi viết phải xét các giả thuyết đã có. Cách làm ở docs/PAGES.md |
+| Đợt 2 và 3 | 27/12/2026: cho làm toàn bộ. Phần nào chưa làm được thì báo lại |
 
 ## Đang chờ chủ dự án
 
 | Việc | Đề xuất | Cần trước khi |
 | --- | --- | --- |
 | API endpoint nói theo định dạng nào, dùng mô hình AI nào | Dạng chat phổ biến, xem hàm `ask()` trong tools/screen.py | Bật AI sàng lọc |
+| Sửa quy tắc lên 1.2.0 cho trang dài và kho số liệu chung | Nhận, xem proposals/0001. Quy tắc K2 đòi để mở 14 ngày | 10/01/2027 |
 
 ## Đề xuất của AI, chưa ai bàn riêng
 

@@ -1,0 +1,63 @@
+# How a hypothesis page is written
+
+A page serves two readers. A scientist wants to check the claim. Everyone else wants to understand something they did not know yesterday. So a page is an article, not a form: it answers in plain words first and shows every number behind the answer.
+
+## Order of the work
+
+1. **Someone states an idea.** The owner or a contributor, in their own words.
+2. **Read what is already here.** `knowledge/INDEX.md` lists every hypothesis with its verdicts, links, facts and open questions, and the ideas that are waiting. Decide for each neighbour: does it support, contradict or reuse this idea, or does it have nothing to do with it?
+3. **Research.** Open the sources. A number goes into `knowledge/facts.yml` only after someone opened its source and compared it.
+4. **Write the wrong-condition, register, then run.** Rules A1 and B. Skip this step only when nothing can be measured yet, and say so.
+5. **Write the page** from `templates/index.en.md`, English and Vietnamese in the same change.
+6. **After every new run,** read the page again. Numbers and labels refresh by themselves. The explanation does not.
+
+## What a page holds
+
+| Heading | What it answers |
+| --- | --- |
+| The opening paragraphs | One sentence, what would show it wrong, what it does not say, the command |
+| Short answer | Three to five numbered points that stand on their own |
+| The idea, step by step | For someone without background: what the words mean, then how the idea works |
+| Free headings | Tests, tables, the strongest case for it and against it |
+| Next to the other hypotheses | What supports, contradicts or reuses this page, with links |
+| What would settle it | A measurement or a test, and what each outcome would mean |
+| Where I lean | An opinion, marked as one, with what would change it |
+| What changed on this page | Dated lines, newest first. Corrections of earlier wording too |
+| Limits of this page | What was read only in summary, what nobody has checked |
+| Read next | Three steps: no background, school physics, university physics |
+
+Between 1000 and 3000 English words is usual, 6000 is the limit.
+
+## Four labels for a statement
+
+- **Measured.** Someone measured it. In a model: counted in recorded runs, and the text says "in the model".
+- **Derived.** Follows from a tested theory or from a calculation, and depends on its assumptions.
+- **Speculative.** A serious idea without a measurement of its own.
+- **Unknown.** Nobody knows.
+
+These labels belong to statements in the text. The verdict of a test is something else: only `tools/check.py` computes it.
+
+## Numbers
+
+| Number | Where it lives | How a page calls it |
+| --- | --- | --- |
+| Part of the claim or the test | `hypothesis.yml` | `{{T1.refuted_if}}` |
+| Result of a run | `results/`, written by `tools/run.py` | `{{T1.run.value}}`, `{{T1.verdict}}` |
+| From a paper, or counted in recorded runs | `knowledge/facts.yml`, with its source | `{{fact.age}}` |
+
+Whole numbers that are part of the story may be typed. Decimals may not. Never write "refuted" or "compatible" as the result of a test: call the verdict.
+
+## When results differ
+
+Bad and conflicting results stay (rule A2). When a run gives another number:
+
+1. The number, the label and a notice about disagreement appear on the page at the next build.
+2. The page says that its explanation may lag behind, until somebody has read it again.
+3. Someone rewrites what is no longer true, adds a dated line under "What changed on this page", and runs `python tools/knowledge.py reviewed H-0001`.
+4. If the claim or the test itself has to change, that is a new version. The old one stays readable.
+
+## Referring to other hypotheses
+
+In the text: `[H-0001](H-0001)`, with one sentence on what follows from it. When the connection carries weight, add a typed link in `hypothesis.yml` (rule G), because then a change over there raises a flag here. A page may use another page's result only with its label: a refuted claim is not a building block, and a result about a model says nothing about the universe.
+
+`python tools/knowledge.py todo` lists neighbours that a page does not mention yet.

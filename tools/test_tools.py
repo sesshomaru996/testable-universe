@@ -2,13 +2,17 @@
 """Breaks a copy of the repository on purpose and expects every tool to notice. python tools/test_tools.py"""
 import json, pathlib, re, shutil, subprocess, sys, tempfile, unittest, uuid
 from common import ROOT, fingerprint, hypotheses, read, write
-import check, run, screen, translations as tr
+import check, knowledge, run, screen, translations as tr
 
 class Repo(unittest.TestCase):
     def setUp(self):
         self.r = pathlib.Path(tempfile.gettempdir()) / f'testable-{uuid.uuid4().hex}'
-        ignore = shutil.ignore_patterns('.git', '__pycache__', 'later', 'dist', 'node_modules', '.env*', 'inbox', '.astro', 'api')
+        ignore = shutil.ignore_patterns('.git', '__pycache__', 'later', 'intake', 'dist', 'node_modules', '.env*', 'inbox', '.astro', 'api')
         shutil.copytree(ROOT, self.r, ignore=ignore); self.h = next((self.r / 'hypotheses').glob('H-0001*'))
+        for src in [ROOT / 'later/UNG-VIEN.vi.md', *[ROOT / f['count'] for f in self.shared.values() if 'count' in f]]:
+            dest = self.r / src.relative_to(ROOT); dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+    shared = check.facts()
     def tearDown(self):
         for p in (self.r / '.git/objects').glob('*/*'):
             if sys.platform == 'win32': p.chmod(0o600)
@@ -44,6 +48,69 @@ class Repo(unittest.TestCase):
         write(p, read(p) + ' '); self.expect('result changed or deleted', 1, '--base', base)
         p.unlink(); self.expect('result changed or deleted', 1, '--base', base)
 
+    def test_calls(self):
+        h = hypotheses(self.r)['H-0001']
+        self.assertEqual(tr.filled(h, '{{fact.age}} {{T1.run.value}} {{T2.verdict}} {{T2.tolerance}}', 'vi'),
+                         '13,787 ± 0,020 2,33 Bị bác 0.5')
+        self.assertEqual(tr.call(h, 'T1.run.best_x'), '-0.2')
+        self.result('T1-owner-2*', value=7.777)
+        self.assertEqual(tr.call(h, 'T1.run.value'), '7.78')  # extra sorts before owner
+        self.result('T1-owner-2*', value=7.777, code='other')
+        self.assertEqual(tr.call(h, 'T1.run.value'), '2.33')
+        self.result('T1-owner-2*', value=7.777, ran_on='2030-01-01')
+        self.assertEqual(tr.call(h, 'T1.run.value'), '7.78')
+        self.result('T1-owner-2*', value=7.777, ran_on='2030-01-01', sanity=99)
+        self.assertEqual(tr.call(h, 'T1.run.value'), '2.33')
+        h['version'] = '2.0.0'
+        self.assertEqual(tr.call(h, 'T1.run.value'), '—')
+        self.assertEqual(tr.call(h, 'T1.verdict'), 'Needs a rerun')
+    def test_unknown_calls(self):
+        for name in ['fact.missing','T1.run.typo','T8.verdict','T1.data.name.x']:
+            self.change('index.en.md','## Short answer','{{'+name+'}}\n## Short answer')
+        code, out = self.check(); self.assertEqual(code, 1)
+        for name in ['fact.missing','T1.run.typo','T8.verdict','T1.data.name.x']:
+            self.assertIn('index.en.md: unknown call {{'+name+'}}', out)
+    def test_facts(self):
+        path = self.r / 'knowledge/facts.yml'
+        f = self.shared['age']
+        for k, v in dict(id='Bad',kind='guess',what={},value=None,unit={},source={'name':'a','url':'http://a'},read='bad').items():
+            write(path, json.dumps([{**f,k:v}], default=str))
+            with self.assertRaises(ValueError): check.facts(self.r)
+        write(path,json.dumps([f,f],default=str))
+        with self.assertRaisesRegex(ValueError,'duplicate'): check.facts(self.r)
+        count = dict(id='a',kind='simulated',what=f['what'],count='sample')
+        write(self.r/'sample','{"root":1}\n{"root":0}\n{"root":-2}\n')
+        write(path,json.dumps([count]))
+        self.assertEqual(check.facts(self.r)['a']['value'],'1/3')
+        for extra in [dict(count='missing'),dict(count=str(ROOT/'knowledge/facts.yml')),dict(value=2)]:
+            write(path,json.dumps([{**count,**extra}]))
+            with self.assertRaisesRegex(ValueError,'count'): check.facts(self.r)
+    def test_memory(self):
+        def run_index(command):
+            return subprocess.run([sys.executable,'tools/knowledge.py',command],cwd=self.r,capture_output=True).returncode
+        self.assertEqual(run_index('check'),0)
+        write(self.r/'knowledge/INDEX.md','stale')
+        self.assertEqual(run_index('check'),1)
+        self.assertEqual(run_index('todo'),0)
+        self.assertEqual(run_index('build'),0)
+        self.assertEqual(run_index('check'),0)
+    def test_review(self):
+        h = hypotheses(self.r)['H-0001']; before = tr.state(h,'vi')
+        write(self.h/'index.en.md',re.sub(r'^reviewed_results:.*\n','',read(self.h/'index.en.md'),flags=re.M))
+        self.assertTrue(knowledge.stale(h))
+        knowledge.reviewed(h); self.assertFalse(knowledge.stale(h))
+        self.result('T1-owner-2*', value=3)
+        self.assertTrue(knowledge.stale(h))
+        knowledge.reviewed(h); self.assertFalse(knowledge.stale(h))
+        self.assertEqual(tr.state(h,'vi'),before)
+        h['version'] = '2.0.0'; self.assertTrue(knowledge.stale(h))
+    def test_article(self):
+        self.change('index.en.md','## Short answer','## Where I lean')
+        self.expect('out of order')
+        self.change('hypothesis.yml','stage: registered','stage: draft')
+        self.expect('errors: none',0)
+        self.change('index.vi.md','co lại.','co lại. '+'word '*6001)
+        self.expect('6000 words')
     def test_clean(self): self.expect('errors: none', 0)
     def test_condition_moved_after_registration(self): self.change('hypothesis.yml', 'refuted_if: ">= 9"', 'refuted_if: ">= 99"'); self.expect('differ from what was registered')
     def test_condition_removed(self): self.change('hypothesis.yml', '    refuted_if: ">= 9"\n', ''); self.expect('missing T1.refuted_if')

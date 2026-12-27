@@ -7,7 +7,7 @@
    python tools/translations.py api OUT_DIR       write the read-only API as plain files"""
 import json, pathlib, re, sys
 from common import CALL, ROOT, TYPED, dump, fingerprint, hypotheses, languages, load, page, read, write
-from check import base_changed, model_label, runs, verdict
+from check import facts, sane, base_changed, model_label, runs, verdict
 
 LINK = re.compile(r'https?://[^\s)>\]]+'); HEAD = re.compile(r'^#{1,4} ', re.M); BOLD = re.compile(r'\*\*[^*]+\*\*')
 CODE = re.compile(r'`[^`]+`'); HTML = re.compile(r'<\s*/?\s*[a-zA-Z!]'); HIDDEN = re.compile('[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]')
@@ -22,11 +22,12 @@ def compare(source, text):
     for name, rule in (('number calls', CALL), ('links', LINK), ('links', DEST), ('commands', CODE)):
         a, b = sorted(rule.findall(source)), sorted(rule.findall(text))
         if a != b: err.append(f'{name} differ: expected {a}, got {b}')
-    def integers(s): return sorted(INTEGER.findall(CALL.sub(' ', CODE.sub(' ', s))))
+    def integers(s): return sorted(INTEGER.findall(LINK.sub(' ', CALL.sub(' ', CODE.sub(' ', s)))))
     if integers(source) != integers(text): err.append('standalone integers differ')
     if len(HEAD.findall(source)) != len(HEAD.findall(text)): err.append('the number of headings differs')
     if len(BOLD.findall(source)) != len(BOLD.findall(text)): err.append('the number of bold labels differs')
-    if TYPED.findall(CODE.sub('', text)): err.append(f'numbers typed in the text: {TYPED.findall(CODE.sub("", text))}')
+    typed = TYPED.findall(LINK.sub('', CODE.sub('', text)))
+    if typed: err.append(f'numbers typed in the text: {typed}')
     if HTML.search(text): err.append('HTML is not allowed')
     if HIDDEN.search(text): err.append('hidden characters are not allowed')
     if not .4 <= len(text.strip()) / max(1, len(source.strip())) <= 2.5: err.append('far shorter or longer than the original')
@@ -71,18 +72,47 @@ def state(h, code):
     if m.get('source_hash') != fingerprint(page(h['dir'] / 'index.en.md')[1]): return 'outdated'
     return 'unchecked' if m.get('checked_by', 'none') == 'none' else 'checked'
 
-def call(h, name):
-    """{{T1.data.name}} -> the value in hypothesis.yml"""
-    first, *rest = name.split('.'); here = next((t for t in h['tests'] if t['id'] == first), None)
-    here, rest = (here, rest) if here else (h, [first] + rest)
-    for k in rest: here = here[k]
-    return str(here)
+def decimal(value, mark):
+    return re.sub(r'(?<=\d)\.(?=\d)', mark, str(value))
 
-def filled(h, text): return CALL.sub(lambda m: call(h, m.group(1)), text)
+def call(h, name, lang='en', shared=None):
+    root = h['dir'].parents[1] if 'dir' in h else ROOT
+    first, *rest = name.split('.')
+    t = next((t for t in h['tests'] if t['id'] == first), None)
+    if t and rest == ['verdict']:
+        word = re.split('[ :,]', verdict(h, t))[0]
+        key = {'not':'not_run', 'needs':'rerun'}.get(word, word)
+        ui = root / f'i18n/{lang}/ui.json'
+        return json.loads(read(ui if ui.exists() else root / 'i18n/en/ui.json'))['label.' + key]
+    if first == 'fact' and len(rest) == 1:
+        value = (shared if shared is not None else facts(root))[rest[0]]['value']
+    elif t and len(rest) == 2 and rest[0] == 'run':
+        every = runs(h, t); field = rest[1]
+        known = ('value','sanity','sprouted','universes','best_x','gain_over_baseline')
+        if not any(field in r for r in every) and (every or field not in known):
+            raise KeyError(field)
+        now = [r for r in every if r['version'] == h['version'] and sane(r, t)]
+        # runs() is in filename order; max keeps the first tie.
+        if not now: return '—'
+        latest = max(now, key=lambda r: (str(r.get('ran_on','')), r.get('code') == t['run']))
+        value = latest.get(field, '—')
+        if isinstance(value, float): value = f'{value:.2f}'.rstrip('0').rstrip('.')
+    else:
+        here = t or h
+        for k in (rest if t else [first] + rest): here = here[k]
+        return str(here)
+    return decimal(value, languages(root).get(lang, {}).get('decimal', '.'))
+
+def filled(h, text, lang='en', shared=None):
+    if shared is None and 'fact.' in text: shared = facts(h['dir'].parents[1] if 'dir' in h else ROOT)
+    return CALL.sub(lambda m: call(h, m.group(1), lang, shared), text)
 
 def api(out, root=ROOT):
     out = pathlib.Path(out) / 'api/v1'; H = hypotheses(root); L = languages(root); others = [c for c, l in L.items() if l['role'] != 'source']
     H = {i: h for i, h in H.items() if h['stage'] != 'draft'}
+    from knowledge import references
+    memory = references(H, root)
+    write(out / 'knowledge.json', dump(memory))
     cards = []
     for h in H.values():
         titles = {c: page(h['dir'] / f'index.{c}.md')[1].strip().splitlines()[0].lstrip('# ') for c in L if (h['dir'] / f'index.{c}.md').exists()}
@@ -94,7 +124,7 @@ def api(out, root=ROOT):
         write(out / f"hypotheses/{h['id']}.json", dump({**card, 'claim': h['claim'], 'baseline': h['baseline'], 'links': h['links'],
               'runs': {t['id']: runs(h, t) for t in h['tests']},
               'conditions': [{k: t.get(k) for k in ('id', 'data', 'data_known_before', 'refuted_if', 'compatible_if', 'tolerance', 'not_covered')} for t in h['tests']],
-              'text': {c: filled(h, page(h['dir'] / f'index.{c}.md')[1]).strip() for c in titles}}))
+              'text': {c: filled(h, page(h['dir'] / f'index.{c}.md')[1], c, memory["facts"]).strip() for c in titles}}))
     write(out / 'index.json', dump({'api': 'v1', 'project': load(root / 'project.yml'), 'languages': L, 'catalogue': load(root / 'catalogue/catalogue.yml'), 'hypotheses': cards}))
     ui = read(root / 'i18n/en/ui.json')
     for c in others:

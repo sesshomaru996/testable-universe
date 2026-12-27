@@ -1,5 +1,6 @@
 code: vi
 name: Tiếng Việt
 direction: ltr
+decimal: ","
 role: translation
 keeper: "@sesshomaru996"        # the person who checks this language

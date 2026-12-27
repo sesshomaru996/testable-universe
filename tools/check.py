@@ -3,8 +3,8 @@
    python tools/check.py            check everything
    python tools/check.py --base HEAD   also protect registrations and results in HEAD
    python tools/check.py --lock H-0001   print the lock line for a hypothesis being registered"""
-import argparse, json, math, re, subprocess, sys, yaml
-from common import ROOT, TYPED, fingerprint, hypotheses, load, page
+import datetime, argparse, json, math, re, subprocess, sys, yaml
+from common import CALL, ROOT, read, TYPED, fingerprint, hypotheses, load, page
 
 NEED = ['id', 'version', 'rules', 'stage', 'title', 'topic', 'level', 'author', 'claim', 'baseline', 'links', 'tests']
 TEST_NEED = ['id', 'run', 'applies_to', 'bridge', 'data', 'data_known_before', 'fitted', 'sanity', 'statistic',
@@ -116,8 +116,59 @@ def history(H, base):
                 if all(k in h for k in NEED) and lock_of(h) != lock_of(old): err.append(f'{i}: registered content changed without a new version')
     return err
 
+HEADINGS = ['Short answer', 'The idea, step by step', 'Next to the other hypotheses', 'What would settle it',
+            'Where I lean', 'What changed on this page', 'Limits of this page', 'Read next']
+
+def facts(root=ROOT, err=None):
+    """Validate shared facts and resolve counts inside the repository."""
+    out = {}
+    def report(message):
+        if err is None: raise ValueError(message)
+        err.append(f'knowledge/facts.yml: {message}')
+    try: rows = load(root / 'knowledge/facts.yml')
+    except (OSError, yaml.YAMLError) as e: report(str(e)); return out
+    if not isinstance(rows, list): report('expected a list'); return out
+    def text(v): return isinstance(v, str) and v.strip()
+    def pair(v): return isinstance(v, dict) and all(text(v.get(c)) for c in ('en','vi'))
+    seen = set()
+    for n, f in enumerate(rows, 1):
+        i = f.get('id') if isinstance(f, dict) else None
+        if not text(i) or not re.fullmatch('[a-z][a-z0-9_]*', i): report(f'row {n}: invalid id'); continue
+        if i in seen: report(f'{i}: duplicate id'); continue
+        seen.add(i)
+        if f.get('kind') not in ('measured','derived','simulated'): report(f'{i}: invalid kind')
+        if not pair(f.get('what')): report(f'{i}: what needs en and vi')
+        if 'count' in f:
+            try:
+                if 'value' in f or not text(f['count']): raise ValueError('expected count instead of value')
+                p = (root / f['count']).resolve()
+                if not p.is_relative_to(root.resolve()) or not p.is_file(): raise ValueError('expected a file inside the repository')
+                if p.name.lower().startswith('.env'): raise ValueError('not a run file')
+                roots = [json.loads(line)['root'] for line in read(p).splitlines() if line.strip()]
+                if not all(map(finite, roots)): raise ValueError('invalid root')
+                f['value'] = f'{sum(x > 0 for x in roots)}/{len(roots)}'
+            except (OSError, RuntimeError, KeyError, TypeError, ValueError) as e:
+                report(f'{i}: invalid count: {e}'); continue
+        else:
+            if not (text(f.get('value')) or finite(f.get('value'))): report(f'{i}: missing value')
+            if not pair(f.get('unit')): report(f'{i}: unit needs en and vi')
+            s = f.get('source')
+            if not (isinstance(s, dict) and text(s.get('name')) and text(s.get('url')) and
+                    re.fullmatch(r'https://[^\s/]+(?:/\S*)?|H-[0-9]{4}', s['url'])): report(f'{i}: invalid source name or url')
+            try:
+                date = str(f.get('read'))
+                if date != datetime.date.fromisoformat(date).isoformat(): raise ValueError
+            except ValueError: report(f'{i}: invalid read date')
+        out[i] = f
+    return out
+
 def problems(H, root=ROOT):
-    err = []; cat = load(root / 'catalogue/catalogue.yml')
+    from translations import call
+    err = []; shared = facts(root, err); cat = load(root / 'catalogue/catalogue.yml')
+    for i, f in shared.items():
+        source = f.get('source')
+        url = source.get('url') if isinstance(source, dict) else None
+        if isinstance(url, str) and url.startswith('H-') and url not in H: err.append(f'{i}: unknown source {url}')
     topics, levels = {t['id'] for t in cat['topics']}, {l['id'] for l in cat['levels']}
     for h in H.values():
         n = h.get('id') or h['dir'].name
@@ -142,7 +193,16 @@ def problems(H, root=ROOT):
             if l['to'].partition('@')[0] not in H: err.append(f"{n}: links to {l['to']}, which does not exist")
         if not (h['dir'] / 'index.en.md').exists(): err.append(f'{n}: index.en.md is missing')
         for p in sorted(h['dir'].glob('index.*.md')):
-            typed = TYPED.findall(page(p)[1])
+            body = page(p)[1]; where = f'{n} {p.name}'
+            if len(body.split()) > 6000: err.append(f'{where}: more than 6000 words')
+            if p.name == 'index.en.md' and h['stage'] == 'registered':
+                headings = iter(re.findall(r'^##[ \t]+(.+?)\s*$', body, re.M))
+                for title in HEADINGS:
+                    if title not in headings: err.append(f'{where}: missing or out of order: {title}'); break
+            for name in sorted(set(CALL.findall(body))):
+                try: call(h, name, p.name[6:-3], shared)
+                except (KeyError, TypeError, IndexError): err.append(f'{where}: unknown call {{{{{name}}}}}')
+            typed = TYPED.findall(re.sub(r'https?://[^\s)>\]]+', '', body))
             if typed: err.append(f'{n} {p.name}: numbers typed in the text {typed}, call them as {{{{T1.name}}}}')
     return err
 

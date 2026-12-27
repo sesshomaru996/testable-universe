@@ -24,7 +24,9 @@ jobs:
             python tools/check.py --base "$BASE"
           fi
       - run: python tools/translations.py check
+      - run: python tools/knowledge.py check
       - run: python tools/test_tools.py
+      - run: python intake/test_intake.py
       - run: python tools/run.py H-0001 T1 --all
       - run: python tools/run.py H-0001 T2 --all
   site:

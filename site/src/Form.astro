@@ -1,0 +1,97 @@
+---
+import { project } from './data.js';
+const { lang, base } = Astro.props;
+const vi = lang==='vi';
+const { url, turnstile } = project.intake;
+// name, longest text in tools/screen.py, rows, required, label, help
+const fields = vi ? [
+  ['title', 120, 1, true, 'Tên giả thuyết', 'Một câu nói rõ điều bạn cho là đúng.'],
+  ['idea', 3000, 8, true, 'Ý của bạn', 'Kể bằng lời của bạn. Không cần công thức.'],
+  ['number', 600, 3, false, 'Con số nào kiểm được', 'Một phép đo hoặc một lần chạy sẽ cho ra số gì?'],
+  ['wrong_if', 600, 3, true, 'Kết quả nào cho thấy bạn sai', 'Nếu hiện chưa ai đo được, hãy viết đúng như vậy.'],
+  ['prior_work', 800, 3, false, 'Ai đã nghĩ tới trước đó', 'Bài báo, trang web, hoặc “chưa tìm thấy”.'],
+  ['ai_used', 300, 2, false, 'AI nào đã giúp, ở phần nào', ''],
+  ['author', 40, 1, true, 'Tên hiển thị', 'Bút danh là đủ. Đừng ghi email.'],
+] : [
+  ['title', 120, 1, true, 'Name of the hypothesis', 'One sentence that says what you think is true.'],
+  ['idea', 3000, 8, true, 'Your idea', 'In your own words. No formula needed.'],
+  ['number', 600, 3, false, 'Which number can be checked', 'What would a measurement or a run give?'],
+  ['wrong_if', 600, 3, true, 'Which result would show you are wrong', 'If nobody can measure it yet, say exactly that.'],
+  ['prior_work', 800, 3, false, 'Who had this idea before', 'A paper, a page, or “none found”.'],
+  ['ai_used', 300, 2, false, 'Which AI helped, and with what', ''],
+  ['author', 40, 1, true, 'Name to show', 'A pen name is enough. No email address.'],
+];
+const words = vi ? {
+  sending:'Đang gửi…', sent:'Đã nhận. Hãy lưu địa chỉ này để xem bài đi tới đâu. Ai có địa chỉ cũng xem được trạng thái:',
+  fix:'Cần sửa trước khi gửi:', busy:'Biểu mẫu đang đóng vì hàng chờ đã đầy. Hãy thử lại sau.', often:'Bạn đã gửi quá nhiều lần. Hãy thử lại sau một giờ.',
+  open:'Tên này đang có một bài chờ xét.', human:'Bước xác nhận bạn là người chưa xong. Hãy thử lại.', down:'Chưa gửi được. Chữ bạn viết vẫn còn ở trên. Hãy thử lại sau.',
+  unknown:'Không tìm thấy bài này. Bài bị từ chối được xoá sau 90 ngày.', question:'Có câu hỏi cho bạn. Hãy điền lại biểu mẫu với phần đã sửa, dùng đúng tên cũ. Bạn trả lời được một lần.',
+  received:'Đã nhận, đang sàng lọc.', waiting:'Đang chờ người xét.', public:'Đã công khai.', declined:'Không nhận. Lý do:', done:'Đã gửi câu trả lời. Bài đang chờ người xét.',
+} : {
+  sending:'Sending…', sent:'Received. Keep this address to see where it is. Anyone with the address can see the status:',
+  fix:'Please fix before sending:', busy:'The form is closed because the queue is full. Please try later.', often:'Too many attempts. Please try again in an hour.',
+  open:'This name already has an open submission.', human:'The human check did not finish. Please try again.', down:'Not sent. Your text is still above. Please try later.',
+  unknown:'Not found. Declined submissions are deleted after 90 days.', question:'There is a question for you. Fill in the form again with your correction, under the same name. You can answer once.',
+  received:'Received, being sorted.', waiting:'Waiting for a person.', public:'Public.', declined:'Declined. Reason:', done:'Your answer was sent. A person will read it.',
+};
+---
+<form id="intake" class="intake" data-url={url} data-words={JSON.stringify(words)}>
+  {fields.map(([name, max, rows, required, label, help]) => <p>
+    <label for={'f-'+name}>{label}{!required && (vi ? ' (không bắt buộc)' : ' (optional)')}</label>
+    {help && <small id={'h-'+name}>{help}</small>}
+    {rows===1 ? <input id={'f-'+name} {name} maxlength={max} {required} aria-describedby={help ? 'h-'+name : undefined}/> :
+      <textarea id={'f-'+name} {name} maxlength={max} {rows} {required} aria-describedby={help ? 'h-'+name : undefined}/>}
+  </p>)}
+  <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"/></label></p>
+  <input type="hidden" name="language" value={lang}/>
+  <div class="cf-turnstile" data-sitekey={turnstile} data-language={lang}></div>
+  <button>{vi ? 'Gửi vào hàng chờ riêng tư' : 'Send to the private queue'}</button>
+  <div id="answer" role="status"></div>
+  <p><small>{vi ? 'Một người đọc mọi bài qua được bước kiểm. Bài chỉ công khai khi người đó duyệt.' : 'A person reads everything that passes the machine check. Nothing is public until that person approves it.'}
+    {' '}<a href={base+'rules/'}>{vi ? 'Quy tắc' : 'Rules'}</a></small></p>
+</form>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  const form = document.getElementById('intake'), box = document.getElementById('answer');
+  const words = JSON.parse(form.dataset.words), api = form.dataset.url.replace(/\/$/, '')+'/v1/submissions';
+  const id = () => /^#[\w-]{22}$/.test(location.hash) ? location.hash.slice(1) : '';
+  let reply = false;
+  // Answers come from another server: always text, never HTML.
+  function say(text, list = [], link) {
+    box.replaceChildren(Object.assign(document.createElement('p'), { textContent: text }));
+    if (list.length) { const ul = document.createElement('ul'); ul.append(...list.map(t => Object.assign(document.createElement('li'), { textContent: t }))); box.append(ul); }
+    if (link) box.append(Object.assign(document.createElement('a'), { href: link, textContent: link }));
+  }
+  async function status() {
+    reply = false;
+    if (!id()) return;
+    try {
+      const r = await fetch(api+'/'+id());
+      if (!r.ok) return say(r.status===404 ? words.unknown : words.down);
+      const s = await r.json();
+      reply = s.state==='question';
+      say(words[s.state], s.questions ?? (s.reason ? [s.reason] : []));
+    } catch { say(words.down); }
+  }
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form)), button = form.querySelector('button');
+    const { website, 'cf-turnstile-response': human, ...submission } = data;
+    button.disabled = true; say(words.sending);
+    try {
+      const r = await fetch(api+(reply ? '/'+id()+'/reply' : ''), { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ submission, human, website }) });
+      const out = await r.json();
+      if (r.ok && reply) { reply = false; say(words.done); }
+      else if (r.ok) { form.reset(); history.replaceState(null, '', '#'+out.id); say(words.sent, [], location.href); }
+      else say(...({ 422:[words.fix, out], 429:[words.often], 409:[words.open], 403:[words.human], 503:[words.busy] }[r.status] ?? [words.down]));
+    } catch { say(words.down); }
+    button.disabled = false; window.turnstile?.reset();
+  };
+  addEventListener('hashchange', status); status();
+</script>
+<style>
+  .intake label {display:block;font-weight:600}
+  .intake small {display:block}
+  .intake input,.intake textarea {display:block;width:100%;font:inherit;padding:.66rem .85rem;margin-top:.4rem;background:#14192c;color:var(--ink);border:1px solid #777f9d;border-radius:.5rem}
+  .intake [hidden] {display:none}
+</style>

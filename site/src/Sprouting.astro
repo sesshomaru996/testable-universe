@@ -1,0 +1,53 @@
+---
+import Sandbox from './Sandbox.astro';
+import model from '../../hypotheses/H-0002-self-sprouting/model/model.js?raw';
+import view from './sprouting.js?raw';
+const { h, ui, lang } = Astro.props;
+const vi = lang==='vi';
+const title = vi ? 'Theo dõi các dòng tự chép' : 'Follow the copying lineages';
+---
+<Sandbox {title} {lang}>
+  <style is:inline>
+    body {margin:0;padding:16px;background:#131728;color:#f3f4ff;font:15px/1.45 system-ui;color-scheme:dark}
+    h2 {font-size:19px;margin:0 0 12px}
+    div,label {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    div {margin-bottom:10px}
+    input,button {font:inherit;border:1px solid #9199b8;border-radius:8px;padding:8px}
+    input {width:7em;accent-color:#85e4d4}
+    input[type=checkbox] {width:20px;height:20px}
+    button {font-weight:600;cursor:pointer}
+    #start {background:#bdacff;color:#19132c}
+    :focus-visible {outline:3px solid #85e4d4;outline-offset:3px}
+    canvas {display:block;width:min(100%,320px);margin:auto;image-rendering:pixelated;background:#080d19}
+    p {margin:10px 0}
+    b {color:#85e4d4;font-variant-numeric:tabular-nums}
+    footer {border-top:1px solid #444961;color:#cbd1e4;font-size:14px}
+  </style>
+  <h2>{title}</h2>
+  <div>
+    <label>{vi ? 'Hạt giống' : 'Seed'} <input id="seed" type="number" required min="1" max="4294967295" value="24"/></label>
+    <button id="another">{vi ? 'Vũ trụ khác' : 'Another universe'}</button>
+  </div>
+  <div>
+    <button id="start">{vi ? 'Bắt đầu' : 'Start'}</button>
+    <button id="stop" disabled>{vi ? 'Dừng' : 'Stop'}</button>
+    <label><input id="light" type="checkbox" checked/>{vi ? 'Ánh sao' : 'Starlight'}</label>
+    <label><input id="rad" type="checkbox" checked/>{vi ? 'Phóng xạ' : 'Radiation'}</label>
+  </div>
+  <p id="notice" role="status" hidden><b>{vi ? 'Đang khám phá, không phải phép thử đã đăng ký.' : 'Exploration, not the registered test.'}</b></p>
+  <canvas width="160" height="160" aria-label={title} aria-describedby="legend"></canvas>
+  <p id="legend">{vi ? 'Ô màu xanh thuộc một dòng tự chép. Nền càng sáng, ánh sao càng mạnh.' :
+    'Mint cells belong to a copying lineage. A brighter background means stronger starlight.'}</p>
+  <div>
+    <span>{vi ? 'Lượt' : 'Tick'}: <b id="tick">0</b></span>
+    <span>{vi ? 'Diện tích phủ' : 'Share covered'}: <b id="share">0%</b></span>
+    <span>{vi ? 'Bản sao' : 'Copies made'}: <b id="copies">0</b></span>
+    <span>{vi ? 'Chuỗi đầu tiên bén rễ ở lượt' : 'First string rooted at tick'}: <b id="root" aria-live="polite">—</b></span>
+  </div>
+  <footer>
+    <p>{ui['model.caption']}</p>
+    <strong>{h.id} · {ui.model}: {h.modelText}</strong>
+    {h.tests.map(t => <><br/>{t.id}: {t.label}</>)}
+  </footer>
+  <script is:inline set:html={view + '\ninitSprouting(p => {\n' + model + '\nreturn Engine(p); });'}></script>
+</Sandbox>

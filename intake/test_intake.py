@@ -1,0 +1,235 @@
+"""Loopback only. No endpoint or secrets needed."""
+import hashlib, io, json, os, secrets, shutil, threading, time, unittest
+from contextlib import redirect_stdout
+from http.client import HTTPConnection
+from unittest.mock import patch
+import server, admin
+from common import ROOT, read, fingerprint
+
+BASE = '/v1/submissions'
+GOOD = dict(title='A new pendulum', idea='Change its length.', wrong_if='The period stays the same.',
+            author='@Writer', language='en')
+ORIGIN = 'https://example.invalid'
+
+def answer(decision='pass', found=None, questions=None):
+    return json.dumps(dict(decision=decision, hidden_instructions=False, found=found or [],
+                           already_open=None, questions=questions or []))
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        folder = ROOT / 'intake' / ('tmp-'+secrets.token_hex(10))
+        folder.mkdir()
+        self.addCleanup(shutil.rmtree, folder)
+        env = patch.dict(os.environ, DATA_DIR=str(folder), INTAKE_TEST='1', TURNSTILE_SECRET='',
+                         TRUST_CF='0', ALLOWED_ORIGIN=ORIGIN, SCREEN_URL='', KEEPER_TOKENS='')
+        env.start()
+        self.addCleanup(env.stop)
+        # These throwaway databases need no power-loss protection.
+        connect = server.sqlite3.connect
+        def temporary(path):
+            db = connect(path)
+            db.execute('PRAGMA synchronous=OFF')
+            return db
+        fast = patch.object(server.sqlite3, 'connect', temporary)
+        fast.start()
+        self.addCleanup(fast.stop)
+        self.calls = 0
+        self.result = answer()
+        self.start()
+        self.addCleanup(self.stop)
+
+    def start(self):
+        def fake(messages):
+            self.calls += 1
+            if not self.result: raise TimeoutError
+            return self.result
+        self.http = server.Intake(('127.0.0.1', 0), fake)
+        self.thread = threading.Thread(target=self.http.serve_forever, args=(.01,))
+        self.thread.start()
+
+    def stop(self):
+        self.http.shutdown()
+        self.thread.join()
+        self.http.server_close()
+
+    def request(self, path, data=None, status=200, headers=None, method=None):
+        conn = HTTPConnection(*self.http.server_address, timeout=3)
+        try:
+            body = json.dumps(data) if data is not None else None
+            conn.request(method or ('POST' if body else 'GET'), path, body,
+                         {'Content-Type':'application/json', **(headers or {})})
+            res = conn.getresponse()
+            payload = json.loads(res.read())
+            self.assertEqual(res.status, status, payload)
+            self.assertEqual(res.getheader('X-Content-Type-Options'), 'nosniff')
+            self.assertEqual(res.getheader('Cache-Control'), 'no-store')
+            self.headers = res.headers
+            return payload
+        finally: conn.close()
+
+    def send(self, status=202, website='', headers=None, **fields):
+        return self.request(BASE, dict(submission={**GOOD, **fields}, website=website, human='fake'), status, headers)
+
+    def item(self, state='waiting', **fields):
+        key = self.send(**fields)['id']
+        until = time.monotonic()+2
+        while time.monotonic() < until:
+            res = self.request(BASE+'/'+key)
+            if res['state'] == state: return key
+            time.sleep(.01)
+        self.fail(res)
+
+    def cli(self, *args):
+        buf = io.StringIO()
+        with redirect_stdout(buf): admin.main(list(args))
+        return buf.getvalue()
+
+    def test_admin(self):
+        key = self.item(idea='x\ny')
+        self.assertIn('admin_ready', self.cli('list'))
+        shown = self.cli('show', key)
+        self.assertIn(r'x\ny', shown)
+        self.assertIn('AI (untrusted', shown)
+        with self.assertRaises(SystemExit): self.cli('export', key)
+        with self.assertRaises(SystemExit): self.cli('published', key)
+        self.cli('ask', key, 'Why?')
+        self.assertEqual(self.request(BASE+'/'+key), {'state':'question','questions':['Why?']})
+        self.cli('approve', key)
+        self.assertEqual(json.loads(self.cli('export', key)), dict(GOOD, idea='x\ny'))
+        self.assertEqual(self.request(BASE+'/'+key), {'state':'waiting'})
+        self.cli('published', key)
+        self.assertEqual(self.request(BASE+'/'+key), {'state':'public'})
+        self.assertNotIn(key, self.cli('list'))
+
+    def test_faults(self):
+        self.assertIn('title is empty', self.send(422, title=''))
+        self.request(BASE, {}, 413, {'Content-Length':'20481'})
+        self.request(BASE, {}, 415, {'Content-Type':'text/plain'})
+        self.assertEqual(self.cli('list'), '')
+
+    def test_trap(self):
+        key = self.send(website='filled')['id']
+        self.request(BASE+'/'+key, status=404)
+        self.assertEqual(self.cli('list'), '')
+
+    def test_rate(self):
+        for i in range(4):
+            self.send(429 if i==3 else 202, author=str(i), headers={'CF-Connecting-IP':f'192.0.2.{i}'})
+
+    def test_author(self):
+        self.item()
+        self.send(409, author=' @WRITER ')
+
+    def test_full(self):
+        os.environ['TRUST_CF'] = '1'
+        for i in range(9):
+            self.send(author=str(i), headers={'CF-Connecting-IP':f'192.0.2.{i}'})
+        self.assertEqual(self.request('/v1/health'), {'waiting':9, 'open':False})
+        self.send(503)
+
+    def test_failure(self):
+        self.result = None
+        self.item()
+        self.assertIn('admin_unscreened', self.cli('list'))
+
+    def test_flag(self):
+        self.result = answer(found=[{'kind':'invented','why':'private finding'}])
+        key = self.item()
+        self.assertIn('admin_flagged', self.cli('list'))
+        self.assertEqual(self.request(BASE+'/'+key), {'state':'waiting'})
+        with self.assertRaises(SystemExit): self.cli('export', key)
+
+    def test_reply(self):
+        self.result = answer('needs_fix', questions=['How long?'])
+        key = self.item('question')
+        path = BASE+'/'+key
+        self.assertEqual(self.request(path), {'state':'question','questions':['How long?']})
+        self.request(path+'/reply', {}, 422)
+        self.request(path+'/reply', dict(GOOD, number='10'), 202)
+        self.request(path+'/reply', GOOD, 409)
+        self.assertEqual(self.request(path), {'state':'waiting'})
+        self.assertEqual(self.calls, 1)
+        with self.assertRaises(SystemExit): self.cli('ask', key, 'Again?')
+        self.cli('approve', key)
+        self.assertEqual(json.loads(self.cli('export', key))['number'], '10')
+
+    def test_translation(self):
+        os.environ['KEEPER_TOKENS'] = 'vi:'+hashlib.sha256(b'test').hexdigest()
+        path = '/v1/translations'
+        text = read(ROOT/'i18n/en/ui.json')
+        data = dict(language='vi', target='ui', source_hash=fingerprint(text), text=text,
+                    translated_by={'human':'@person'}, checked_by='none')
+        auth = {'Authorization':'Bearer test'}
+        self.request(path, data, 401, {'Authorization':'Bearer wrong'})
+        self.request(path, dict(data, language='fr'), 401, auth)
+        self.request(path, dict(data, source_hash='old'), 422, auth)
+        self.assertEqual(self.request(path, data, 202, auth), 'accepted for review')
+        self.assertIn('translation waiting', self.cli('list'))
+
+    def test_cors(self):
+        self.request(BASE, status=403, headers={'Origin':ORIGIN+'.bad'}, method='OPTIONS')
+        self.assertNotIn('Access-Control-Allow-Origin', self.headers)
+        self.request(BASE, headers={'Origin':ORIGIN}, method='OPTIONS')
+        self.assertEqual(self.headers['Access-Control-Allow-Origin'], ORIGIN)
+        self.assertEqual(self.headers['Access-Control-Allow-Headers'], 'Content-Type')
+
+    def test_closed(self):
+        del os.environ['INTAKE_TEST']
+        self.assertFalse(self.request('/v1/health')['open'])
+        self.assertEqual(self.send(503), 'closed')
+
+    def test_turnstile(self):
+        os.environ['TURNSTILE_SECRET'] = 'test-only'
+        with patch.object(server.urllib.request, 'urlopen') as call:
+            call.return_value.__enter__.side_effect = [io.BytesIO(b'{"success":false}'), io.BytesIO(b'{"success":true}')]
+            self.send(403)
+            self.assertEqual(self.cli('list'), '')
+            self.item()
+            req = call.call_args.args[0]
+            self.assertEqual(req.full_url, server.VERIFY)
+            self.assertEqual(json.loads(req.data), {'secret':'test-only','response':'fake'})
+
+    def test_background(self):
+        release = threading.Event()
+        def slow(messages):
+            release.wait(4)
+            return answer()
+        self.http.ai = slow
+        try:
+            key = self.send()['id']
+            self.assertEqual(self.request(BASE+'/'+key), {'state':'received'})
+            with self.assertRaises(SystemExit): self.cli('approve', key)
+        finally: release.set()
+
+    def test_no_endpoint(self):
+        self.http.ai = None
+        self.item()
+        self.assertIn('admin_unscreened', self.cli('list'))
+
+    def test_cleanup(self):
+        key = self.item()
+        self.cli('decline', key, 'Off topic')
+        self.assertEqual(self.request(BASE+'/'+key), {'state':'declined','reason':'Off topic'})
+        with server.database(server.location()) as db:
+            db.execute('UPDATE items SET declined=?', (time.time()-91*server.DAY,))
+        self.http.next_cleanup = 0
+        self.request('/v1/health')
+        time.sleep(.05)
+        self.request(BASE+'/'+key, status=404)
+
+    def test_restart(self):
+        key = self.item()
+        old = self.item(author='another')
+        self.cli('decline', old, 'Not a hypothesis')
+        self.stop()
+        with server.database(server.location()) as db:
+            db.execute("UPDATE items SET state='received', report=NULL WHERE id=?", (key,))
+            db.execute('UPDATE items SET declined=0 WHERE id=?', (old,))
+        self.start()
+        self.request(BASE+'/'+old, status=404)
+        for _ in range(100):
+            if self.request(BASE+'/'+key)['state'] == 'waiting': break
+            time.sleep(.01)
+        self.assertEqual(self.calls, 3)
+
+if __name__ == '__main__': unittest.main()

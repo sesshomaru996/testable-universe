@@ -2,7 +2,7 @@ import data from '../generated.json';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { toString } from 'mdast-util-to-string';
 
-export const { project, catalogue, languages, translations } = data;
+export const { project, catalogue, languages, translations, facts } = data;
 const extra = {
   en: {
     noMatch: 'No matches for these filters', copyFailed: 'Copy failed. Copy the selected command manually.',
@@ -67,11 +67,26 @@ function resultKey(verdict) {
   return ({ not: 'not_run', needs: 'rerun' })[word] ?? word;
 }
 
+// CommonMark sees pipe tables as paragraphs. Keep inline markdown in each cell.
+function article(body) {
+  return fromMarkdown(body).children.map((node,i) => {
+    if (node.type === 'heading') return { ...node, id:'section-'+i, title:toString(node) };
+    if (node.type !== 'paragraph') return node;
+    const lines = body.slice(node.position.start.offset,node.position.end.offset).split(/\r?\n/);
+    if (!lines[0].includes('|') || !lines[1]?.includes('|')) return node;
+    const rows = lines.map(line => line.trim().replace(/^\||(?<!\\)\|$/g,'').split(/(?<!\\)\|/).map(s => s.trim()));
+    const [header,rule,...rest] = rows;
+    if (rule.length !== header.length || !rule.every(s => /^:?-+:?$/.test(s))) return node;
+    const cells = row => header.map((_,j) => fromMarkdown(row[j] ?? '').children[0]?.children ?? []);
+    return { type:'table', header:cells(header), rows:rest.map(cells) };
+  });
+}
+
 export function localize(lang) {
   const ui = { ...extra[lang], ...data.ui[lang], 'nav.submit': lang === 'vi' ? 'Đóng góp' : 'Contribute' };
   const items = data.items.map(h => {
     const page = h.pages[lang];
-    const blocks = fromMarkdown(page.body).children;
+    const blocks = article(page.body);
     const lead = blocks.find(b => b.type === 'paragraph')?.children ?? [];
     const summary = toString(lead[0]?.type === 'strong' && lead.length > 1 ? lead.slice(1) : lead).trim();
     const tests = h.tests.map(t => {

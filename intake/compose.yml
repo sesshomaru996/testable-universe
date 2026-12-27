@@ -1,0 +1,33 @@
+services:
+  intake:
+    build:
+      context: ..
+      dockerfile: intake/Dockerfile
+    environment:
+      TRUST_CF: "1"
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:?set the form origin}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+      SCREEN_URL: ${SCREEN_URL:-}
+      SCREEN_MODEL: ${SCREEN_MODEL:-}
+      SCREEN_KEY: ${SCREEN_KEY:-}
+      KEEPER_TOKENS: ${KEEPER_TOKENS:-}
+    volumes:
+      - queue:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 48
+    cpus: 1.0
+    restart: unless-stopped
+  cloudflared:
+    logging:
+      driver: "none"  # tunnel errors may include private request paths
+    image: cloudflare/cloudflared:${CLOUDFLARED_TAG:?set a verified release tag}
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set the tunnel token}
+    depends_on: [intake]
+    restart: unless-stopped
+volumes:
+  queue:

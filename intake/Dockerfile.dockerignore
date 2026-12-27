@@ -1,0 +1,12 @@
+**
+!tools/
+!hypotheses/
+!languages/
+!i18n/
+!catalogue/
+!project.yml
+!intake/server.py
+!intake/admin.py
+**/__pycache__
+**/.env
+**/.env.*

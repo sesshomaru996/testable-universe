@@ -8,11 +8,14 @@ Static, built from this repository, English first, every page also at `/vi/`. As
 | --- | --- | --- |
 | `/en/` | A first visit | One sentence on what this is, the three doors from `catalogue.yml`, then the latest verdicts, refuted ones included |
 | `/en/hypotheses/` | Browsing | The catalogue below |
-| `/en/h/H-0001/` | One hypothesis | One sentence, two labels, the model, number and wrong-condition, every run, links to and from it, discussion |
+| `/en/h/H-0001/` | One hypothesis | Opening, verdicts, interactive model where available, article and contents, numbers used, test conditions and runs |
+| `/en/facts/` and `/vi/facts/` | Checking a number | Every shared fact, its source and links to the hypotheses using it |
 | `/en/tests/` | Someone with half an hour | Tests waiting for a run, shortest first, with the command to copy |
 | `/en/submit/` | Someone with an idea | The form, what happens next, how many are waiting |
 | `/en/rules/` | Contributors | RULES.md |
 | `/en/translate/` | Translators | State of each language, both routes |
+
+On each build, {{fact.age}}, {{T1.run.value}} and {{T1.verdict}} refresh from checked facts and recorded results. A notice flags results not yet reviewed against the article.
 
 ## The catalogue
 

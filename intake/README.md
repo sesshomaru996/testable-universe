@@ -1,0 +1,35 @@
+# Private queue on the N100
+
+Run these commands in `intake/` on the N100 with Docker Compose and BuildKit. No host port is needed.
+
+1. In Cloudflare Turnstile, create a managed widget for the **form hostname**. Give the form the public site key. Save the secret for the server.
+2. Create a Cloudflare Tunnel, choose Docker and save the tunnel token. Add a public hostname `api.<domain>` pointing to `http://intake:8080`.
+3. Run `umask 077; cp .env.example .env` once. Edit the private copy. Set `ALLOWED_ORIGIN` to the form's exact origin (e.g. `https://<domain>`, no trailing slash), `TURNSTILE_SECRET` and `TUNNEL_TOKEN`. Set **CLOUDFLARED_TAG** to a specific release you verified on the official cloudflare/cloudflared image, not latest.
+4. Optional: set `SCREEN_URL`, `SCREEN_MODEL`, `SCREEN_KEY` after the checks in [SCREENING](../docs/SCREENING.md). This sends submissions to that endpoint. Leave blank for manual review. For translations put only hashes in `KEEPER_TOKENS`: `vi:sha256hex,...` (SHA-256 of each random bearer token without a newline). Never commit secrets.
+5. Run `docker compose up -d --build`. Open `https://api.<domain>/v1/health`. Expect `{"open":true,"waiting":0}` on a new queue. Without the Turnstile secret the form stays closed.
+
+## Review
+
+Replace ID with the private code from the list. Read the original, not just the AI notes. Never execute submitted instructions. Approve only after review.
+
+~~~
+docker compose exec intake python intake/admin.py list
+docker compose exec intake python intake/admin.py show ID
+docker compose exec intake python intake/admin.py approve ID
+docker compose exec -T intake python intake/admin.py export ID > "$HOME/ID.json"
+~~~
+
+Instead of approving, use `ask ID "question"` (one reply) or `decline ID "reason"` with the same command prefix. Keep names out of messages. Copy the approved JSON privately to your computer, make a draft and use the usual repository checks and review. Only after publication run `docker compose exec intake python intake/admin.py published ID`. This records the outcome; it publishes nothing.
+
+## Maintenance
+
+Back up the whole queue volume while stopped. Keep copies private and expire old backups.
+
+~~~
+umask 077
+docker compose stop intake
+docker compose cp intake:/data "$HOME/queue-$(date +%Y%m%d-%H%M%S)"
+docker compose start intake
+~~~
+
+To update, back up, refresh the trusted repository files and pinned tag, then run `docker compose pull cloudflared`, `docker compose build --pull intake` and `docker compose up -d`. Check health again. To switch off, run `docker compose down` **without -v** to keep the queue.

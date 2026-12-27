@@ -14,3 +14,22 @@ checked_by: none
 **Điều chưa nói.**
 
 **Bạn tự chạy thử.** `python tools/run.py H-0000 T1`
+
+## Trả lời ngắn
+
+## Ý tưởng, từng bước một
+
+## Đặt cạnh các giả thuyết khác
+
+## Phép đo nào sẽ phân định
+
+| Phép đo | Nếu đúng | Nếu sai |
+| --- | --- | --- |
+
+## Mình nghiêng về đâu
+
+## Trang này đã đổi gì
+
+## Giới hạn của trang này
+
+## Đọc tiếp

@@ -14,6 +14,8 @@ Rule F in RULES.md, spelled out. `tools/translations.py` is the reference: the p
 
 Codes follow BCP 47: `en`, `vi`, `pt-BR`. English is the text that is judged. Numbers, names of data and conditions live in `hypothesis.yml`; pages call them as `{{T1.refuted_if}}`.
 
+Use {{fact.age}} for a checked value in knowledge/facts.yml, {{T1.run.value}} for the newest valid result of this version and {{T1.verdict}} for its label in words. Keep these calls unchanged. Fact and run values use the language's decimal mark (default "."). The review stamp is outside the translated text and its fingerprint.
+
 ## What a translation carries
 
 `source_hash` is the fingerprint of the English text it was made from. When the English text changes, the page shows "The original has changed since this translation was made" by itself.
@@ -38,6 +40,7 @@ Reading needs no key. The files are made by `python tools/translations.py api OU
 
 | Read | Gives |
 | --- | --- |
+| `/api/v1/knowledge.json` | Checked facts, uses, typed links and page mentions in both directions |
 | `/api/v1/index.json` | Project, languages, topics, every hypothesis with its labels |
 | `/api/v1/hypotheses/H-0001.json` | Conditions, verdicts and text in every language |
 | `/api/v1/translate/vi.json` | For each piece: state, English text and `source_hash` |

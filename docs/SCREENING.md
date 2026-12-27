@@ -1,6 +1,6 @@
 # From a submission to a public page
 
-Rule J in RULES.md, spelled out. `tools/screen.py` holds steps 2 and 3 and runs today on one computer. The rest is built when the project opens to the public.
+Rule J in RULES.md, spelled out. The private queue lives in `intake/`; `tools/screen.py` holds steps 2 and 3.
 
 ## The path
 
@@ -10,7 +10,7 @@ Rule J in RULES.md, spelled out. `tools/screen.py` holds steps 2 and 3 and runs 
 | 2. Machine gate | `machine()` | Missing fields, sizes, hidden characters, HTML, packed data, too many links, a title that is already open | Back to the author with the reason |
 | 3. AI screening | `ask()`, `parse()`, `route()` | Sorts by the seven points in `tools/screen.prompt.md` | Ready, flagged, or back with up to three questions |
 | 4. Decision | Admin | Reads the text itself, not only the AI's summary | Approve, ask, decline with a reason |
-| 5. Publish | Bot, after the admin's approval | Opens a change in the public repository, the usual checks run, the admin merges | Public page |
+| 5. Publish | Owner | Exports the approved JSON, drafts a normal repository change and runs the usual checks | Public page |
 
 A pull request on a public repository is visible to everyone the moment it is opened, on GitHub even if not on the site. So new hypotheses go through the private queue. Pull requests are for reruns, translations, models and corrections.
 
@@ -33,16 +33,12 @@ Public projects have been attacked by text written for the AI that reads their i
 
 ## The intake service (phase 2)
 
-Small, separate, replaceable. The site works without it.
+[Setup](../intake/README.md) · [Tiếng Việt](../intake/README.vi.md). The N100 runs SQLite behind Cloudflare Tunnel. No GitHub key or second repository. The site works with intake off.
 
-| Call | Does | Limits |
-| --- | --- | --- |
-| `POST /v1/submissions` | Takes `templates/submission.json`, returns an id | 20 KB, three an hour per address, one open item per author, a human check on the form |
-| `GET /v1/submissions/{id}` | One word: received, question, waiting, public, declined | No text, no names |
-| `POST /v1/translations` | Takes `templates/translation.json` | One token per language keeper |
-| `GET /v1/health` | Says whether the form should show as open | |
+- `POST /v1/submissions`: JSON with `submission` (templates/submission.json), `human` (Turnstile token), `website` (leave empty). Up to 20 KB, three attempts per address per hour, one open item per author. Returns 422 with faults or 202 with a private id. One worker screens after receipt and resumes after restart; AI failure means human review.
+- `GET /v1/submissions/{id}`: `state` (received, question, waiting, public, declined), plus plain-text `questions` or a decline `reason` when applicable. Keep the id secret. Declined items expire after 90 days.
+- `POST /v1/submissions/{id}/reply`: send the corrected submission once under the same name, or resend unchanged for human review. Machine check only.
+- `POST /v1/translations`: templates/translation.json and a language keeper's Bearer token, outside the browser. Valid translations wait for review.
+- `GET /v1/health`: `open` and `waiting`. The form closes above eight pending hypotheses (received, waiting or question), or without a Turnstile secret.
 
-- Runs in its own container on the N100, apart from any other site's data, accounts and domain. A free Cloudflare Worker can take its place (100,000 requests a day, 10 ms of computing each; waiting for the AI does not count).
-- Its GitHub key reaches the private queue repository and nothing else. A workflow in the queue opens the change in the public repository, and only when the `approved` label was set by someone on the admin list.
-- Keeps no email address. A pen name is enough. Declined items are deleted after 90 days.
-- If it is down, the form says so and the site stays up.
+Only the local admin can approve and export. After the repository change goes live, `published` updates the status.

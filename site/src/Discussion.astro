@@ -1,0 +1,13 @@
+---
+import { project } from './data.js';
+const { term, lang } = Astro.props;
+const { repo_id, category, category_id } = project.giscus;
+---
+{repo_id && <section>
+  <h2>{lang==='vi' ? 'Thảo luận' : 'Discussion'}</h2>
+  <p>{lang==='vi' ? 'Cần tài khoản GitHub. Bình luận không đổi được nhãn hay kết luận.' : 'Needs a GitHub account. Comments never change a label or a verdict.'}</p>
+  <script is:inline src="https://giscus.app/client.js" data-repo="sesshomaru996/testable-universe" data-repo-id={repo_id}
+    data-category={category} data-category-id={category_id} data-mapping="specific" data-term={term} data-strict="1"
+    data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="dark" data-lang={lang}
+    data-loading="lazy" crossorigin="anonymous" async></script>
+</section>}

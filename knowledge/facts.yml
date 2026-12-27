@@ -1,0 +1,104 @@
+# Checked facts that any hypothesis page may use: {{fact.<id>}}. One number, one place, one source.
+# kind: measured | derived | simulated.  "read" is the day someone opened the source and compared the number.
+# A simulated fact has no typed value: tools/knowledge.py counts it in the file named under "count".
+- id: age
+  value: "13.787 ± 0.020"
+  unit: {en: billion years, vi: tỷ năm}
+  what: {en: "Age of the universe, if dark energy is constant", vi: "Tuổi vũ trụ, nếu năng lượng tối không đổi"}
+  kind: derived
+  source: {name: "Planck 2018, VI, Table 2, last column", url: "https://arxiv.org/abs/1807.06209"}
+  read: 2026-12-27
+- id: matter_share
+  value: "0.315 ± 0.007"
+  unit: {en: "of today's total", vi: "tổng hiện nay"}
+  what: {en: "Share of matter in the universe today", vi: "Phần vật chất trong vũ trụ hôm nay"}
+  kind: derived
+  source: {name: "Planck 2018, VI, abstract", url: "https://arxiv.org/abs/1807.06209"}
+  read: 2026-12-27
+- id: curvature
+  value: "0.001 ± 0.002"
+  unit: {en: "(0 is flat)", vi: "(0 là phẳng)"}
+  what: {en: "Curvature of space, Planck with galaxy distances", vi: "Độ cong của không gian, Planck gộp với khoảng cách thiên hà"}
+  kind: derived
+  source: {name: "Planck 2018, VI, abstract", url: "https://arxiv.org/abs/1807.06209"}
+  read: 2026-12-27
+- id: desi_cmb
+  value: "3.1"
+  unit: {en: sigma, vi: sigma}
+  what: {en: "How strongly DESI with the early-universe light prefers changing dark energy", vi: "Mức nghiêng về năng lượng tối thay đổi khi gộp DESI với ánh sáng cổ nhất"}
+  kind: measured
+  source: {name: "DESI DR2 Results II, abstract", url: "https://arxiv.org/abs/2503.14738"}
+  read: 2026-12-27
+- id: desi_sn
+  value: "2.8–4.2"
+  unit: {en: sigma, vi: sigma}
+  what: {en: "The same with exploding stars added, depending on the sample", vi: "Như trên, thêm siêu tân tinh, tuỳ bộ số liệu"}
+  kind: measured
+  source: {name: "DESI DR2 Results II, abstract", url: "https://arxiv.org/abs/2503.14738"}
+  read: 2026-12-27
+- id: des_all
+  value: "3.0"
+  unit: {en: sigma, vi: sigma}
+  what: {en: "The same preference in the full Dark Energy Survey with DESI and early light", vi: "Mức nghiêng đó trong toàn bộ số liệu DES, gộp với DESI và ánh sáng cổ nhất"}
+  kind: measured
+  source: {name: "DES Collaboration 2026, abstract", url: "https://arxiv.org/abs/2605.27221"}
+  read: 2026-12-27
+- id: des_w0
+  value: "-0.82 ± 0.05"
+  unit: {en: "(-1 is constant)", vi: "(-1 là không đổi)"}
+  what: {en: "Pressure of dark energy divided by its density today, in the same combination", vi: "Áp suất chia cho mật độ của năng lượng tối hôm nay, cùng bộ số liệu"}
+  kind: derived
+  source: {name: "DES Collaboration 2026, abstract", url: "https://arxiv.org/abs/2605.27221"}
+  read: 2026-12-27
+- id: h1_w0
+  value: "-0.76"
+  unit: {en: "(-1 is constant)", vi: "(-1 là không đổi)"}
+  what: {en: "The same ratio in H-0001 1.0.0, from -1 - x / (3 ln 2)", vi: "Cùng tỷ số đó trong H-0001 1.0.0, tính từ -1 - x / (3 ln 2)"}
+  kind: derived
+  source: {name: "Own calculation from the claim's formula", url: "H-0001"}
+  read: 2026-12-27
+- id: r_limit
+  value: "0.036"
+  unit: {en: "(upper limit, 95%)", vi: "(giới hạn trên, 95%)"}
+  what: {en: "Strength of gravitational waves from the beginning, relative to density ripples", vi: "Độ mạnh của sóng hấp dẫn nguyên thủy so với gợn mật độ"}
+  kind: measured
+  source: {name: "BICEP/Keck XIII, abstract", url: "https://arxiv.org/abs/2110.00483"}
+  read: 2026-12-27
+- id: dimensions
+  value: "4.02 (+0.07, -0.10)"
+  unit: {en: dimensions of space and time, vi: chiều không thời gian}
+  what: {en: "Dimensions felt by gravitational waves from GW170817, with the local expansion rate", vi: "Số chiều mà sóng hấp dẫn GW170817 đi qua, dùng tốc độ giãn nở đo quanh ta"}
+  kind: derived
+  source: {name: "Pardo, Fishbach, Holz and Spergel 2018, abstract", url: "https://arxiv.org/abs/1801.08160"}
+  read: 2026-12-27
+- id: bff_share
+  value: "40%"
+  unit: {en: "of 1000 runs", vi: "trong 1000 lần chạy"}
+  what: {en: "Runs in which self-copying programs took over within 16k rounds, in another team's model", vi: "Số lần chương trình tự chép chiếm ưu thế trong 16 nghìn vòng, ở mô hình của nhóm khác"}
+  kind: derived
+  source: {name: "Agüera y Arcas and others 2024, Figure 5", url: "https://arxiv.org/abs/2406.19108"}
+  read: 2026-12-27
+- id: luca
+  value: "4.2"
+  unit: {en: billion years ago, vi: tỷ năm trước}
+  what: {en: "When the last common ancestor of all life today lived", vi: "Thời điểm tổ tiên chung của mọi sinh vật ngày nay còn sống"}
+  kind: derived
+  source: {name: "Moody and others 2024, abstract", url: "https://doi.org/10.1038/s41559-024-02461-1"}
+  read: 2026-12-27
+- id: genome
+  value: "3.055"
+  unit: {en: billion letters, vi: tỷ chữ}
+  what: {en: "Length of a complete human genome", vi: "Độ dài một bộ gene người hoàn chỉnh"}
+  kind: measured
+  source: {name: "Nurk and others 2022, abstract", url: "https://doi.org/10.1126/science.abj6987"}
+  read: 2026-12-27
+- {id: s_usual, kind: simulated, what: {en: "Usual rules, universes 1 to 200", vi: "Luật thường, vũ trụ 1 tới 200"}, count: later/H-0002-self-sprouting/runs-200.txt}
+- {id: s_dark, kind: simulated, what: {en: "No starlight", vi: "Không có ánh sao"}, count: later/H-0002-self-sprouting/runs/light0.txt}
+- {id: s_dim, kind: simulated, what: {en: "A tenth of the starlight", vi: "Ánh sao còn một phần mười"}, count: later/H-0002-self-sprouting/runs/light01.txt}
+- {id: s_bright, kind: simulated, what: {en: "Twice the starlight", vi: "Ánh sao gấp đôi"}, count: later/H-0002-self-sprouting/runs/light2.txt}
+- {id: s_norad, kind: simulated, what: {en: "No radiation", vi: "Không có phóng xạ"}, count: later/H-0002-self-sprouting/runs/rad0.txt}
+- {id: s_rad30, kind: simulated, what: {en: "Thirty times the radiation", vi: "Phóng xạ gấp 30 lần"}, count: later/H-0002-self-sprouting/runs/rad3e-2.txt}
+- {id: s_nocopy, kind: simulated, what: {en: "Both ways of copying a particle forbidden", vi: "Cấm cả hai cách chép hạt"}, count: later/H-0002-self-sprouting/runs/banboth.txt}
+- {id: s_noloop, kind: simulated, what: {en: "Repeating a loop forbidden", vi: "Cấm quay lại vòng lặp"}, count: later/H-0002-self-sprouting/runs/ban10.txt}
+- {id: s_sown, kind: simulated, what: {en: "Nine self-copying strings sown at the start", vi: "Gieo sẵn chín chuỗi tự chép"}, count: later/H-0002-self-sprouting/runs/sow.txt}
+- {id: s_sown_dim, kind: simulated, what: {en: "Sown, with a tenth of the starlight", vi: "Gieo sẵn, ánh sao còn một phần mười"}, count: later/H-0002-self-sprouting/runs/sowlight01.txt}

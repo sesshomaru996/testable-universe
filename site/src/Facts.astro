@@ -1,0 +1,27 @@
+---
+import { facts } from './data.js';
+const { lang, base, id } = Astro.props;
+const vi = lang==='vi';
+const labels = vi ? ['Số liệu','Giá trị','Loại','Nguồn','Ngày đọc','Trang sử dụng'] :
+  ['Fact','Value','Kind','Source','Date read','Used by'];
+const kinds = vi ? { measured:'Đo được', derived:'Suy luận', simulated:'Mô phỏng' } :
+  { measured:'Measured', derived:'Derived', simulated:'Simulated' };
+const rows = facts.filter(f => !id || f.used_by.includes(id));
+const page = i => base+'h/'+i+'/';
+const source = f => f.count ? 'https://github.com/sesshomaru996/testable-universe/blob/main/'+f.count :
+  f.source.url.startsWith('https://') ? f.source.url : page(f.source.url);
+---
+{rows.length>0 && <>
+  {id && <h2>{vi ? 'Số liệu dùng trên trang này' : 'Numbers used on this page'}</h2>}
+  <div class="scroll" tabindex="0"><table>
+    <thead><tr>{labels.slice(0,id ? 5 : 6).map(label => <th scope="col">{label}</th>)}</tr></thead>
+    <tbody>{rows.map(f => <tr>
+      <th scope="row">{f.what[lang]}</th>
+      <td><strong>{f.display[lang]}</strong> {f.unit?.[lang]}</td>
+      <td>{kinds[f.kind]}</td>
+      <td><a href={source(f)}>{f.source?.name ?? f.count.split('/').at(-1)}</a></td>
+      <td>{f.read ?? '—'}</td>
+      {!id && <td>{f.used_by.map(i => <a href={page(i)}>{i} </a>)}</td>}
+    </tr>)}</tbody>
+  </table></div>
+</>}
