@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vũ trụ từ số 0</title>
+<meta name="claude:search" content="Mô phỏng tương tác bằng tiếng Việt: từ tổng bằng 0 tách ra các cặp cộng và trừ, chúng triệt tiêu thành ánh sáng, phần lệch còn lại kết thành cụm. Người xem chỉnh tỉ lệ cộng trừ, chọn sinh theo cặp hay tung đồng xu, đổi hạt giống, bật tắt luật không gian nở và lực hút, rồi so các vũ trụ đã chạy. Nền san hô, chấm trắng và đen. Còn gọi: mô phỏng vật chất và phản vật chất, Big Bang toy model, universe sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--field:#d67551;--fi:#1f1822;--fw:#fffaf4;
+--bg:light-dark(#fff6f0,#1a1519);--ink:light-dark(#1f1822,#f6ece6);--soft:light-dark(#63555f,#c3b2b6);--line:light-dark(#dccbc3,#4a3e46);
+--sky:light-dark(#cfe1ec,#22313b);--skyon:light-dark(#fff,#38505f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;font-stretch:120%;letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.6vw,36px);line-height:1.12;font-weight:750;font-stretch:115%;text-wrap:balance}
+h3{font-size:18px;line-height:1.25;font-weight:700}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:0 14px;font-weight:650;cursor:pointer;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+#stage{background:var(--field);color:var(--fi);padding-block:20px 28px}
+#stage header p{max-width:52ch;margin-top:8px}
+.view{position:relative;margin:10px calc(-1*max(5vw,16px)) 0}
+canvas#sky{display:block;width:100%;aspect-ratio:1;touch-action:manipulation;cursor:pointer}
+#rule{position:absolute;left:max(5vw,16px);bottom:10px;font-size:14px;font-weight:600;line-height:1.3}
+#rule i{display:block;height:6px;border:2px solid;border-top:0;width:30vw;max-width:180px;transform-origin:left;margin-top:3px}
+#say{min-height:118px;margin-top:12px;font-size:17px;line-height:1.45;font-weight:600}
+#say small{display:block;font-size:14px;font-weight:450;margin-top:3px}
+#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+#steps button{padding:0;text-align:left;font-size:14px;font-weight:600;border-radius:4px}
+#steps i{display:block;height:6px;border-radius:3px;background:rgb(31 24 34/.22);overflow:hidden;margin-bottom:5px}
+#steps b{display:block;height:100%;width:0;background:var(--fi)}
+#ledger{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:0 10px;margin-top:10px;font-variant-numeric:tabular-nums}
+#ledger div{font-size:14px;line-height:1.3}
+#ledger strong{display:block;font-size:24px;line-height:1.1;font-weight:700}
+#ledger div:nth-child(2){text-align:center}#ledger div:nth-child(2) strong{font-size:clamp(38px,11vw,50px);font-stretch:120%;font-weight:800;line-height:1}
+#ledger div:nth-child(3){text-align:right}#ledger div:nth-child(1){grid-column:1}#ledger div:nth-child(2){grid-column:2}#ledger div:nth-child(3){grid-column:3}
+.scale{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;height:14px;margin-top:8px;background:rgb(31 24 34/.16);border-radius:3px;overflow:hidden}
+.scale i{display:block;height:100%;width:0}.scale i:first-child{justify-self:end;background:var(--fi)}.scale i:last-child{background:var(--fw)}
+#tally{font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#stage .row button{border:2px solid var(--fi);flex:1 1 auto;padding:0 10px}
+#stage #preset{gap:6px}#stage #preset button{padding:0 6px;font-size:15px}
+#stage .row button#play,#stage button[aria-pressed=true]{background:var(--fi);color:var(--fw)}
+.lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px;font-weight:650}
+.lab output{font-size:26px;font-weight:800;font-stretch:115%;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block;color:var(--fi)}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--fi) 49.6%,var(--field) 49.6% 50.4%,var(--fw) 50.4%)}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--fi) 49.6%,var(--field) 49.6% 50.4%,var(--fw) 50.4%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--field);border:5px solid var(--fi);margin-top:-9px;box-shadow:0 0 0 2px var(--fw)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--field);border:5px solid var(--fi);box-shadow:0 0 0 2px var(--fw)}
+.ends{display:flex;justify-content:space-between;font-size:14px}
+
+.set,.duo,.trio,#laws ol{grid-template-columns:minmax(0,1fr)}
+.set{display:grid;gap:30px 48px;margin-top:22px}
+.set p,.hint{color:var(--soft);font-size:15px;margin-top:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;padding:3px;margin-top:10px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seed{display:flex;gap:8px;margin-top:10px}
+.seed input{flex:1 1 90px;width:90px;height:48px;border:2px solid var(--ink);border-radius:10px;background:none;padding:0 12px;font-size:18px;font-weight:650}
+.seed button{border:2px solid var(--ink);height:48px}
+#past{display:flex;gap:14px;overflow-x:auto;list-style:none;padding:4px 0 10px;margin-top:14px;scroll-snap-type:x proximity}
+#past li{flex:none;width:132px;scroll-snap-align:start}
+#past button{display:block;width:132px;height:auto;padding:0;text-align:left;font-weight:450;font-size:14px;line-height:1.35;border-radius:8px}
+#past canvas{display:block;width:132px;height:132px;border-radius:8px;margin-bottom:6px}
+#past b{display:block;font-size:16px}
+
+#laws{background:var(--sky)}
+#laws ol{list-style:none;padding:0;margin-top:20px;display:grid;gap:6px}
+#laws li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 14px;margin-inline:-14px;border-radius:12px}
+#laws li.on{background:var(--skyon)}
+#laws code{font:600 16px/1.4 ui-monospace,Menlo,Consolas,"Roboto Mono",monospace;overflow-wrap:anywhere}
+#laws p{font-size:15px;grid-column:1}
+[role=switch]{grid-column:2;grid-row:1/span 2;width:60px;min-height:44px;padding:0;position:relative}
+[role=switch]::before{content:"";position:absolute;inset:8px 4px;border-radius:14px;border:2px solid var(--ink)}
+[role=switch]::after{content:"";position:absolute;top:14px;left:10px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+[role=switch][aria-checked=true]::before{background:var(--ink)}[role=switch][aria-checked=true]::after{left:34px;background:var(--sky)}
+
+.duo{display:grid;gap:24px 56px}
+.duo p{max-width:62ch}.duo p+p{margin-top:12px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;align-items:end}
+.big strong{display:block;font-size:clamp(32px,8vw,52px);line-height:1.05;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+.big div{font-size:15px}
+#truth{border-top:1px solid var(--line)}
+.trio{display:grid;gap:26px 40px;margin-top:22px}
+.trio ul{padding:0;list-style:none;margin-top:8px}
+.trio li{padding:10px 0;border-top:1px solid var(--line);max-width:62ch}
+footer{color:var(--soft);font-size:14px;margin-top:28px;max-width:90ch}
+
+@media(min-width:660px){
+ #stage .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 clamp(20px,3.5vw,52px);align-items:start}
+ #stage header{grid-column:1/-1;margin-bottom:16px}
+ .view{margin:0;position:sticky;top:12px}#ledger{margin-top:0}canvas#sky{border-radius:14px;max-width:min(100%,82vh);background:#0001}
+ #rule{left:14px}#rule i{width:110px}
+ .set{grid-template-columns:repeat(2,minmax(0,1fr))}.set .wide{grid-column:1/-1}
+ .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}#laws ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 48px}}
+</style>
+</head>
+<body>
+<section id="stage" class="band"><div class="in">
+ <header><h1>Vũ trụ từ số 0</h1><p>Số 0 tách thành cộng và trừ. Cộng gặp trừ thì cả hai tắt. Vũ trụ là phần lệch còn sót lại.</p></header>
+ <div class="view"><canvas id="sky" role="img" aria-label="Mô phỏng: chấm trắng là hạt cộng, chấm đen là hạt trừ"></canvas><div id="rule" hidden><span id="grown"></span><i></i></div></div>
+ <div class="side">
+  <div id="ledger">
+   <div><strong id="nm">0</strong>● trừ<br>(phản vật chất)</div>
+   <div>Tổng<strong id="sum">0</strong></div>
+   <div><strong id="np">0</strong>○ cộng<br>(vật chất)</div>
+   <div class="scale" aria-hidden="true"><i id="bm"></i><i id="bp"></i></div>
+  </div>
+  <p id="tally"></p>
+  <p id="say" aria-live="polite"></p>
+  <div id="steps"></div>
+  <div class="row"><button id="play">Tạm dừng</button><button id="fast" aria-pressed="false">Nhanh 4×</button><button id="skip">Tới kết quả</button></div>
+  <div class="lab"><label for="split">Tỉ lệ cộng : trừ</label><output id="ratio" for="split"></output></div>
+  <input type="range" id="split" min="45" max="55" step="0.5" value="51">
+  <div class="ends"><span>nghiêng về trừ</span><span>đều</span><span>nghiêng về cộng</span></div>
+  <div class="row" id="preset"></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Đổi cách sinh ra, đổi hạt giống</h2>
+ <div class="set">
+  <div><h3 id="lm">50:50 kiểu nào?</h3>
+   <div class="seg" role="group" aria-labelledby="lm"><button id="pair">Sinh theo cặp</button><button id="coin">Tung đồng xu</button></div>
+   <p id="modehint"></p></div>
+  <div><h3><label for="seed">Hạt giống</label></h3>
+   <div class="seed"><input id="seed" maxlength="24" autocomplete="off" spellcheck="false" value="2026"><button id="dice">Hạt khác</button></div>
+   <p id="seedhint">Như bản đồ trong game: cùng hạt giống và cùng luật thì ra đúng cùng một vũ trụ.</p></div>
+  <div class="wide"><h3>Những vũ trụ bạn đã chạy</h3>
+   <p id="none">Mỗi lần chạy xong, vũ trụ đó nằm lại ở đây để bạn so. Bấm vào để chạy lại nó.</p>
+   <ul id="past" hidden></ul></div>
+ </div>
+</div></section>
+
+<section id="laws" class="band"><div class="in">
+ <h2>Cả vũ trụ này là 5 luật và một hạt giống</h2>
+ <ol>
+  <li id="l1"><code id="c1"></code><p id="t1"></p></li>
+  <li id="l2"><code id="c2"></code><p id="t2"></p></li>
+  <li id="l3"><code>(+1) + (−1) → ánh sáng</code><p>Cộng gặp trừ thì cả hai biến mất, để lại hai hạt ánh sáng.</p></li>
+  <li id="l4"><code>khoảng cách × a, a tăng dần</code><p>Không gian nở, hạt xa nhau dần và nền nguội đi. Tắt thử: mọi thứ dễ sập về một chỗ.</p><button role="switch" id="expand" aria-label="Không gian nở" aria-checked="true"></button></li>
+  <li id="l5"><code>lực hút ~ khối lượng ÷ khoảng cách</code><p>Hạt còn lại hút nhau thành cụm. Tắt thử: chỉ còn bụi rải rác.</p><button role="switch" id="gravity" aria-label="Lực hút" aria-checked="true"></button></li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="in duo">
+ <div><h2>Đối lập là nguyên nhân hay hệ quả?</h2></div>
+ <div><p>Trong mô hình này, cộng và trừ là hệ quả: tổng bắt đầu từ 0 nên muốn có gì thì phải có cả hai. Nhưng đều tuyệt đối thì cuối cùng không còn gì. Thứ ở lại là nhờ chỗ lệch, không phải nhờ sự cân bằng.</p>
+ <p>50:50 cũng có hai nghĩa. Sinh theo cặp thì hai bên bằng nhau tuyệt đối. Tung đồng xu thì chỉ bằng nhau tính trung bình, nên gần như lần nào cũng thừa ra một ít. Càng nhiều hạt, phần thừa do may rủi càng nhỏ so với tổng, nên ngoài đời may rủi không đủ để giải thích vật chất quanh ta.</p>
+ <p>Mô hình không chứng minh được bên nào đúng, vì luật tách đôi là do mình viết sẵn vào.</p></div>
+ <div><h3>Số hạt ánh sáng cho mỗi hạt còn sót lại</h3></div>
+ <div class="big"><div><strong id="here"></strong>trong vũ trụ bạn đang chạy</div><div><strong>1,6 tỷ</strong>ngoài đời, tính cho mỗi proton hoặc neutron</div></div>
+</div></section>
+
+<section id="truth" class="band"><div class="in">
+ <h2>Phần nào thật, phần nào là đồ chơi</h2>
+ <div class="trio">
+  <div><h3>Thật, đã đo được</h3><ul>
+   <li>Hạt và phản hạt sinh ra theo cặp, gặp nhau thì biến thành năng lượng.</li>
+   <li>Sau lần triệt tiêu lớn, chỉ khoảng một hạt vật chất trên một tỷ còn sót lại.</li>
+   <li>Không gian nở, ánh sáng cũ nguội dần, và lực hấp dẫn gom vật chất ở những chỗ hơi đặc hơn.</li></ul></div>
+  <div><h3>Đồ chơi, phóng đại để nhìn thấy</h3><ul>
+   <li>Độ lệch 51:49 gấp hơn một triệu lần thực tế. Vẽ đúng tỉ lệ thì với 6.000 hạt này gần như chắc chắn không còn hạt nào.</li>
+   <li>Thế giới ở đây phẳng, đi hết mép này thì hiện ra ở mép kia. Các đôi được ghép sẵn để tắt trong vài giây.</li>
+   <li>Cộng, trừ ở đây là vật chất và phản vật chất, không phải điện tích. Ngoài đời, điện tích của phần còn lại vẫn cân bằng: proton dương đi kèm electron âm.</li></ul></div>
+  <div><h3>Chưa ai biết</h3><ul>
+   <li>Vì sao lại lệch. Luật lật hạt là do mình tự thêm. Ngoài đời cần một quá trình đổi được số vật chất trừ phản vật chất, mà chưa ai quan sát thấy. Cũng có thể vũ trụ vốn lệch sẵn từ đầu.</li>
+   <li>Có “số 0” ban đầu thật không. Tổng năng lượng của vũ trụ bằng 0 mới chỉ là giả thuyết.</li></ul></div>
+ </div>
+ <footer>Nguồn số liệu: CERN (bài về phản vật chất), Particle Data Group 2025 (tổng hợp hạt nhân Big Bang), Physics FAQ của Đại học California ở Riverside (nguồn gốc vật chất), NASA Webb (những ngôi sao đầu tiên).</footer>
+</div></section>
+<script>{
+/* ---------- Mô hình: chỉ dùng + − × ÷ và căn bậc hai, bước thời gian cố định,
+   nên cùng hạt giống thì mọi máy đều ra đúng cùng một vũ trụ. ---------- */
+const PAIRS = 3000, S0 = 50, S1 = 380, S2 = 800, S3 = 2000, G = 64;
+
+function hashText(t) { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; }
+function rng(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const wrap = v => v < 0 ? v + 1 : v >= 1 ? v - 1 : v;
+const near = d => d > .5 ? d - 1 : d < -.5 ? d + 1 : d;
+
+class Universe {
+  /* split: phần trăm hạt cộng (45..55); mode: 'pair' | 'coin' */
+  constructor({ seed, split, mode, expand, gravity }) {
+    Object.assign(this, { split, mode, expand, gravity });
+    this.rand = rng(hashText(seed));
+    const M = PAIRS * 2;
+    this.x = new Float64Array(M); this.y = new Float64Array(M);
+    this.vx = new Float64Array(M); this.vy = new Float64Array(M);
+    this.q = new Int8Array(M); this.born = new Int32Array(M);
+    this.mate = new Int32Array(M).fill(-1); this.meet = new Int32Array(M);
+    this.live = []; this.step = 0; this.made = 0; this.pairs = 0;
+    this.plus = 0; this.minus = 0; this.light = 0; this.flips = 0;
+    this.a = 1; this.bodies = null; this.trail = []; this.events = [];
+    this.print = hashText(seed);
+    this.head = new Int32Array(G * G); this.next = new Int32Array(M);
+  }
+  get left() { return this.plus + this.minus; }
+  get total() { return this.plus - this.minus; }
+  get done() { return this.step >= S3; }
+  get phase() { return this.step < S0 ? 0 : this.step < S1 ? 1 : this.step < S2 ? 2 : 3; }
+  mark(x, y, k) { this.print = Math.imul(this.print ^ (Math.floor(x * 65536) * 31 + Math.floor(y * 65536) + k), 16777619) >>> 0; }
+  get code() { return this.print.toString(16).toUpperCase().padStart(8, '0').slice(0, 6); }
+
+  tick() {
+    if (this.done) return;
+    this.step++;
+    if (this.step > S0 && this.step <= S1) this.create();
+    if (this.step <= S2) this.drift();
+    if (this.step > S0 && this.step < S1) this.collide();
+    if (this.step === S1) this.match();
+    if (this.step > S1 && this.step <= S2) this.fall();
+    if (this.step === S2) this.gather();
+    if (this.step > S2) this.grow();
+    if (this.done) for (const b of this.bodies) this.mark(b.x, b.y, b.m);
+  }
+  /* Luật 1 và 2: 0 tách thành +1 và −1, có thể kèm luật lật */
+  create() {
+    const u = (this.step - S0) / (S1 - S0), goal = Math.floor(PAIRS * u * u), r = this.rand;
+    while (this.pairs < goal) {
+      const x = r(), y = r(); let dx, dy, d;
+      do { dx = r() * 2 - 1; dy = r() * 2 - 1; d = dx * dx + dy * dy; } while (d > 1 || d < .01);
+      const v = (.0025 + .0035 * r()) / Math.sqrt(d), u1 = r(), u2 = r();
+      let a = 1, b = -1;
+      if (this.mode === 'coin') { a = u1 * 100 < this.split ? 1 : -1; b = u2 * 100 < this.split ? 1 : -1; }
+      else {
+        const bias = (this.split - 50) / 50;
+        if (bias > 0 && u1 < bias) b = 1;
+        if (bias < 0 && u1 < -bias) a = -1;
+        if (a === b) { this.flips++; this.mark(x, y, 7); this.events.push({ x, y, t: this.step, flip: true }); }
+      }
+      this.add(x, y, dx * v, dy * v, a); this.add(x, y, -dx * v, -dy * v, b);
+      this.pairs++;
+    }
+  }
+  add(x, y, vx, vy, q) {
+    const i = this.made++;
+    this.x[i] = x; this.y[i] = y; this.vx[i] = vx; this.vy[i] = vy; this.q[i] = q; this.born[i] = this.step;
+    q > 0 ? this.plus++ : this.minus++; this.live.push(i);
+  }
+  drift() {
+    for (const i of this.live) {
+      this.x[i] = wrap(this.x[i] + this.vx[i]); this.y[i] = wrap(this.y[i] + this.vy[i]);
+      this.vx[i] *= .985; this.vy[i] *= .985;
+    }
+  }
+  /* Luật 3: cộng gặp trừ thì cả hai thành ánh sáng */
+  burn(i, j) {
+    const x = wrap(this.x[i] + near(this.x[j] - this.x[i]) / 2), y = wrap(this.y[i] + near(this.y[j] - this.y[i]) / 2);
+    this.q[i] = this.q[j] = 0; this.plus--; this.minus--; this.light += 2;
+    this.mark(x, y, 1); this.events.push({ x, y, t: this.step });
+  }
+  sweep() { this.live = this.live.filter(i => this.q[i]); }
+  collide() {
+    const { x, y, q, head, next, born, step } = this, R = .0022 * .0022;
+    head.fill(-1);
+    for (const i of this.live) if (q[i] < 0 && step - born[i] > 24) { const c = Math.floor(y[i] * G) * G + Math.floor(x[i] * G); next[i] = head[c]; head[c] = i; }
+    let hit = false;
+    for (const i of this.live) {
+      if (q[i] <= 0 || step - born[i] <= 24) continue;
+      const cx = Math.floor(x[i] * G), cy = Math.floor(y[i] * G);
+      seek: for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++)
+        for (let j = head[(cy + dy + G) % G * G + (cx + dx + G) % G]; j >= 0; j = next[j]) {
+          if (q[j] >= 0) continue;
+          const ex = near(x[j] - x[i]), ey = near(y[j] - y[i]);
+          if (ex * ex + ey * ey < R) { this.burn(i, j); hit = true; break seek; }
+        }
+    }
+    if (hit) this.sweep();
+  }
+  /* Ghép mỗi hạt của bên ít hơn với hạt đối lập gần nhất, để triệt tiêu xong trong vài giây */
+  match() {
+    const { x, y, q, mate, meet } = this, few = this.plus <= this.minus ? 1 : -1;
+    const A = this.live.filter(i => q[i] === few), B = this.live.filter(i => q[i] === -few), dist = [];
+    let far = 1e-9;
+    for (const i of A) {
+      let best = -1, bd = 9;
+      for (let k = 0; k < B.length; k++) { const j = B[k], ex = near(x[j] - x[i]), ey = near(y[j] - y[i]), d = ex * ex + ey * ey; if (d < bd) { bd = d; best = k; } }
+      const j = B[best]; B[best] = B[B.length - 1]; B.pop();
+      mate[i] = j; mate[j] = i; dist.push([i, Math.sqrt(bd)]); if (dist[dist.length - 1][1] > far) far = dist[dist.length - 1][1];
+    }
+    const span = S2 - S1 - 50;
+    for (const [i, d] of dist) meet[i] = meet[mate[i]] = S1 + 20 + Math.floor(span * Math.min(1, Math.sqrt(d / far) * .8 + .2 * this.rand()));
+  }
+  fall() {
+    const { x, y, q, mate, meet, step } = this; let hit = false;
+    for (const i of this.live) {
+      const j = mate[i]; if (j < i || !q[i]) continue;
+      const rem = meet[i] - step;
+      if (rem <= 0) { this.burn(i, j); hit = true; continue; }
+      const f = Math.min(.5, .32 / rem), ex = near(x[j] - x[i]) * f, ey = near(y[j] - y[i]) * f;
+      x[i] = wrap(x[i] + ex); y[i] = wrap(y[i] + ey); x[j] = wrap(x[j] - ex); y[j] = wrap(y[j] - ey);
+    }
+    if (hit) this.sweep();
+  }
+  gather() {
+    this.bodies = this.live.map(i => ({ x: this.x[i], y: this.y[i], vx: this.vx[i], vy: this.vy[i], m: 1, ax: 0, ay: 0 }));
+    this.live = [];
+  }
+  /* Luật 4 và 5: không gian nở, hạt còn lại hút nhau rồi nhập thành cụm */
+  grow() {
+    const B = this.bodies, n = B.length;
+    if (this.expand) this.a += .0062;
+    if (!n) return;
+    if (this.gravity) {
+      const g = 2.2e-8 / (this.a * this.a), e = 2.5e-5; let join = false;
+      for (const b of B) b.ax = b.ay = 0;
+      for (let i = 0; i < n; i++) {
+        const p = B[i]; if (!p.m) continue;
+        for (let j = i + 1; j < n; j++) {
+          const o = B[j]; if (!o.m) continue;
+          const dx = near(o.x - p.x), dy = near(o.y - p.y), d = dx * dx + dy * dy;
+          if (d > .25) continue;
+          const reach = .0035 * Math.sqrt(p.m + o.m);
+          if (d < reach * reach) {
+            const m = p.m + o.m, w = o.m / m;
+            p.x = wrap(p.x + dx * w); p.y = wrap(p.y + dy * w);
+            p.vx += (o.vx - p.vx) * w; p.vy += (o.vy - p.vy) * w; p.m = m; o.m = 0; join = true; continue;
+          }
+          const c = 1 - 4 * d, f = g * c * c / (d + e);
+          p.ax += dx * f * o.m; p.ay += dy * f * o.m; o.ax -= dx * f * p.m; o.ay -= dy * f * p.m;
+        }
+      }
+      if (join) this.bodies = B.filter(b => b.m);
+    }
+    const drag = this.expand ? 1 - .009 / this.a : .9985;
+    for (const b of this.bodies) {
+      b.vx = (b.vx + b.ax) * drag; b.vy = (b.vy + b.ay) * drag;
+      b.x = wrap(b.x + b.vx); b.y = wrap(b.y + b.vy);
+      if (this.step % 3 === 0) this.trail.push(b.x, b.y, b.m);
+    }
+  }
+}
+/* ---------- hết mô hình ---------- */
+const $ = id => document.getElementById(id), nf = new Intl.NumberFormat('vi-VN'), num = n => nf.format(n), sign = n => n > 0 ? '+' + num(n) : n < 0 ? '−' + num(-n) : '0';
+const cfg = { seed: '2026', split: 51, mode: 'pair', expand: true, gravity: true };
+const NAMES = ['Số 0', 'Tách đôi', 'Triệt tiêu', 'Kết cụm'], EDGE = [0, S0, S1, S2, S3], INK = '#1f1822', WHITE = '#fffaf4';
+const HOT = [214, 117, 81], COLD = [178, 114, 116], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sky = $('sky'), ctx = sky.getContext('2d'), trails = document.createElement('canvas'), tx = trails.getContext('2d');
+let U, W = 0, D = 1, drawn = 0, playing = false, speed = 1, last = 0, owed = 0, lawShown = '', sayShown = '', saved = false;
+const past = [];
+
+const ratioText = s => num(s) + ' : ' + num(100 - s);
+const field = a => { const t = Math.min(1, (a - 1) / 5); return 'rgb(' + HOT.map((h, i) => Math.round(h + (COLD[i] - h) * t)).join(' ') + ')'; };
+
+/* Hình chấm và quầng sáng vẽ sẵn, rồi đóng dấu nhiều lần cho nhẹ máy */
+const stamps = {};
+function stamp(key, size, paint) { const k = key + Math.round(size); if (!stamps[k]) { const c = document.createElement('canvas'); c.width = c.height = Math.max(2, Math.ceil(size)); paint(c.getContext('2d'), c.width / 2); stamps[k] = c; } return stamps[k]; }
+const dot = (q, r) => stamp(q > 0 ? 'p' : 'm', r * 2 + 2, (g, c) => { g.fillStyle = q > 0 ? WHITE : INK; g.beginPath(); g.arc(c, c, c - 1, 0, 7); g.fill(); });
+const halo = (q, r) => stamp(q > 0 ? 'P' : 'M', r * 2, (g, c) => { const f = g.createRadialGradient(c, c, 0, c, c, c), k = q > 0 ? '255 250 244' : '31 24 34'; f.addColorStop(0, `rgb(${k}/.55)`); f.addColorStop(.35, `rgb(${k}/.18)`); f.addColorStop(1, `rgb(${k}/0)`); g.fillStyle = f; g.fillRect(0, 0, c * 2, c * 2); });
+const put = (g, s, x, y) => g.drawImage(s, x - s.width / 2, y - s.height / 2);
+
+function fit() {
+  const w = sky.clientWidth || 360, d = Math.min(2, devicePixelRatio || 1), n = Math.round(w * d);
+  if (n === W) return;
+  W = sky.width = sky.height = trails.width = trails.height = n; D = d; drawn = 0; draw();
+}
+function trail() {
+  const T = U.trail, s = Math.max(1, W * .0028);
+  tx.fillStyle = U.total >= 0 ? 'rgb(255 250 244/.2)' : 'rgb(31 24 34/.2)';
+  for (; drawn < T.length; drawn += 3) tx.fillRect(T[drawn] * W - s / 2, T[drawn + 1] * W - s / 2, s, s);
+}
+function draw() {
+  if (!U || !W) return;
+  const r = Math.max(1.7 * D, W * .0048), now = U.step;
+  ctx.fillStyle = field(U.a); ctx.fillRect(0, 0, W, W);
+  if (U.bodies) {
+    trail(); ctx.drawImage(trails, 0, 0);
+    const q = U.total >= 0 ? 1 : -1;
+    for (const b of U.bodies) put(ctx, halo(q, r * (2.5 + 2.2 * Math.sqrt(b.m))), b.x * W, b.y * W);
+    for (const b of U.bodies) put(ctx, dot(q, r * (.75 + .42 * Math.sqrt(b.m))), b.x * W, b.y * W);
+  } else {
+    const p = dot(1, r), m = dot(-1, r);
+    for (const i of U.live) put(ctx, U.q[i] > 0 ? p : m, U.x[i] * W, U.y[i] * W);
+  }
+  U.events = U.events.filter(e => now - e.t < (e.flip ? 45 : 20));
+  for (const e of U.events) {
+    const k = (now - e.t) / (e.flip ? 45 : 20);
+    ctx.globalAlpha = 1 - k; ctx.beginPath();
+    if (e.flip) { ctx.lineWidth = 2 * D; ctx.strokeStyle = INK; ctx.arc(e.x * W, e.y * W, W * (.012 + .03 * k), 0, 7); ctx.stroke(); }
+    else { ctx.fillStyle = '#fff1a8'; ctx.arc(e.x * W, e.y * W, W * (.006 + .012 * k), 0, 7); ctx.fill(); }
+  }
+  ctx.globalAlpha = 1;
+}
+function story() {
+  const n = U.left, what = U.total >= 0 ? 'cộng' : 'trừ', pair = cfg.mode === 'pair', even = cfg.split === 50;
+  if (U.done) {
+    if (!n) return ['Không còn hạt nào. Cả ' + num(U.made) + ' hạt đã thành ánh sáng: đều tuyệt đối thì vũ trụ trống không.', 'Thử nhích thanh tỉ lệ lệch đi một nấc.'];
+    const c = U.bodies.length, top = Math.max(...U.bodies.map(b => b.m));
+    const tail = !cfg.gravity ? 'rải rác như bụi vì không có lực hút.' : top === 1 ? 'quá thưa nên chưa nhập được thành cụm.' : c === 1 ? 'nhập hết vào một cụm.' : 'thành ' + num(c) + ' cụm và hạt lẻ, cụm lớn nhất ' + num(top) + ' hạt.';
+    return ['Còn ' + num(n) + ' hạt ' + what + ' trong ' + num(U.made) + ' hạt đã sinh, ' + tail, (U.total < 0 ? 'Đây là vũ trụ phản vật chất. ' : '') + 'Mã của nó là ' + U.code + ', chạy lại cùng thiết lập sẽ ra đúng mã này.'];
+  }
+  return [
+    ['Chưa có gì. Tổng bằng 0.', 'Ngoài đời: chưa ai biết có một lúc như vậy thật không.'],
+    [!pair ? 'Mỗi hạt tự tung đồng xu để thành cộng hay trừ, nên tổng trôi khỏi 0 một cách ngẫu nhiên.' : even ? '0 tách thành từng cặp +1 và −1. Dù bao nhiêu hạt, tổng vẫn bằng 0.' : '0 tách thành từng cặp. Vòng tròn đen là chỗ một hạt bị lật dấu, nên tổng rời khỏi 0.', 'Ngoài đời: trong một phần rất nhỏ của giây đầu tiên.'],
+    ['Cộng gặp trừ thì cả hai tắt, để lại ánh sáng.', 'Mỗi lần tắt lấy đi một cộng và một trừ, nên tổng không đổi.'],
+    n ? ['Hạt thừa không còn ai để triệt tiêu. ' + (cfg.gravity ? 'Chúng bắt đầu hút nhau.' : 'Không có lực hút nên chúng nằm yên.'), 'Ngoài đời: sớm nhất khoảng 100 triệu năm sau mới có ngôi sao đầu tiên.'] : ['Không còn hạt nào, chỉ còn ánh sáng' + (cfg.expand ? ' nguội dần.' : '.'), 'Tổng vẫn bằng 0, như lúc đầu.']
+  ][U.phase];
+}
+function panel() {
+  const s = story(), key = s.join();
+  if (key !== sayShown) { sayShown = key; $('say').textContent = s[0]; const m = document.createElement('small'); m.textContent = s[1]; $('say').append(m); }
+  $('np').textContent = num(U.plus); $('nm').textContent = num(U.minus); $('sum').textContent = sign(U.total);
+  $('bp').style.width = Math.min(100, U.plus / 22) + '%'; $('bm').style.width = Math.min(100, U.minus / 22) + '%';
+  $('tally').textContent = 'Đã sinh ' + num(U.made) + ' hạt = còn ' + num(U.left) + ' + ánh sáng ' + num(U.light);
+  $('stage').style.setProperty('--field', field(U.a));
+  $('rule').hidden = !(U.a > 1); $('grown').textContent = 'Không gian đã nở ' + num(Math.round(U.a * 10) / 10) + ' lần'; $('rule').lastElementChild.style.transform = 'scaleX(' + 1 / U.a + ')';
+  document.querySelectorAll('#steps b').forEach((b, i) => b.style.width = Math.max(0, Math.min(1, (U.step - EDGE[i]) / (EDGE[i + 1] - EDGE[i]))) * 100 + '%');
+  document.querySelectorAll('#steps button').forEach((b, i) => i === U.phase ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  $('play').textContent = U.done ? 'Chạy lại' : playing ? 'Tạm dừng' : 'Chạy';
+  const on = U.done ? '' : ['', 'l1 l2', 'l3', 'l4 l5'][U.phase];
+  if (on !== lawShown) { lawShown = on; for (const l of ['l1', 'l2', 'l3', 'l4', 'l5']) $(l).classList.toggle('on', on.includes(l) && !((l === 'l4' && !cfg.expand) || (l === 'l5' && !cfg.gravity))); }
+}
+/* Đếm trước kết quả: chỉ chạy luật 1 và 2, không cần chuyển động */
+function forecast() { const f = new Universe(cfg); for (f.step = S0 + 1; f.step <= S1; f.step++) f.create(); return Math.abs(f.total); }
+function labels() {
+  const s = cfg.split, pair = cfg.mode === 'pair', b = Math.abs(s - 50) * 2, few = s > 50 ? 'trừ' : 'cộng', many = s > 50 ? 'cộng' : 'trừ';
+  $('split').value = s; $('ratio').textContent = ratioText(s); $('split').setAttribute('aria-valuetext', num(s) + ' cộng, ' + num(100 - s) + ' trừ');
+  if (document.activeElement !== $('seed')) $('seed').value = cfg.seed;
+  document.querySelectorAll('#preset button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.s === s));
+  $('pair').setAttribute('aria-pressed', pair); $('coin').setAttribute('aria-pressed', !pair);
+  $('expand').setAttribute('aria-checked', cfg.expand); $('gravity').setAttribute('aria-checked', cfg.gravity);
+  $('modehint').textContent = pair ? 'Mỗi lần sinh ra đúng một cộng và một trừ. Ở 50:50 hai bên bằng nhau tuyệt đối.' : 'Mỗi hạt tự may rủi. Ở 50:50 vẫn thường thừa ra vài chục hạt, có khi thừa cộng, có khi thừa trừ.';
+  $('c1').textContent = pair ? '0 → (+1) + (−1)' : 'hạt mới → +1 hoặc −1'; $('t1').textContent = pair ? 'Số 0 tách đôi, 3.000 lần, ở những chỗ do hạt giống chọn.' : 'Sinh 6.000 hạt, dấu của mỗi hạt do một đồng xu quyết định.';
+  $('c2').textContent = pair ? (s === 50 ? 'lật dấu: 0%' : 'nếu ngẫu nhiên < ' + num(b) + '%: ' + (s > 50 ? '−1 → +1' : '+1 → −1')) : 'đồng xu ra cộng: ' + num(s) + '%';
+  $('t2').textContent = pair ? (s === 50 ? 'Đang tắt, nên tổng luôn bằng 0. Kéo tỉ lệ khỏi 50:50 để bật.' : num(b) + '% số hạt ' + few + ' bị lật thành ' + many + '. Luật này phá tổng 0, và thiếu nó thì không còn gì.') : 'Tổng không bị buộc bằng 0, nên may rủi tự để lại phần thừa.';
+  const n = forecast(); $('here').textContent = n ? num(Math.round((PAIRS * 2 - n) / n)) : 'Trống';
+}
+function keep() {
+  if (saved) return; saved = true;
+  const id = JSON.stringify(cfg), old = past.findIndex(p => p.id === id), c = document.createElement('canvas'); c.width = c.height = 264; c.getContext('2d').drawImage(sky, 0, 0, 264, 264);
+  const item = old >= 0 ? past.splice(old, 1)[0] : { id, cfg: { ...cfg }, code: U.code, runs: 0, left: U.left, total: U.total };
+  item.runs++; item.same = item.code === U.code; item.pic = c; past.unshift(item); past.length = Math.min(past.length, 12);
+  $('none').hidden = true; $('past').hidden = false;
+  $('past').replaceChildren(...past.map(p => {
+    const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), off = [!p.cfg.expand && 'không nở', !p.cfg.gravity && 'không hút'].filter(Boolean).join(', ');
+    t.textContent = p.left ? 'còn ' + num(p.left) + ' hạt ' + (p.total > 0 ? 'cộng' : 'trừ') : 'trống không';
+    const lines = [ratioText(p.cfg.split) + (p.cfg.mode === 'coin' ? ', đồng xu' : ', theo cặp'), 'hạt giống ' + p.cfg.seed, off, 'mã ' + p.code + (p.runs > 1 ? (p.same ? ', ' + p.runs + ' lần đều trùng' : ', lần này khác') : '')].filter(Boolean);
+    b.append(p.pic, t, ...lines.map(x => { const d = document.createElement('span'); d.style.display = 'block'; d.style.overflowWrap = 'anywhere'; d.textContent = x; return d; }));
+    b.onclick = () => { Object.assign(cfg, p.cfg); $('seed').value = cfg.seed; begin(); look(); };
+    li.append(b); return li;
+  }));
+}
+function fresh() { U = new Universe(cfg); drawn = 0; saved = false; tx.clearRect(0, 0, W, W); lawShown = '-'; }
+/* Đổi thiết lập ở dưới thì đưa khung nhìn trở lại để thấy kết quả */
+function look() { const v = sky.getBoundingClientRect(); if (v.top < -v.height * .3) sky.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
+function begin(run = true) { fresh(); labels(); playing = run && !still; if (still) goto(S3); else show(); }
+function show() { draw(); panel(); if (U.done) { playing = false; keep(); } }
+function goto(s) { if (U.step > s) fresh(); while (U.step < s) U.tick(); show(); }
+function frame(t) {
+  const dt = Math.min(100, t - last || 16); last = t;
+  if (playing) {
+    owed += dt * .06 * speed; const until = performance.now() + 14; let moved = false;
+    while (owed >= 1 && !U.done) { U.tick(); owed--; moved = true; if (performance.now() > until) { owed = 0; break; } }
+    if (U.done) owed = 0;
+    if (moved) show();
+  }
+  requestAnimationFrame(frame);
+}
+$('steps').innerHTML = NAMES.map((n, i) => `<button data-i="${i}"><i><b></b></i>${n}</button>`).join('');
+$('preset').innerHTML = [50, 50.5, 51, 55].map(s => `<button data-s="${s}">${ratioText(s)}</button>`).join('');
+$('steps').onclick = e => { const b = e.target.closest('button'); if (b) { goto(EDGE[+b.dataset.i]); playing = true; panel(); } };
+$('preset').onclick = e => { const b = e.target.closest('button'); if (b) { cfg.split = +b.dataset.s; begin(); look(); } };
+$('split').oninput = () => { cfg.split = +$('split').value; labels(); };
+$('split').onchange = () => { cfg.split = +$('split').value; begin(); look(); };
+const toggle = () => { if (U.done) { fresh(); playing = true; } else playing = !playing; show(); };
+$('play').onclick = toggle; sky.onclick = toggle;
+$('fast').onclick = () => { speed = speed === 1 ? 4 : 1; $('fast').setAttribute('aria-pressed', speed > 1); };
+$('skip').onclick = () => goto(S3);
+$('pair').onclick = () => { cfg.mode = 'pair'; begin(); look(); }; $('coin').onclick = () => { cfg.mode = 'coin'; begin(); look(); };
+for (const k of ['expand', 'gravity']) $(k).onclick = () => { cfg[k] = !cfg[k]; begin(); look(); };
+$('seed').onchange = () => { cfg.seed = $('seed').value.trim() || '0'; $('seed').value = cfg.seed; begin(); look(); };
+$('seed').onkeydown = e => { if (e.key === 'Enter') $('seed').blur(); };
+$('dice').onclick = () => { cfg.seed = String(1000 + Math.floor(Math.random() * 9000)); $('seed').value = cfg.seed; begin(); look(); };
+function start(d) {
+  if (d && d.cfg) for (const k in cfg) if (typeof d.cfg[k] === typeof cfg[k]) cfg[k] = d.cfg[k];
+  $('seed').value = cfg.seed; fresh(); fit(); begin();
+  const sized = new ResizeObserver(fit); sized.observe(sky); requestAnimationFrame(frame);
+}
+window.claude?.hot?.snapshot?.(() => ({ cfg }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}</script>
+</body></html>

@@ -1,0 +1,7 @@
+#include "uni.h"
+// thành phần dòng giống theo thời gian: tự chép, cặp gương, con la (đẻ ra con không đẻ được), kẻ lây (chỉ sinh sôi khi gặp chuỗi sống), bản lỗi
+static double g1(const u8*x,Rng*q,int host){int n=W*H,a=0,N=0;for(int k=0;k<120;k++){u8 t[32];memcpy(t,x,L);if(host){int h;do h=below(q,n);while(!G[h]||plain(S+h*L));u8*y=S+h*L;if(same(y,x)>=TH||samr(y,x)>=TH)continue;memcpy(t+L,y,L);}else for(int i=L;i<2*L;i++)t[i]=rnd(q)>>28;run(t,MS);N++;a+=(same(t,x)>=TH||samr(t,x)>=TH)+(same(t+L,x)>=TH||samr(t+L,x)>=TH)-1;}return N>20?a/(double)N:0;}
+int main(int c,char**v){int sd=atoi(v[1]);args(c,v,2);init(sd);int n=W*H;Rng q;seedr(&q,3);int best=0;double bg=0;u8 bs[L];int bt=0;double mx=0;int mt=0;
+ while(now<8500){tick();if(!nroot||now%400)continue;int l=0;for(int i=0;i<n;i++)l+=G[i]>0&&!plain(S+i*L);if(l<n/50)continue;int k[5]={0},K=250;for(int s=0;s<K;s++){int h;do h=below(&q,n);while(!G[h]||plain(S+h*L));u8*x=S+h*L;int z=assay(x,8,&q);if(z){k[z]++;continue;}double a=g1(x,&q,0);if(a>.3)k[3]++;else{double b=a<.06?g1(x,&q,1):0;if(b>.1){k[4]++;if(b>bg){bg=b;memcpy(bs,x,L);bt=now;}}else k[0]++;}}
+  if(k[4]/(double)K>mx)mx=k[4]/(double)K,mt=now;if(getenv("ALL"))printf("t%d live%.0f%% self%d pair%d mule%d infect%d dead%d\n",now,l*100./n,k[1],k[2],k[3],k[4],k[0]);best+=k[4];}
+ printf("seed %d infectors max %.1f%%@%d sum %d best %+.2f@%d ",sd,mx*100,mt,best,bg,bt);if(bg>0)pr(bs);puts("");}

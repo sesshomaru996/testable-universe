@@ -1,0 +1,18 @@
+<body>
+<section id="stage" class="band"><div class="in">
+ <header><h1>Vũ trụ tự nảy mầm</h1><p>409.600 hạt ngẫu nhiên, mười việc nhỏ mà hạt biết làm, và ánh sao. Không ai thả sự sống vào. Bạn xem thử nó có tự hiện ra không.</p></header>
+ <div class="view" id="view"><canvas id="sky" role="img" aria-label="Bản đồ vũ trụ: mỗi ô nhỏ là một chuỗi 16 hạt, vùng màu tươi là các bản sao, chấm sáng là sao"></canvas><div id="clock"></div></div>
+ <div id="panel">
+  <div id="nums"><div>phủ vũ trụ<b id="n1">0%</b></div><div>lần sao chép<b id="n2">0</b></div><div>đời dài nhất<b id="n3">0</b></div><div>mầm hụt<b id="n4">0</b></div></div>
+  <div id="time"><canvas id="chart" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="10000" step="100" value="0" aria-label="Kéo để tua lại"></div>
+  <div class="key"><span><i style="background:#93d873"></i>dòng giống sống</span><span><i style="background:#f7d774"></i>ánh sao</span><span><i style="background:#9fc4cf"></i>tinh thể</span></div>
+  <div class="row"><button id="play">Dừng</button><button id="fast" aria-pressed="false">Nhanh</button><button id="zero">Từ đầu</button><button id="other">Vũ trụ khác</button><button id="sow" aria-pressed="false">Gieo mầm</button></div>
+  <p id="say" aria-live="polite"></p>
+ </div>
+ <div class="loupe"><canvas id="lens" role="img" aria-label="Kính lúp: 25 ô quanh khung vuông trên hình"></canvas>
+   <p><b>Kính lúp</b> Chạm vào hình để soi chỗ khác. Ô ở giữa đang là <span class="mono" id="cell"></span><span id="what"></span> <button id="back" hidden>Về chỗ mầm đầu tiên</button></p></div>
+</div></section>
+
+%%ANSWERS%%
+%%REST%%
+<script>{

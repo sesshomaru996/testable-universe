@@ -1,0 +1,8 @@
+{
+  "language": "vi",
+  "target": "H-0001",
+  "source_hash": "copy it from api/v1/translate/vi.json",
+  "text": "the whole page, headings and bold labels included",
+  "translated_by": {"human": "@name", "ai": "which AI, or none"},
+  "checked_by": "none"
+}

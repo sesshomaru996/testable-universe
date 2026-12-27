@@ -1,0 +1,101 @@
+<section class="band"><div class="in">
+ <h2>Cùng một bộ luật, một nửa nảy mầm, một nửa trơ</h2>
+ <p class="lead">Mỗi ô dưới đây là một vũ trụ mình đã chạy trọn từ đầu đến cuối. Luật giống hệt nhau, chỉ khác cách rải hạt và chỗ đặt sao. Phần xanh cao tới đâu là lúc đông nhất sự sống phủ tới đó, ô trống là không nảy mầm. Bấm vào một ô để xem lại đúng vũ trụ ấy. Vũ trụ chạy lúc bạn mở trang là số 24, mình chọn vì nó nảy mầm sớm.</p>
+ <ul id="many"></ul>
+ <div class="picks" id="picks"><button data-s="24">Nảy mầm rất sớm</button><button data-s="129">Suýt mất rồi lan ra nửa vũ trụ</button><button data-s="97">Phủ 60% rồi tuyệt chủng</button><button data-s="2">Trơ từ đầu đến cuối</button></div>
+ <div class="sum">
+  <div class="g"><b>{{yes}}/200</b>vũ trụ có một dòng giống phủ được ít nhất 1% số ô</div>
+  <div><b>{{full}}</b>vũ trụ có lúc được phủ quá nửa</div>
+  <div><b>{{early}}</b>vũ trụ nảy mầm rồi tuyệt chủng khi sao vẫn còn sáng</div>
+  <div><b>{{fails}}</b>mầm hụt trong mỗi vũ trụ trơ, tính trung bình: được chép vài lần rồi mất</div>
+ </div>
+ <div class="two"><p>Vũ trụ số 97 là một chuyện đáng xem. Dòng giống phủ hơn nửa không gian rất sớm, rồi ngôi sao sáng nhất tắt và nó co dần tới hết. Về sau nhiều sao mới sáng lên, nhưng không có mầm nào khác bén rễ.</p><p>{{nudge}}</p></div>
+</div></section>
+
+<section id="laws" class="band"><div class="in">
+ <h2>Phần đặt bằng tay và phần tự hiện ra</h2>
+ <div class="two">
+  <div><h3>Mình đặt bằng tay</h3><ul>
+   <li>Không gian là 160 × 160 ô, mỗi ô giữ một chuỗi đúng 16 hạt. Vì khóa ở 16 nên không có gì lớn lên được quá mức đó.</li>
+   <li>Mỗi lượt, hai ô ở gần nhau ghép thành một băng 32 hạt. Băng được đọc từ trái sang phải, hạt nào biết làm việc thì làm việc của nó, rồi băng tách đôi trả về chỗ cũ. Khi đọc có hai đầu A và B, mỗi đầu chỉ vào một chỗ trên băng.</li>
+   <li>Mỗi việc tốn một phần năng lượng, và năng lượng chỉ đến từ 14 ngôi sao sinh ra rồi tắt. Phóng xạ thỉnh thoảng đổi một hạt thành loại khác.</li>
+   <li>Có sẵn việc chép đúng một hạt. Đây là món quà lớn nhất mình cho vũ trụ này, nên bạn hãy thử tắt nó đi.</li></ul></div>
+  <div><h3>Tự hiện ra, không ai viết</h3><ul>
+   <li>Những chuỗi biết chép trọn cả mình sang ô bên cạnh.</li>
+   <li>Hình soi gương trong các chuỗi đó: hai đầu giống nhau, đọc xuôi hay ngược đều dùng được.</li>
+   <li>Dòng họ, đột biến, tranh chỗ, tuyệt chủng, và vùng sống chỉ nằm quanh các ngôi sao.</li>
+   <li>{{arena}}</li></ul></div>
+ </div>
+ <h3 style="margin-top:34px">16 loại hạt. Bấm vào một hạt để cấm nó làm việc</h3>
+ <ul id="atoms"></ul>
+ <div class="two"><div id="dials"></div><div>
+  <div class="dial"><h3><label for="seed">Hạt giống</label></h3><div class="seed"><input id="seed" inputmode="numeric" maxlength="9" autocomplete="off"></div><p style="font-size:15px;color:var(--soft);margin-top:8px;max-width:52ch">Cùng hạt giống và cùng luật thì ra đúng cùng một vũ trụ, trùng tới từng hạt. Mỗi lần bạn đổi luật, vũ trụ ở trên chạy lại từ đầu. Đang chạy: <b id="which"></b>.</p></div>
+  <div class="act"><button id="watch">Lên xem</button><button id="reset" class="alt">Về luật thường</button></div>
+  <div class="dial"><h3>May rủi hay do luật?</h3><p style="font-size:15px;color:var(--soft);max-width:52ch">Một lần chạy chưa nói được gì. Chạy 12 vũ trụ với luật bạn vừa chọn thì mới thấy.</p><div class="act" style="margin-top:10px"><button id="try">Chạy 12 vũ trụ với luật này</button></div><div id="tries"></div><p id="tryNote" aria-live="polite"></p></div>
+ </div></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>{{varhead}}</h2>
+ <p class="lead">Mỗi hàng đổi đúng một thứ so với luật thường, giữ nguyên mọi thứ khác, rồi chạy 48 vũ trụ. Thanh xanh là số vũ trụ nảy mầm. Vạch đỏ là mức của luật thường, {{pct}}%. Với 48 lần chạy, chênh nhau dưới khoảng 20 điểm phần trăm thì có thể chỉ là may rủi.</p>
+ <div id="vars"></div>
+ <div class="two">{{varread}}</div>
+</div></section>
+
+<section id="forms" class="band"><div class="in">
+ <h2>Những thể đã hiện ra</h2>
+ <p class="lead">Các chuỗi dưới đây lấy nguyên từ các lần chạy. Màu là loại hạt, giống bảng 16 hạt ở trên.</p>
+ <ul id="kinds">{{kinds}}</ul>
+ <div id="slow"><h3>Xem chậm một lần sao chép</h3>
+  <div id="tape"></div><p id="slowSay" aria-live="polite"></p>
+  <div class="row"><button id="slowPlay">Chạy</button><button id="slowStep">Một bước</button><button id="slowZero">Làm lại</button><span id="slowN" style="align-self:center;color:var(--fs)"></span></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Vì sao ở đây không có con người</h2>
+ <p class="lead">Chuyện vừa thấy mới là bậc đầu tiên. Từ một chuỗi biết tự chép tới một con người còn phải có tế bào có vỏ, cơ thể nhiều tế bào, rồi hệ thần kinh. Mô phỏng này dừng ở bậc đầu, và khoảng cách còn lại lớn tới mức khó hình dung.</p>
+ <ul class="scale">
+  <li><h3>Công thức dài bao nhiêu</h3><b>64 bit và 6,2 tỷ bit</b><p>Một chuỗi ở đây là 16 hạt, mỗi hạt 4 bit. Bộ gene người có khoảng 3,1 tỷ chữ, mỗi chữ 2 bit, tức dài gấp gần 100 triệu lần.</p></li>
+  <li><h3>Được thử bao nhiêu lần</h3><b>{{copies}} và ít nhất 10<sup>39</sup></b><p>Con số đầu là mọi lần sao chép trong cả 200 vũ trụ. Con số sau là số tế bào từng sống trên Trái Đất, theo một ước tính năm 2023.</p></li>
+  <li><h3>Mất bao lâu</h3><b>6 giây cuối của một ngày</b><p>Tổ tiên chung của mọi sinh vật ngày nay sống cách đây khoảng 4,2 tỷ năm. Nén quãng đó vào 24 giờ thì loài người, khoảng 300 nghìn năm tuổi, chỉ có mặt ở 6 giây sau cùng.</p></li>
+ </ul>
+ <p class="grain">{{grain}}</p>
+ <p class="lead">Vì vậy, không thấy con người ở đây không có nghĩa là luật đơn giản thì không thể sinh ra con người. Nó chỉ có nghĩa là mô phỏng này quá nhỏ, và chuỗi 16 hạt không có chỗ để lớn lên.</p>
+</div></section>
+
+<section id="soul" class="band"><div class="in">
+ <h2>Trong vũ trụ này có linh hồn không?</h2>
+ <p class="lead">Đây là câu hỏi mở, và một mô phỏng không đóng nó lại được. Mình tách ra ba phần: đã tìm gì, đã thấy gì, và chỗ nào không cách nào thấy.</p>
+ <div class="two">
+  <div><h3>Đã tìm và đã thấy</h3><ul>
+   <li><b>Có gì từ bên ngoài xen vào không?</b> Không. {{replay}} Nhưng điều này là do cách dựng: mình không chừa cửa nào cho thứ nằm ngoài luật.</li>
+   <li><b>Có gì ở lại khi mọi hạt đã bị thay không?</b> Có, đó là cái mẫu. {{persist}}</li>
+   <li><b>Có gì biết, nhớ hay cảm không?</b> Không thấy. Một chuỗi chỉ là 64 bit và làm đúng một việc mỗi khi được đọc. Nó không có chỗ nào để giữ ký ức về những gì đã gặp.</li></ul></div>
+  <div><h3>Chỗ mô phỏng không với tới</h3><ul>
+   <li>Chưa có phép đo nào, cho máy tính hay cho người, trả lời được bên trong một thứ có cảm nhận hay không. Mình chỉ nhìn được việc nó làm.</li>
+   <li>Nếu linh hồn là thứ không theo luật vật lý thì một vũ trụ chỉ có luật sẽ không bao giờ cho thấy nó. Không thấy ở đây vì thế không phải là bằng chứng rằng nó không có.</li>
+   <li>Ngược lại, một mẫu biết tự chép và sống lâu hơn chất liệu của nó cũng không phải là bằng chứng rằng linh hồn có thật.</li></ul></div>
+ </div>
+ <h3 style="margin-top:34px;font-size:20px">Mỗi cách hiểu về linh hồn sẽ đọc vũ trụ này khác nhau</h3>
+ <ul id="views">
+  <li><h3>Linh hồn tách khỏi thân xác</h3><p>Platon viết rằng linh hồn bất tử và còn lại sau cái chết. Nhiều tôn giáo cũng tin một dạng như vậy. Theo cách hiểu này, mô phỏng chỉ dựng được phần xác, nên nhìn vào đây không kết luận được gì.</p></li>
+  <li><h3>Hồn và vía</h3><p>Người Việt xưa tin mỗi người có ba hồn, nam bảy vía, nữ chín vía, rời thân khi tắt thở và vẫn gắn với con cháu qua việc thờ cúng. Vũ trụ này có dòng giống nối tiếp, nhưng không có gì để gọi là hồn rời khỏi một ô khi ô đó bị ghi đè.</p></li>
+  <li><h3>Không có cái tôi cố định</h3><p>Phật giáo nói về vô ngã: chỉ có một dòng những khoảnh khắc nối nhau, không có một cái tôi bất biến đứng sau. Hình ảnh gần nhất ở đây là dòng bản sao, trong đó không hạt nào ở lại. Giống về hình ảnh thôi, vì dòng tâm và nghiệp không phải là chuyện sao chép.</p></li>
+  <li><h3>Hồn là cách tổ chức của thân sống</h3><p>Với Aristotle, hồn là cái làm cho một cơ thể sống là sống, và cây cỏ cũng có. Đây là cách hiểu gần nhất với thứ tự hiện ra ở trên. Một chuỗi 16 hạt có đáng gọi là thân sống hay không thì vẫn còn cãi được.</p></li>
+  <li><h3>Tâm trí là một kiểu tổ chức</h3><p>Nhiều nhà triết học cho rằng cái quan trọng là cách các phần làm việc với nhau, không phải chất liệu. Nếu đúng, một mô phỏng đủ phong phú có thể có tâm trí thật. Mô phỏng này còn xa mức đó.</p></li>
+  <li><h3>Mô phỏng thì không có trải nghiệm</h3><p>Tononi và Koch cho rằng máy tính thường gần như không trải nghiệm gì, dù cư xử giống hệt ta. Họ ví von: mô phỏng một ngôi sao khổng lồ thì không gian quanh cái máy cũng không cong đi.</p></li>
+ </ul>
+ <p style="margin-top:24px;max-width:72ch">Khoa học cũng chưa ngã ngũ. Năm 2025, một thí nghiệm với 256 người cho hai lý thuyết lớn về ý thức đối đầu nhau, và kết quả làm khó cả hai.</p>
+ <div class="mine"><p><b>Ý riêng của mình, không phải kết quả:</b> điều đáng nghĩ nhất ở đây là cái mẫu sống lâu hơn chất liệu tạo ra nó. Nó không chứng minh có linh hồn. Nó chỉ cho thấy câu “còn lại gì khi mọi hạt đã bị thay” là một câu hỏi thật, ngay cả trong một vũ trụ có 16 loại hạt.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Chắc tới đâu</h2>
+ <div class="quad">
+  <div><h3>Đo được</h3><ul>{{t1}}</ul></div>
+  <div><h3>Suy luận</h3><ul>{{t2}}</ul></div>
+  <div><h3>Suy đoán</h3><ul>{{t3}}</ul></div>
+  <div><h3>Chưa biết</h3><ul>{{t4}}</ul></div>
+ </div>
+ <footer>{{foot}}</footer>
+</div></section>

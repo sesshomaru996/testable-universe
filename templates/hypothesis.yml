@@ -1,0 +1,37 @@
+id: H-0000
+version: 1.0.0
+rules: 1.1.0                 # rules version this is judged under
+stage: draft                 # draft | registered | closed
+registered_on:
+lock: ""                     # printed by: python tools/check.py --lock H-0000
+title:
+topic:                       # an id from catalogue/catalogue.yml
+level:                       # beginner | intermediate | advanced
+author: {human: "@name", ai: "which AI, for what; or none"}
+written_in: vi               # language the author first wrote in
+claim:
+  formula: ""                # the idea as an equation or a rule
+  value: {}                  # the number this version claims
+  consequence: ""            # what follows if it is right
+baseline: {name: "", value: {}}   # what it has to beat
+prior_work: []               # who has done this before
+links: []                    # - {type: extends, to: H-0001@1.0.0, part: claim}
+why_not_testable: ""         # fill this in, and set tests: [], when nothing can be measured yet
+tests:
+  - id: T1
+    run: ""                  # one command, for example: node tests/t1.js
+    rewrites: []             # the same test written again by someone else
+    applies_to: {}           # which claimed number this test is about
+    bridge: ""               # what else must be true for the test to count
+    data: {name: "", ref: "", licence: ""}
+    data_known_before: known # unseen | partly | known
+    fitted: {}               # numbers allowed to adjust, with ranges
+    fixed: {}                # numbers taken as given
+    sanity: {quantity: "", published: 0, error: 0}
+    statistic: ""
+    refuted_if: ">= 9"
+    compatible_if: "< 4"     # in between is undecided
+    beats_baseline_if: ">= 9"  # only used when data are unseen
+    tolerance: 0.05          # how far two runs may differ
+    approximations: []
+    not_covered: ""          # what this test cannot say

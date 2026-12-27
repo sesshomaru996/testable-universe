@@ -1,0 +1,20 @@
+seed 3 too few 64 0
+seed 6 tA=1714 tB=5214 late wins 13/20  early:[[_{.>]]>.{_[[[_ late:[{.>][[[[.[]>.{[
+seed 5 tA=4057 tB=7557 late wins 10/20  early:[{.>]<}}_}<]>.{[ late:[{.>]{[>_[_]>.{[
+seed 4 tA=1524 tB=5024 late wins 12/20  early:_{__[}_<,],}<,[< late:<<[,<}],]}<,[<<<
+seed 10 tA=2200 tB=5700 late wins 13/20  early:__,___[{.>]>.{[, late:[{.>][>{.-{]>.{[
+seed 17 tA=979 tB=4479 late wins 20/20  early:[{_._>]__]>_._{[ late:[{.>]-,.}+]]>.{[
+seed 20 tA=1834 tB=5334 late wins 7/20  early:[{.>]]_]__]]>.{[ late:[{.>]][<<[]]>.{[
+seed 24 tA=374 tB=3874 late wins 11/20  early:_[>{[[{.>]]>.{[_ late:[{.>]<_[[[[]>.{[
+seed 19 tA=4494 tB=7994 late wins 19/20  early:[<+_,}]-]},__<[_ late:[<,}][-[[,{]},<[
+seed 29 tA=2392 tB=5892 late wins 14/20  early:><_[<,}_]},<[_<> late:[<,}]__[__[]},<[
+seed 34 tA=1507 tB=5007 late wins 15/20  early:[{..>]]}}]]>..{[ late:[{.>][[[>[]]>.{[
+seed 33 tA=2893 tB=6393 late wins 20/20  early:[<><,}]--]},<><_ late:[<,}]_][[[+]},<[
+seed 40 tA=1440 tB=4940 late wins 13/20  early:[[[[[[[<,}]]},<[ late:[<,}][[_,[[]},<[
+seed 41 tA=1180 tB=4680 late wins 9/20  early:[[<,}]_},<_[[><[ late:[<,}]].}<[.]},<[
+seed 49 tA=1134 tB=4634 late wins 19/20  early:[[<,_}]_-_]}_,<[ late:[<,}]_,{[,[]},<[
+seed 42 tA=2156 tB=5656 late wins 20/20  early:{[<},_]>.>{<[[__ late:_<[[<,}]},<[[<_{
+seed 53 tA=2174 tB=5674 late wins 14/20  early:[<,}]]>]]__},<[_ late:[<,}]]_}[]]]},<[
+seed 43 tA=1339 tB=4839 late wins 17/20  early:_[.{>]]>>>]]>{.[ late:{{[{.>]]>.{[{{{{
+seed 57 tA=2695 tB=6195 late wins 12/20  early:}_{[<,}]]},<[{_} late:<<[<,}]]},<[<<<<
+seed 58 tA=3483 tB=6983 late wins 20/20  early:[_{__..>]>.._{_[ late:[{.>]>..[[[]>.{[

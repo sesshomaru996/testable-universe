@@ -1,0 +1,25 @@
+# What a first-time visitor sees. Order here is the order on the page.
+start_here:
+  - id: see
+    en: {title: "See one worked example", text: "Follow one idea from a sentence to a number, then to a verdict.", minutes: 5}
+    vi: {title: "Xem một ví dụ trọn vẹn", text: "Đi theo một ý từ câu chữ tới con số, rồi tới kết luận.", minutes: 5}
+    goes_to: H-0001
+  - id: rerun
+    en: {title: "Rerun a test yourself", text: "One command on your computer. Send back the number you got.", minutes: 30}
+    vi: {title: "Tự chạy lại một phép thử", text: "Một lệnh trên máy của bạn. Gửi lại con số bạn nhận được.", minutes: 30}
+    goes_to: open_tests
+  - id: contribute
+    en: {title: "Add something", text: "Send a hypothesis, or translate a page into your language.", minutes: 20}
+    vi: {title: "Đóng góp", text: "Gửi một giả thuyết, hoặc dịch một trang sang tiếng của bạn.", minutes: 20}
+    goes_to: submit
+topics:
+  - {id: origin,       en: "How it began",             vi: "Khởi đầu"}
+  - {id: dark-energy,  en: "Dark energy and expansion", vi: "Năng lượng tối và sự giãn nở"}
+  - {id: matter,       en: "Matter and forces",        vi: "Vật chất và các lực"}
+  - {id: space-time,   en: "Time and dimensions",      vi: "Thời gian và số chiều"}
+  - {id: life,         en: "Life and complexity",      vi: "Sự sống và độ phức tạp"}
+  - {id: future,       en: "How it ends",              vi: "Tương lai của vũ trụ"}
+levels:
+  - {id: beginner,     en: "No background needed",     vi: "Không cần nền tảng"}
+  - {id: intermediate, en: "School physics",           vi: "Vật lý phổ thông"}
+  - {id: advanced,     en: "University physics",       vi: "Vật lý đại học"}

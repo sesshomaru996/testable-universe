@@ -1,0 +1,5 @@
+code: vi
+name: Tiếng Việt
+direction: ltr
+role: translation
+keeper: "@owner"        # the person who checks this language

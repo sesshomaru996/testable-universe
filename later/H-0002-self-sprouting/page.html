@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vũ trụ tự nảy mầm</title>
+<meta name="claude:search" content="Mô phỏng tương tác bằng tiếng Việt: một vũ trụ nhỏ làm từ 16 loại hạt ngẫu nhiên và ánh sao, chạy để xem mẫu biết tự sao chép có tự hiện ra không. Người xem chạy, dừng, tua lại, đổi luật, gieo mầm, soi từng ô, chọn trong 200 vũ trụ đã chạy và đọc kết quả thử từng biến số. Nền lục đậm, hạt nhiều màu. Còn gọi: mô phỏng nguồn gốc sự sống, artificial life, primordial soup, computational life.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--field:#0c2822;--fi:#f4f8e8;--fs:#a6c6b2;--leaf:#93d873;--coral:#ff7a52;--sun:#f7d774;
+--bg:light-dark(#ffffff,#091b17);--ink:light-dark(#0f2a21,#e8f3e2);--soft:light-dark(#4b6759,#a2beae);--line:light-dark(#d3e0d0,#23463b);
+--moss:light-dark(#dfeec9,#12332a);--card:light-dark(#f3f9e8,#1a4337);--grow:light-dark(#3f8f2c,#93d873);--hot:light-dark(#d2431c,#ff8a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.015em;text-wrap:balance;max-width:30ch}
+h3{font-size:18px;line-height:1.35;font-weight:700}
+.band{padding:clamp(30px,5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.lead{max-width:66ch;margin-top:12px;color:var(--soft)}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:0 14px;font-weight:600;cursor:pointer;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.mono{font-family:ui-monospace,Menlo,Consolas,"Roboto Mono",monospace;font-weight:700;letter-spacing:.06em;overflow-wrap:anywhere}
+sup{font-size:.62em;line-height:0;vertical-align:.62em}
+
+#stage{background:var(--field);color:var(--fi);padding-block:18px 32px}
+#stage header p{color:var(--fs);margin-top:8px;max-width:72ch}
+.view{position:relative;margin:14px calc(-1*max(5vw,16px)) 0}
+#sky{display:block;width:100%;aspect-ratio:1;background:#0a1f1b;cursor:crosshair;touch-action:manipulation}
+#clock{position:absolute;left:max(5vw,16px);top:10px;pointer-events:none;font-weight:800;font-size:clamp(24px,6.6vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #06140f,0 0 3px #06140f}
+#clock small{display:block;font-size:14px;font-weight:600}
+#nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 12px;margin-top:12px;font-size:13px;line-height:1.3;color:var(--fs);font-variant-numeric:tabular-nums}
+#nums b{display:block;font-size:19px;color:var(--fi);font-weight:700;white-space:nowrap}
+#time{position:relative;margin-top:12px}
+#chart{display:block;width:100%;height:92px}
+#seek{position:absolute;inset:0;width:100%;height:92px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:pan-y}
+#seek::-webkit-slider-runnable-track{height:92px;background:none}#seek::-moz-range-track{height:92px;background:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:92px;border:0;background:radial-gradient(circle at 50% 82px,var(--fi) 0 8px,transparent 8.6px),linear-gradient(90deg,transparent 9px,var(--fi) 9px 11px,transparent 11px)}
+#seek::-moz-range-thumb{width:20px;height:92px;border:0;border-radius:0;background:radial-gradient(circle at 50% 82px,var(--fi) 0 8px,transparent 8.6px),linear-gradient(90deg,transparent 9px,var(--fi) 9px 11px,transparent 11px)}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:var(--fs);margin-top:4px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#say{min-height:104px;margin-top:14px;font-size:17px;line-height:1.45;font-weight:600}
+#say small{display:block;font-size:15px;font-weight:400;margin-top:4px;color:var(--fs)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#stage .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#stage .row button{border:2px solid var(--fs);padding:0 6px;grid-column:span 2}#stage .row button:nth-child(n+4){grid-column:span 3}
+#stage .row #play{background:var(--fi);color:var(--field);border-color:var(--fi)}
+#stage .row button[aria-pressed=true]{background:var(--leaf);color:#0c2822;border-color:var(--leaf)}
+.loupe{display:grid;grid-template-columns:148px minmax(0,1fr);gap:14px;margin-top:16px;align-items:start}
+#lens{display:block;width:148px;height:148px;border-radius:12px;background:#0a1f1b}
+.loupe p{font-size:15px;line-height:1.45;color:var(--fs)}.loupe b{color:var(--fi)}
+.loupe .mono{display:block;font-size:16px;color:var(--fi);margin:2px 0}
+.loupe button{min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+#answers{background:var(--moss)}
+#answers dl{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 48px;margin-top:22px}
+#answers dt{font-weight:700;font-size:18px;line-height:1.35}
+#answers dd{margin-top:4px;max-width:60ch}
+
+#many{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}
+#many button{display:block;width:100%;aspect-ratio:1;min-height:0;padding:0;border-radius:5px;background:var(--moss);position:relative;overflow:hidden}
+#many button::before{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:var(--grow)}
+#many button[aria-current]{outline:3px solid var(--hot);outline-offset:1px}
+.sum{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:20px}
+.sum div{font-size:15px;color:var(--soft);max-width:30ch;line-height:1.4}.sum b{display:block;font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sum .g b{color:var(--grow)}
+
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.picks button{border:2px solid var(--ink);font-size:15px}
+
+#laws{background:var(--moss)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 56px;margin-top:24px}
+.two ul{padding-left:1.1em;margin-top:8px}.two li{margin-top:6px;max-width:62ch}
+#atoms{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#atoms button,#atoms div{width:100%;min-height:58px;border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font-size:14px;line-height:1.25;background:var(--card);font-weight:600}
+#atoms i{font:800 19px/34px ui-monospace,Menlo,Consolas,monospace;width:34px;height:34px;border-radius:8px;text-align:center;font-style:normal;color:#0c2822}
+#atoms small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+#atoms button[aria-pressed=false]{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
+#atoms button[aria-pressed=false] i{opacity:.35}#atoms button[aria-pressed=false] b{text-decoration:line-through}
+.dial{margin-top:18px}.dial h3{font-size:16px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.seg button{flex:1 1 auto;padding:0 10px;border:2px solid var(--ink);border-radius:10px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--moss)}
+.seed{display:flex;gap:8px;margin-top:6px}
+.seed input{flex:1 1 90px;width:90px;height:46px;border:2px solid var(--ink);border-radius:10px;background:none;padding:0 12px;font-weight:600;font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.act button{background:var(--ink);color:var(--moss)}.act .alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+#tries{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:14px;max-width:560px}
+#tries button{min-height:0;aspect-ratio:1;border-radius:6px;padding:0;background:var(--card);position:relative;overflow:hidden}
+#tries button::before{content:"";position:absolute;inset:auto 0 0;height:var(--h,0%);background:var(--line)}
+#tries button.yes::before{background:var(--grow);height:100%}#tries button.no{box-shadow:inset 0 0 0 2px var(--soft)}#tries button.no::before{height:0}
+#tryNote{margin-top:8px;font-size:15px;color:var(--soft);min-height:1.5em}
+
+#vars{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px 56px;align-items:start}
+#vars h3{margin:26px 0 6px}#vars h3:first-child{margin-top:0}
+#vars .v{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px;align-items:center;padding:6px 0 10px;border-top:1px solid var(--line)}
+#vars .v>span{font-size:15px;line-height:1.35}
+#vars .v b{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+#vars .bar{grid-column:1/-1;height:14px;border-radius:4px;background:var(--moss);position:relative}
+#vars .bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--grow)}
+#vars .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--hot)}
+#vars .v button{min-height:44px;padding:0 4px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#vars .v.x>span{padding:11px 0}
+#vars .also{grid-column:1/-1;font-size:14px;color:var(--soft);margin-top:4px}
+
+#forms{background:var(--field);color:var(--fi)}
+#forms .lead{color:var(--fs)}
+#kinds{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px 40px}
+#kinds li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:start}
+#kinds canvas{width:116px;height:116px;border-radius:10px;display:block;background:#0a1f1b}
+#kinds p{font-size:15px;line-height:1.5;color:var(--fs);margin-top:4px}#kinds .mono{color:var(--fi);display:block;font-size:15px;margin-top:6px}
+#kinds button{padding:0;text-decoration:underline;text-underline-offset:3px;font-size:15px;color:var(--sun)}
+#slow{margin-top:36px;padding-top:26px;border-top:2px solid #245044}
+#tape{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:22px 3px;margin-top:26px}
+#tape span{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font:800 clamp(12px,3.4vw,20px)/1 ui-monospace,Menlo,Consolas,monospace;color:#0c2822;position:relative}
+#tape span.ip{outline:3px solid var(--fi);outline-offset:1px}
+#tape span[data-h]::after{content:attr(data-h);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:700 13px/1 "Be Vietnam Pro",sans-serif;color:var(--fi)}
+#slowSay{margin-top:16px;min-height:3.2em;max-width:66ch}
+#slow .row button{border:2px solid var(--fs);flex:0 1 auto}
+
+.scale{list-style:none;padding:0;margin-top:22px}
+.scale li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.scale h3{font-size:16px}.scale b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.scale p{font-size:15px;color:var(--soft);line-height:1.45}
+.grain{margin-top:24px;background:var(--moss);border-radius:16px;padding:20px;max-width:none;font-size:18px;line-height:1.5;font-weight:600}
+
+#soul{background:var(--field);color:var(--fi)}#soul .lead{color:var(--fs)}
+#soul .two h3{font-size:20px}#soul li,#soul p{color:var(--fs)}#soul li b,#soul p b{color:var(--fi)}
+#views{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px}
+#views p{font-size:15px;margin-top:4px}#views h3{color:var(--sun)}
+.mine{margin-top:30px;border:2px solid var(--fs);border-radius:16px;padding:18px 20px;max-width:none}
+.quad{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px;margin-top:22px}
+.quad ul{padding:0;list-style:none;margin-top:8px}.quad li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+footer{color:var(--soft);font-size:14px;margin-top:30px;max-width:100ch}footer a{color:inherit}
+@media(min-width:660px){
+ #stage .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 clamp(20px,3.4vw,48px);align-items:start}
+ #stage header{grid-column:1/-1;margin-bottom:16px}
+ .view{margin:0;grid-area:2/1}#panel{grid-area:2/2/span 2}#stage .loupe{grid-area:3/1;align-self:end}#sky{border-radius:14px}#clock{left:14px}#nums{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #answers dl,.two,#kinds,#views{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quad{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scale li{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.6fr);align-items:baseline}
+}
+@media(min-width:1000px){.view{grid-area:2/1/span 2!important}#panel{grid-area:2/2!important}#stage .loupe{grid-area:3/2!important}#stage .in{grid-template-rows:auto auto 1fr}#nums{grid-template-columns:repeat(4,auto)!important}#atoms{grid-template-columns:repeat(4,minmax(0,1fr))}#kinds,#views{grid-template-columns:repeat(3,minmax(0,1fr))}.quad{grid-template-columns:repeat(4,minmax(0,1fr))}#vars{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.loupe{grid-template-columns:200px minmax(0,1fr)}#lens{width:200px;height:200px}#tape{grid-template-columns:repeat(32,minmax(0,1fr))}#tape span{font-size:16px}}
+</style>
+</head>
+<body>
+<section id="stage" class="band"><div class="in">
+ <header><h1>Vũ trụ tự nảy mầm</h1><p>409.600 hạt ngẫu nhiên, mười việc nhỏ mà hạt biết làm, và ánh sao. Không ai thả sự sống vào. Bạn xem thử nó có tự hiện ra không.</p></header>
+ <div class="view" id="view"><canvas id="sky" role="img" aria-label="Bản đồ vũ trụ: mỗi ô nhỏ là một chuỗi 16 hạt, vùng màu tươi là các bản sao, chấm sáng là sao"></canvas><div id="clock"></div></div>
+ <div id="panel">
+  <div id="nums"><div>phủ vũ trụ<b id="n1">0%</b></div><div>lần sao chép<b id="n2">0</b></div><div>đời dài nhất<b id="n3">0</b></div><div>mầm hụt<b id="n4">0</b></div></div>
+  <div id="time"><canvas id="chart" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="10000" step="100" value="0" aria-label="Kéo để tua lại"></div>
+  <div class="key"><span><i style="background:#93d873"></i>dòng giống sống</span><span><i style="background:#f7d774"></i>ánh sao</span><span><i style="background:#9fc4cf"></i>tinh thể</span></div>
+  <div class="row"><button id="play">Dừng</button><button id="fast" aria-pressed="false">Nhanh</button><button id="zero">Từ đầu</button><button id="other">Vũ trụ khác</button><button id="sow" aria-pressed="false">Gieo mầm</button></div>
+  <p id="say" aria-live="polite"></p>
+ </div>
+ <div class="loupe"><canvas id="lens" role="img" aria-label="Kính lúp: 25 ô quanh khung vuông trên hình"></canvas>
+   <p><b>Kính lúp</b> Chạm vào hình để soi chỗ khác. Ô ở giữa đang là <span class="mono" id="cell"></span><span id="what"></span> <button id="back" hidden>Về chỗ mầm đầu tiên</button></p></div>
+</div></section>
+
+<section id="answers" class="band"><div class="in">
+ <h2>Trả lời ngắn năm câu bạn hỏi</h2>
+ <dl>
+  <div><dt>Điều gì xảy ra trong vũ trụ này?</dt><dd>Phần lớn thời gian chỉ có hỗn độn. Ở 99 trên 200 vũ trụ, một chuỗi hạt tình cờ chép được chính nó, con cháu lan ra quanh các ngôi sao rồi mất hết, chậm nhất là khi ngôi sao cuối cùng tắt. 101 vũ trụ còn lại trơ từ đầu đến cuối.</dd></div>
+  <div><dt>Có con người hay sinh vật không?</dt><dd>Không có người và không có con vật nào. Thứ hiện ra chỉ dài 16 hạt. Nó tự chép, có con cháu, có đột biến, có hơn thua và có tuyệt chủng. Gọi vậy là sống hay chưa thì còn tùy định nghĩa.</dd></div>
+  <div><dt>Biến số nào tạo ra mầm sống?</dt><dd>Ba thứ mà thiếu một là tắt hẳn: ánh sao, việc chép, và việc quay lại làm tiếp. Phóng xạ thì phải vừa phải. Không có nó, tinh thể mọc tràn lan. Nhiều quá, chuỗi hỏng trước khi kịp chép.</dd></div>
+  <div><dt>Có thể nào khác không?</dt><dd>Có bốn thứ. Cặp soi gương: dạng này chép ra dạng kia. Tinh thể: lan rộng mà không tự chép. Kẻ lây: chỉ sinh sôi bằng cách biến chuỗi sống thành giống mình. Còn lại là rất nhiều bản lỗi nằm yên.</dd></div>
+  <div><dt>Có linh hồn không?</dt><dd>Mô phỏng này không trả lời được. Mình không thấy dấu hiệu nào của một thứ biết hay cảm. Nhưng nếu linh hồn nằm ngoài các luật thì cách dựng này cũng không thể nhìn thấy nó, dù nó có thật hay không.</dd></div>
+ </dl>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Cùng một bộ luật, một nửa nảy mầm, một nửa trơ</h2>
+ <p class="lead">Mỗi ô dưới đây là một vũ trụ mình đã chạy trọn từ đầu đến cuối. Luật giống hệt nhau, chỉ khác cách rải hạt và chỗ đặt sao. Phần xanh cao tới đâu là lúc đông nhất sự sống phủ tới đó, ô trống là không nảy mầm. Bấm vào một ô để xem lại đúng vũ trụ ấy. Vũ trụ chạy lúc bạn mở trang là số 24, mình chọn vì nó nảy mầm sớm.</p>
+ <ul id="many"></ul>
+ <div class="picks" id="picks"><button data-s="24">Nảy mầm rất sớm</button><button data-s="129">Suýt mất rồi lan ra nửa vũ trụ</button><button data-s="97">Phủ 60% rồi tuyệt chủng</button><button data-s="2">Trơ từ đầu đến cuối</button></div>
+ <div class="sum">
+  <div class="g"><b>99/200</b>vũ trụ có một dòng giống phủ được ít nhất 1% số ô</div>
+  <div><b>83</b>vũ trụ có lúc được phủ quá nửa</div>
+  <div><b>12</b>vũ trụ nảy mầm rồi tuyệt chủng khi sao vẫn còn sáng</div>
+  <div><b>62</b>mầm hụt trong mỗi vũ trụ trơ, tính trung bình: được chép vài lần rồi mất</div>
+ </div>
+ <div class="two"><p>Vũ trụ số 97 là một chuyện đáng xem. Dòng giống phủ hơn nửa không gian rất sớm, rồi ngôi sao sáng nhất tắt và nó co dần tới hết. Về sau nhiều sao mới sáng lên, nhưng không có mầm nào khác bén rễ.</p><p>Mình cũng thử đổi đúng một hạt trong 409.600 hạt lúc khởi đầu. Ở bốn vũ trụ vốn có sự sống, 9 trên 32 lần thử sự sống không hiện ra nữa. Ở bốn vũ trụ vốn trơ, 8 trên 32 lần nó lại hiện ra. Luật cho phép sự sống, còn nó có tới hay không thì một hạt cũng đủ đổi.</p></div>
+</div></section>
+
+<section id="laws" class="band"><div class="in">
+ <h2>Phần đặt bằng tay và phần tự hiện ra</h2>
+ <div class="two">
+  <div><h3>Mình đặt bằng tay</h3><ul>
+   <li>Không gian là 160 × 160 ô, mỗi ô giữ một chuỗi đúng 16 hạt. Vì khóa ở 16 nên không có gì lớn lên được quá mức đó.</li>
+   <li>Mỗi lượt, hai ô ở gần nhau ghép thành một băng 32 hạt. Băng được đọc từ trái sang phải, hạt nào biết làm việc thì làm việc của nó, rồi băng tách đôi trả về chỗ cũ. Khi đọc có hai đầu A và B, mỗi đầu chỉ vào một chỗ trên băng.</li>
+   <li>Mỗi việc tốn một phần năng lượng, và năng lượng chỉ đến từ 14 ngôi sao sinh ra rồi tắt. Phóng xạ thỉnh thoảng đổi một hạt thành loại khác.</li>
+   <li>Có sẵn việc chép đúng một hạt. Đây là món quà lớn nhất mình cho vũ trụ này, nên bạn hãy thử tắt nó đi.</li></ul></div>
+  <div><h3>Tự hiện ra, không ai viết</h3><ul>
+   <li>Những chuỗi biết chép trọn cả mình sang ô bên cạnh.</li>
+   <li>Hình soi gương trong các chuỗi đó: hai đầu giống nhau, đọc xuôi hay ngược đều dùng được.</li>
+   <li>Dòng họ, đột biến, tranh chỗ, tuyệt chủng, và vùng sống chỉ nằm quanh các ngôi sao.</li>
+   <li>Tiến hóa thật sự: mình cho các chuỗi đời đầu đấu với con cháu của chúng khoảng 3.500 lượt sau, và con cháu thắng 278 trên 380 trận.</li></ul></div>
+ </div>
+ <h3 style="margin-top:34px">16 loại hạt. Bấm vào một hạt để cấm nó làm việc</h3>
+ <ul id="atoms"></ul>
+ <div class="two"><div id="dials"></div><div>
+  <div class="dial"><h3><label for="seed">Hạt giống</label></h3><div class="seed"><input id="seed" inputmode="numeric" maxlength="9" autocomplete="off"></div><p style="font-size:15px;color:var(--soft);margin-top:8px;max-width:52ch">Cùng hạt giống và cùng luật thì ra đúng cùng một vũ trụ, trùng tới từng hạt. Mỗi lần bạn đổi luật, vũ trụ ở trên chạy lại từ đầu. Đang chạy: <b id="which"></b>.</p></div>
+  <div class="act"><button id="watch">Lên xem</button><button id="reset" class="alt">Về luật thường</button></div>
+  <div class="dial"><h3>May rủi hay do luật?</h3><p style="font-size:15px;color:var(--soft);max-width:52ch">Một lần chạy chưa nói được gì. Chạy 12 vũ trụ với luật bạn vừa chọn thì mới thấy.</p><div class="act" style="margin-top:10px"><button id="try">Chạy 12 vũ trụ với luật này</button></div><div id="tries"></div><p id="tryNote" aria-live="polite"></p></div>
+ </div></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Thiếu ánh sao, việc chép hoặc vòng lặp thì tắt hẳn</h2>
+ <p class="lead">Mỗi hàng đổi đúng một thứ so với luật thường, giữ nguyên mọi thứ khác, rồi chạy 48 vũ trụ. Thanh xanh là số vũ trụ nảy mầm. Vạch đỏ là mức của luật thường, 50%. Với 48 lần chạy, chênh nhau dưới khoảng 20 điểm phần trăm thì có thể chỉ là may rủi.</p>
+ <div id="vars"></div>
+ <div class="two"><div><h3>Ánh sao vừa là công tắc vừa là núm vặn</h3><p style="margin-top:6px;max-width:62ch">Ánh sao còn 1/10 thì không vũ trụ nào nảy mầm, gấp đôi thì gần bốn trên năm. Mình đoán lý do là mỗi lần thử đều tốn năng lượng, nên nhiều năng lượng thì được thử nhiều lần hơn.</p>
+<h3 style="margin-top:20px">Mầm sống nằm giữa đông cứng và hỗn loạn</h3><p style="margin-top:6px;max-width:62ch">Không có phóng xạ thì tinh thể phủ trung bình 39% vũ trụ và chỉ 5 trên 48 nảy mầm. Phóng xạ gấp 30 lần thì không còn chuỗi nào giữ được hình dạng. Khoảng ở giữa là chỗ sự sống dễ bắt đầu nhất.</p></div>
+<div><h3>Khó nhất là lúc bắt đầu</h3><p style="margin-top:6px;max-width:62ch">Mình thử gieo sẵn chín chuỗi biết tự chép vào chỗ sáng nhất, và cả 48 vũ trụ đều nảy mầm. Không gieo thì chỉ một nửa. Ngay cả khi ánh sao chỉ còn 1/10, gieo sẵn thì vẫn có 35 trên 48, còn không gieo thì 0. Vậy sống sót không khó bằng chuỗi đầu tiên. Bạn thử được bằng nút Gieo mầm ở trên.</p>
+<h3 style="margin-top:20px">Hoàn toàn đồng đều thì không có gì cả</h3><p style="margin-top:6px;max-width:62ch">Nếu mọi hạt lúc đầu giống hệt nhau và không có phóng xạ thì vũ trụ đứng yên mãi, 0 trên 48. Chỉ cần thêm phóng xạ là nó lệch dần đi, và mầm sống lại có thể hiện ra.</p></div></div>
+</div></section>
+
+<section id="forms" class="band"><div class="in">
+ <h2>Những thể đã hiện ra</h2>
+ <p class="lead">Các chuỗi dưới đây lấy nguyên từ các lần chạy. Màu là loại hạt, giống bảng 16 hạt ở trên.</p>
+ <ul id="kinds"><li><canvas data-s="[{.&gt;][[[[[[]&gt;.{[" data-k="111111111"></canvas><div><h3>Chuỗi tự chép</h3><p>Đầu chuỗi là một vòng chép, năm hạt [{.>]. Cuối chuỗi là chính năm hạt đó đọc ngược. Chép xong, ô bên cạnh thành một chuỗi y hệt.</p><span class="mono">[{.&gt;][[[[[[]&gt;.{[</span></div></li><li><canvas data-s="[{.&gt;]_]___&lt;]&gt;.{[ [{.&gt;]&lt;___]_]&gt;.{[" data-k="1111111111111111"></canvas><div><h3>Cặp soi gương</h3><p>Chuỗi này chép ra bản ngược của nó, bản ngược lại chép ra chuỗi này. Trong số chuỗi còn chép được thì dạng này đông nhất. Nó làm nhớ tới hai sợi DNA, sợi này là khuôn để dựng sợi kia.</p><span class="mono">[{.&gt;]·]···&lt;]&gt;.{[</span></div></li><li><canvas data-s="[{.&gt;[[[[[[[[[[[[ [[[[[[[[[[[]&gt;.{[" data-k="111111111"></canvas><div><h3>Bản lỗi</h3><p>Bị chép dở dang hoặc bị phóng xạ làm hỏng. Vẫn mang dấu vết dòng họ nhưng không chép được gì nữa. Lúc đông nhất, khoảng một nửa số ô trong dòng giống là loại này.</p><span class="mono">[{.&gt;[[[[[[[[[[[[</span></div></li><li><canvas data-s="&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;" data-k="222222222"></canvas><div><h3>Tinh thể</h3><p>Cả chuỗi chỉ một loại hạt. Nó không tự chép, nhưng vẫn lan ra vì việc chép của các ô khác vô tình nhân nó lên. Ở luật thường nó rất hiếm. Khi không có phóng xạ thì nó phủ trung bình 39% vũ trụ, có nơi tới 86%.</p><span class="mono">&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><button data-l='{"rad": 0, "seed": 11}'>Xem tinh thể nuốt sự sống</button></div></li><li><canvas data-s="&lt;[&lt;,&lt;]&lt;,&lt;]&lt;,&lt;&lt;&lt;&lt;" data-k="111111111"></canvas><div><h3>Kẻ lây</h3><p>Đứng một mình thì nó không nhân lên được. Gặp chuỗi sống, nó viết đè hạt &lt; vào cứ hai chỗ một và chuỗi đó thành giống nó. Thả vào hỗn độn, nó mất sạch sau 100 lượt. Ở giữa chuỗi sống, sau 100 lượt nó chiếm hơn 2.800 trên 3.600 ô. Dù không ai thả, nó vẫn tự nảy ra từ chính chuỗi sống. Khi phóng xạ rất ít, có lúc nó chiếm nửa dòng giống. Ở luật thường mình chỉ thấy lẻ tẻ, dưới 5%.</p><span class="mono">&lt;[&lt;,&lt;]&lt;,&lt;]&lt;,&lt;&lt;&lt;&lt;</span><button data-l='{"rad": 0.0001, "seed": 26}'>Xem vũ trụ có kẻ lây</button></div></li><li><canvas data-s="? ? ? ? ,}&lt;,]__},&lt;[[___ ? ? ? ?" data-k="000010000"></canvas><div><h3>Mầm hụt</h3><p>Một chuỗi được chép vài lần rồi mất. Vũ trụ nào cũng có, kể cả vũ trụ trơ. Hầu hết lần khởi đầu của sự sống ở đây đều thất bại.</p></div></li></ul>
+ <div id="slow"><h3>Xem chậm một lần sao chép</h3>
+  <div id="tape"></div><p id="slowSay" aria-live="polite"></p>
+  <div class="row"><button id="slowPlay">Chạy</button><button id="slowStep">Một bước</button><button id="slowZero">Làm lại</button><span id="slowN" style="align-self:center;color:var(--fs)"></span></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Vì sao ở đây không có con người</h2>
+ <p class="lead">Chuyện vừa thấy mới là bậc đầu tiên. Từ một chuỗi biết tự chép tới một con người còn phải có tế bào có vỏ, cơ thể nhiều tế bào, rồi hệ thần kinh. Mô phỏng này dừng ở bậc đầu, và khoảng cách còn lại lớn tới mức khó hình dung.</p>
+ <ul class="scale">
+  <li><h3>Công thức dài bao nhiêu</h3><b>64 bit và 6,2 tỷ bit</b><p>Một chuỗi ở đây là 16 hạt, mỗi hạt 4 bit. Bộ gene người có khoảng 3,1 tỷ chữ, mỗi chữ 2 bit, tức dài gấp gần 100 triệu lần.</p></li>
+  <li><h3>Được thử bao nhiêu lần</h3><b>Khoảng 530 triệu và ít nhất 10<sup>39</sup></b><p>Con số đầu là mọi lần sao chép trong cả 200 vũ trụ. Con số sau là số tế bào từng sống trên Trái Đất, theo một ước tính năm 2023.</p></li>
+  <li><h3>Mất bao lâu</h3><b>6 giây cuối của một ngày</b><p>Tổ tiên chung của mọi sinh vật ngày nay sống cách đây khoảng 4,2 tỷ năm. Nén quãng đó vào 24 giờ thì loài người, khoảng 300 nghìn năm tuổi, chỉ có mặt ở 6 giây sau cùng.</p></li>
+ </ul>
+ <p class="grain">Nếu gom mọi lần sao chép trong cả 200 vũ trụ thành một hạt cát 1 mm, thì số tế bào từng sống trên Trái Đất là một đống cát to hơn cả Trái Đất.</p>
+ <p class="lead">Vì vậy, không thấy con người ở đây không có nghĩa là luật đơn giản thì không thể sinh ra con người. Nó chỉ có nghĩa là mô phỏng này quá nhỏ, và chuỗi 16 hạt không có chỗ để lớn lên.</p>
+</div></section>
+
+<section id="soul" class="band"><div class="in">
+ <h2>Trong vũ trụ này có linh hồn không?</h2>
+ <p class="lead">Đây là câu hỏi mở, và một mô phỏng không đóng nó lại được. Mình tách ra ba phần: đã tìm gì, đã thấy gì, và chỗ nào không cách nào thấy.</p>
+ <div class="two">
+  <div><h3>Đã tìm và đã thấy</h3><ul>
+   <li><b>Có gì từ bên ngoài xen vào không?</b> Không. Mình chạy cùng một hạt giống bằng hai bản chương trình khác nhau, và hai vũ trụ trùng nhau tới từng hạt. Mọi chuyện xảy ra đều do luật và hạt giống ngẫu nhiên mà ra. Nhưng điều này là do cách dựng: mình không chừa cửa nào cho thứ nằm ngoài luật.</li>
+   <li><b>Có gì ở lại khi mọi hạt đã bị thay không?</b> Có, đó là cái mẫu. Lúc đông nhất, trung bình khoảng 10 lượt là mỗi ô bị chép đè một lần, nên gần như không hạt nào ban đầu còn lại. Vậy mà ở 15 trên 16 vũ trụ được theo dõi tới gần cuối, kiểu vòng chép của tổ tiên vẫn nằm trong gần như mọi chuỗi còn biết chép.</li>
+   <li><b>Có gì biết, nhớ hay cảm không?</b> Không thấy. Một chuỗi chỉ là 64 bit và làm đúng một việc mỗi khi được đọc. Nó không có chỗ nào để giữ ký ức về những gì đã gặp.</li></ul></div>
+  <div><h3>Chỗ mô phỏng không với tới</h3><ul>
+   <li>Chưa có phép đo nào, cho máy tính hay cho người, trả lời được bên trong một thứ có cảm nhận hay không. Mình chỉ nhìn được việc nó làm.</li>
+   <li>Nếu linh hồn là thứ không theo luật vật lý thì một vũ trụ chỉ có luật sẽ không bao giờ cho thấy nó. Không thấy ở đây vì thế không phải là bằng chứng rằng nó không có.</li>
+   <li>Ngược lại, một mẫu biết tự chép và sống lâu hơn chất liệu của nó cũng không phải là bằng chứng rằng linh hồn có thật.</li></ul></div>
+ </div>
+ <h3 style="margin-top:34px;font-size:20px">Mỗi cách hiểu về linh hồn sẽ đọc vũ trụ này khác nhau</h3>
+ <ul id="views">
+  <li><h3>Linh hồn tách khỏi thân xác</h3><p>Platon viết rằng linh hồn bất tử và còn lại sau cái chết. Nhiều tôn giáo cũng tin một dạng như vậy. Theo cách hiểu này, mô phỏng chỉ dựng được phần xác, nên nhìn vào đây không kết luận được gì.</p></li>
+  <li><h3>Hồn và vía</h3><p>Người Việt xưa tin mỗi người có ba hồn, nam bảy vía, nữ chín vía, rời thân khi tắt thở và vẫn gắn với con cháu qua việc thờ cúng. Vũ trụ này có dòng giống nối tiếp, nhưng không có gì để gọi là hồn rời khỏi một ô khi ô đó bị ghi đè.</p></li>
+  <li><h3>Không có cái tôi cố định</h3><p>Phật giáo nói về vô ngã: chỉ có một dòng những khoảnh khắc nối nhau, không có một cái tôi bất biến đứng sau. Hình ảnh gần nhất ở đây là dòng bản sao, trong đó không hạt nào ở lại. Giống về hình ảnh thôi, vì dòng tâm và nghiệp không phải là chuyện sao chép.</p></li>
+  <li><h3>Hồn là cách tổ chức của thân sống</h3><p>Với Aristotle, hồn là cái làm cho một cơ thể sống là sống, và cây cỏ cũng có. Đây là cách hiểu gần nhất với thứ tự hiện ra ở trên. Một chuỗi 16 hạt có đáng gọi là thân sống hay không thì vẫn còn cãi được.</p></li>
+  <li><h3>Tâm trí là một kiểu tổ chức</h3><p>Nhiều nhà triết học cho rằng cái quan trọng là cách các phần làm việc với nhau, không phải chất liệu. Nếu đúng, một mô phỏng đủ phong phú có thể có tâm trí thật. Mô phỏng này còn xa mức đó.</p></li>
+  <li><h3>Mô phỏng thì không có trải nghiệm</h3><p>Tononi và Koch cho rằng máy tính thường gần như không trải nghiệm gì, dù cư xử giống hệt ta. Họ ví von: mô phỏng một ngôi sao khổng lồ thì không gian quanh cái máy cũng không cong đi.</p></li>
+ </ul>
+ <p style="margin-top:24px;max-width:72ch">Khoa học cũng chưa ngã ngũ. Năm 2025, một thí nghiệm với 256 người cho hai lý thuyết lớn về ý thức đối đầu nhau, và kết quả làm khó cả hai.</p>
+ <div class="mine"><p><b>Ý riêng của mình, không phải kết quả:</b> điều đáng nghĩ nhất ở đây là cái mẫu sống lâu hơn chất liệu tạo ra nó. Nó không chứng minh có linh hồn. Nó chỉ cho thấy câu “còn lại gì khi mọi hạt đã bị thay” là một câu hỏi thật, ngay cả trong một vũ trụ có 16 loại hạt.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Chắc tới đâu</h2>
+ <div class="quad">
+  <div><h3>Đo được</h3><ul><li>Cùng luật, 99 trên 200 vũ trụ nảy mầm. Cách rải hạt và chỗ đặt sao đủ để đổi kết quả.</li><li>Tắt ánh sao, cấm cả hai cách chép, cấm quay vòng, hoặc phóng xạ gấp 30 lần: đều là 0 trên 48.</li><li>Gieo sẵn mầm thì cả 48 vũ trụ đều nảy mầm.</li><li>Không thấy thứ gì phức tạp hơn một chuỗi hay một cặp chuỗi. Nhưng mình chỉ tìm theo cách chúng sao chép, nên có thể đã bỏ sót kiểu khác.</li></ul></div>
+  <div><h3>Suy luận</h3><ul><li>Với kiểu luật này, chuỗi tự chép không cần ai thiết kế, chỉ cần đủ năng lượng và đủ lần thử. Một nhóm ở Google thấy điều tương tự năm 2024 với luật gần giống.</li><li>Chỗ kỳ diệu có lẽ nằm ở bộ luật hơn là ở việc các chuỗi gặp nhau. Một nghiên cứu năm 2026 cho thấy chỉ đổi hạt ngẫu nhiên cũng tìm ra chuỗi tự chép, có khi còn nhanh hơn.</li><li>Không có người ở đây là do mô phỏng quá nhỏ và chuỗi bị khóa ở 16 hạt.</li></ul></div>
+  <div><h3>Suy đoán</h3><ul><li>Hóa học thật có thể cũng có một vùng vừa đủ năng lượng và vừa đủ nhiễu, nơi mầm sống không hiếm. Mô phỏng này không chứng minh được điều đó.</li><li>Nếu cho chuỗi dài ra và chạy lớn hơn rất nhiều, có thể sẽ thấy những bậc cao hơn. Cũng có thể nó mắc kẹt mãi ở bậc này.</li><li>Cặp soi gương giống hai sợi DNA có thể chỉ là trùng hợp do cách chép từ hai đầu.</li></ul></div>
+  <div><h3>Chưa biết</h3><ul><li>Sự sống ngoài đời đã bắt đầu ra sao, và có ở nơi nào khác không.</li><li>Tới mức nào thì gọi là sống. NASA dùng tạm định nghĩa “hệ hóa học tự duy trì và tiến hóa được theo kiểu Darwin”. Chuỗi ở đây tiến hóa được, nhưng không phải hóa học và không tự nuôi mình.</li><li>Vì sao có cảm nhận, và máy có thể có hay không.</li><li>Linh hồn có hay không, và nếu có thì là gì.</li></ul></div>
+ </div>
+ <footer>Nguồn: Agüera y Arcas và cộng sự 2024 (chương trình tự chép hiện ra từ hỗn độn); Knierim và cộng sự 2026 (đột biến ngẫu nhiên cũng tìm ra chúng); Crockford và cộng sự 2023 (số tế bào từng sống); Moody và cộng sự 2024 (tổ tiên chung khoảng 4,2 tỷ năm); Nurk và cộng sự 2022 (bộ gene người, 3,055 tỷ chữ); Bảo tàng Lịch sử Tự nhiên London (hóa thạch người ở Jebel Irhoud); NASA Astrobiology (định nghĩa sự sống); Bách khoa Triết học Stanford (linh hồn thời cổ, tâm trí trong Phật giáo Ấn Độ, thuyết chức năng); Tạp chí Nghiên cứu Việt Nam của Nga (tục thờ hồn); Tononi và Koch 2015; Nature, tháng 6 năm 2025 (thí nghiệm hai lý thuyết về ý thức). Bộ luật và mọi con số về các vũ trụ ở đây là của riêng mô phỏng này.</footer>
+</div></section>
+
+<script>{
+const BASE = [[1,0,0],[2,0,0],[3,874,59],[4,1524,73],[5,4057,88],[6,1714,97],[7,5678,66],[8,0,0],[9,0,0],[10,2200,96],[11,0,0],[12,0,0],[13,4716,87],[14,4704,67],[15,7591,48],[16,5015,96],[17,979,98],[18,0,0],[19,4494,82],[20,1834,97],[21,0,0],[22,0,0],[23,0,0],[24,374,98],[25,0,1],[26,0,0],[27,6148,22],[28,0,0],[29,2392,95],[30,8300,16],[31,0,0],[32,6906,26],[33,2893,85],[34,1507,96],[35,6129,60],[36,0,0],[37,0,0],[38,0,0],[39,0,1],[40,1440,82],[41,1180,85],[42,2156,82],[43,1339,97],[44,0,1],[45,5896,45],[46,0,0],[47,5724,82],[48,0,0],[49,1134,94],[50,7203,19],[51,7227,75],[52,5062,64],[53,2174,96],[54,0,0],[55,6140,59],[56,0,0],[57,2695,73],[58,3483,93],[59,0,0],[60,0,0],[61,1404,80],[62,0,0],[63,0,0],[64,0,1],[65,2873,99],[66,4059,83],[67,1368,63],[68,2143,93],[69,2257,95],[70,5085,71],[71,0,0],[72,0,0],[73,0,0],[74,0,1],[75,0,0],[76,0,0],[77,6283,74],[78,0,0],[79,0,0],[80,0,0],[81,6541,63],[82,2109,76],[83,0,0],[84,0,0],[85,570,97],[86,0,0],[87,0,0],[88,0,0],[89,0,0],[90,0,0],[91,1473,95],[92,5404,28],[93,0,1],[94,4051,52],[95,1014,98],[96,5951,69],[97,489,60],[98,564,98],[99,0,1],[100,3095,94],[101,0,0],[102,2493,97],[103,0,0],[104,0,0],[105,4616,77],[106,0,0],[107,975,90],[108,0,0],[109,1578,96],[110,5177,87],[111,1040,80],[112,0,0],[113,7739,24],[114,0,1],[115,0,0],[116,2874,98],[117,0,0],[118,0,0],[119,0,0],[120,0,0],[121,0,0],[122,0,0],[123,6919,56],[124,0,0],[125,0,1],[126,3322,92],[127,0,0],[128,0,0],[129,1280,51],[130,652,95],[131,0,0],[132,3901,6],[133,0,0],[134,2174,81],[135,1935,89],[136,0,1],[137,0,0],[138,0,0],[139,1301,57],[140,0,0],[141,0,0],[142,5702,99],[143,289,84],[144,0,0],[145,0,0],[146,0,0],[147,2287,95],[148,0,1],[149,0,0],[150,4922,86],[151,0,0],[152,0,0],[153,850,98],[154,7088,22],[155,0,1],[156,0,1],[157,0,0],[158,2968,83],[159,2250,69],[160,4783,74],[161,0,0],[162,7548,29],[163,0,1],[164,0,0],[165,1339,98],[166,1646,82],[167,0,0],[168,0,0],[169,7139,32],[170,0,0],[171,8103,36],[172,0,0],[173,0,1],[174,0,0],[175,3252,96],[176,1346,31],[177,952,92],[178,3886,84],[179,2258,88],[180,0,0],[181,707,2],[182,6738,54],[183,0,0],[184,0,0],[185,1822,88],[186,0,0],[187,0,0],[188,0,0],[189,0,0],[190,831,95],[191,0,0],[192,6620,41],[193,3842,92],[194,3008,90],[195,5409,57],[196,6142,72],[197,0,0],[198,0,0],[199,0,0],[200,744,72]];
+const VARS = [["Năng lượng",[["Không có ánh sao",0,48,{"light":0}],["Ánh sao còn 1/10",0,48,{"light":0.1}],["Ánh sao còn 1/4",6,48,{"light":0.25}],["Ánh sao còn 1/2",14,48,{"light":0.5}],["Ánh sao gấp đôi",38,48,{"light":2}]]],["Phóng xạ (hạt tự đổi loại)",[["Không có phóng xạ",5,48,{"rad":0}],["Bằng 1/10",10,48,{"rad":0.0001}],["Gấp 3",22,48,{"rad":0.003}],["Gấp 10",15,48,{"rad":0.01}],["Gấp 30",0,48,{"rad":0.03}]]],["Không gian",[["Chỉ gặp 8 ô sát bên",13,48,{"R":1}],["Gặp được bất kỳ ô nào",33,48,{"R":0}]]],["Khởi đầu",[["Đồng đều, vẫn có phóng xạ",22,48,{"flat":1}],["Đồng đều, không phóng xạ",0,48,{"flat":1,"rad":0}]]],["Bỏ một việc mà hạt biết làm",[["Bỏ cả hai cách chép <span class=\"mono\">. ,</span>",0,48,{"ban":384}],["Bỏ mở vòng <span class=\"mono\">[</span>",30,48,{"ban":512}],["Bỏ đóng vòng <span class=\"mono\">]</span>",0,48,{"ban":1024}],["Chỉ bỏ chép A sang B <span class=\"mono\">.</span>",2,48,{"ban":128}],["Chỉ bỏ chép B sang A <span class=\"mono\">,</span>",18,48,{"ban":256}],["Bỏ A lùi <span class=\"mono\">&lt;</span>",33,48,{"ban":2}],["Bỏ A tiến <span class=\"mono\">&gt;</span>",6,48,{"ban":4}],["Bỏ B lùi <span class=\"mono\">{</span>",18,48,{"ban":8}],["Bỏ B tiến <span class=\"mono\">}</span>",15,48,{"ban":16}],["Bỏ bớt <span class=\"mono\">−</span>",18,48,{"ban":32}],["Bỏ thêm <span class=\"mono\">+</span>",10,48,{"ban":64}]]],["Gieo sẵn chín chuỗi biết tự chép",[["Luật thường",48,48,{"sow":1}],["Ánh sao còn 1/4",46,48,{"sow":1,"light":0.25}],["Ánh sao còn 1/10",35,48,{"sow":1,"light":0.1}],["Phóng xạ gấp 10",44,48,{"sow":1,"rad":0.01}],["Phóng xạ gấp 30",0,48,{"sow":1,"rad":0.03}]]]];
+// Động cơ của vũ trụ 16 loại hạt. Mỗi ô giữ một chuỗi 16 hạt. Không có dòng nào nhắc tới "sự sống".
+// Hạt: 0 số không · 1 < · 2 > · 3 { · 4 } · 5 - · 6 + · 7 . · 8 , · 9 [ · 10 ] · 11..15 trơ
+function Engine(p) {
+  const L = 16, N = 32, TH = 14, W = p.W, H = p.W, n = W * H, T = p.T, MS = 512, CAP = 512 * 16, R = p.R, ban = p.ban | 0, NS = 14, MAXLIN = 65536;
+  const S = new Uint8Array(n * L), E = new Uint16Array(n), LT = new Uint16Array(n), GN = new Uint16Array(n), D = new Uint8Array(n), G = new Int32Array(n);
+  const linT = new Int32Array(MAXLIN), linCell = new Int32Array(MAXLIN), linS = new Uint8Array(MAXLIN * L), linN = new Int32Array(MAXLIN), linMax = new Int32Array(MAXLIN), linPop = new Int32Array(MAXLIN), linPeak = new Int32Array(MAXLIN), linRoot = new Int32Array(MAXLIN);
+  const KL = [18, 28, 42, 64, 100], KR = [16, 20, 24, 30, 38], KT = [0.9, 0.55, 0.36, 0.22, 0.13], KW = [34, 26, 20, 13, 7];
+  const SEED = [3, 9, 7, 2, 3, 10, 10, 3, 3, 10, 10, 3, 2, 7, 9, 3];
+  const t = new Uint8Array(N), o = new Uint8Array(N), acc = new Float64Array(n), stars = [];
+  let now = 0, used = 0, cpEv = 0, crEv = 0, nlin = 0, nroot = 0, rad = p.rad, lum = p.light, radAcc = 0, touched = 0;
+
+  // ngẫu nhiên có hạt giống (xoshiro128**)
+  function Rng(x) {
+    const s = [0, 0, 0, 0]; x = x | 0;
+    for (let i = 0; i < 4; i++) { x = (x + 0x9e3779b9) | 0; let z = x; z = Math.imul(z ^ (z >>> 16), 0x85ebca6b); z = Math.imul(z ^ (z >>> 13), 0xc2b2ae35); s[i] = z ^ (z >>> 16); }
+    use(s); for (let i = 0; i < 16; i++) rnd();
+  }
+  let a0, a1, a2, a3;
+  function rnd() {
+    let x = Math.imul(a1, 5); x = Math.imul((x << 7) | (x >>> 25), 9); const u = a1 << 9;
+    a2 ^= a0; a3 ^= a1; a1 ^= a2; a0 ^= a3; a2 ^= u; a3 = (a3 << 11) | (a3 >>> 21);
+    return x >>> 0;
+  }
+  function below(m) { return (rnd() * m / 4294967296) | 0; }
+  function use(s) { [a0, a1, a2, a3] = s; }
+
+  function makeStars() {
+    for (let i = 0; i < NS; i++) {
+      const x = below(W), y = below(H); let z = below(100), k = 0; while (z >= KW[k]) { z -= KW[k]; k++; }
+      let t0 = Math.trunc(T * 0.62 * (rnd() / 4294967296)); if (i < 3) t0 = Math.trunc(t0 / 12);
+      let t1 = t0 + Math.trunc(T * KT[k] * (0.8 + 0.4 * (rnd() / 4294967296))); if (t1 > T * 0.86) t1 = Math.trunc(T * 0.86);
+      stars.push({ x, y, k, t0, t1 });
+    }
+  }
+  function ramp(s, at) {
+    const a = Math.trunc(T / 60), b = Math.trunc(T / 40); if (at < s.t0 || at >= s.t1) return 0; let x = 256;
+    if (at < s.t0 + a) x = Math.trunc((at - s.t0) * 256 / a);
+    if (at > s.t1 - b) { const y = Math.trunc((s.t1 - at) * 256 / b); if (y < x) x = y; } return x;
+  }
+  function light() {
+    acc.fill(0);
+    for (const s of stars) {
+      const q = ramp(s, now); if (!q) continue; const lu = KL[s.k] * lum * 16 * q / 256, r2 = KR[s.k] * KR[s.k];
+      for (let y = 0; y < H; y++) {
+        let dy = Math.abs(y - s.y); if (dy > H / 2) dy = H - dy;
+        for (let x = 0, i = y * W; x < W; x++, i++) { let dx = Math.abs(x - s.x); if (dx > W / 2) dx = W - dx; const d = (dx * dx + dy * dy) / r2; acc[i] += lu / ((1 + d) * (1 + d)); }
+      }
+    }
+    for (let i = 0; i < n; i++) LT[i] = acc[i] > 4000 ? 4000 : acc[i];
+  }
+
+  // đọc băng 32 hạt từ trái sang phải, mỗi hạt một bước, hết năng lượng thì dừng
+  function run(t, ms) {
+    let ip = 0, h0 = 0, h1 = 0, k = 0;
+    while (k < ms) {
+      k++; const c = t[ip];
+      if (!(ban >> c & 1)) switch (c) {
+        case 1: h0 = (h0 - 1) & 31; break; case 2: h0 = (h0 + 1) & 31; break;
+        case 3: h1 = (h1 - 1) & 31; break; case 4: h1 = (h1 + 1) & 31; break;
+        case 5: t[h0] = (t[h0] - 1) & 15; break; case 6: t[h0] = (t[h0] + 1) & 15; break;
+        case 7: t[h1] = t[h0]; break; case 8: t[h0] = t[h1]; break;
+        case 9: if (t[h0] === 0) { let d = 1, j = ip + 1; for (; j < 32; j++) { if (t[j] === 9) d++; else if (t[j] === 10 && --d === 0) break; } if (j >= 32) return k; ip = j; } break;
+        case 10: if (t[h0] !== 0) { let d = 1, j = ip - 1; for (; j >= 0; j--) { if (t[j] === 10) d++; else if (t[j] === 9 && --d === 0) break; } if (j < 0) return k; ip = j; } break;
+      }
+      if (++ip >= 32) break;
+    }
+    return k;
+  }
+
+  // phần dưới chỉ để QUAN SÁT: ai là bản sao của ai. Nó không tác động gì lên vũ trụ.
+  function same(x, i, y, j) { let m = 0; for (let k = 0; k < 16; k++) if (x[i + k] === y[j + k]) m++; return m; }
+  function samr(x, i, y, j) { let m = 0; for (let k = 0; k < 16; k++) if (x[i + k] === y[j + 15 - k]) m++; return m; }
+  // chuỗi phẳng (tinh thể): chỉ có một hai loại hạt, hoặc một loại chiếm từ 12 trên 16 chỗ
+  const cnt = new Uint8Array(16);
+  function plain(x, i) { cnt.fill(0); let d = 0, m = 0; for (let k = 0; k < 16; k++) { const z = ++cnt[x[i + k]]; if (z === 1) d++; if (z > m) m = z; } return d <= 2 || m >= 12; }
+  function kin(i, j) {
+    for (let d = -8; d <= 8; d++) { let m = 0, q = 0; for (let k = 0; k < 16; k++) { const z = k + d; if (z >= 0 && z < 16) { if (t[i + k] === o[j + z]) m++; if (t[i + k] === o[j + 15 - z]) q++; } } if (m >= 8 || q >= 8) return true; }
+    return false;
+  }
+  function setG(c, g, gen) {
+    const h = G[c];
+    if (h !== g) { if (h) linPop[h]--; if (g) { if (++linPop[g] > linPeak[g]) linPeak[g] = linPop[g]; } G[c] = g; }
+    GN[c] = g ? gen : 0; D[c] = 0;
+  }
+  function inherit(from, to, i) {
+    if (plain(t, i)) { crEv++; setG(to, 0, 0); return; }
+    cpEv++;
+    if (!G[from]) { if (nlin >= 65535) return; nlin++; linT[nlin] = now; linCell[nlin] = from; for (let k = 0; k < 16; k++) linS[nlin * 16 + k] = t[i + k]; setG(from, nlin, 0); }
+    const g = GN[from] < 65535 ? GN[from] + 1 : 65535, z = G[from]; setG(to, z, g); linN[z]++; if (g > linMax[z]) linMax[z] = g;
+    if (!linRoot[z] && linPeak[z] * 100 >= n && linN[z] >= 200 && linMax[z] >= 10) { linRoot[z] = now; nroot++; } // nảy mầm: phủ 1% số ô, 200 bản sao, 10 đời
+  }
+
+  function meet(a, b) {
+    const ea = E[a], eb = E[b]; let bud = (ea + eb) >> 4; if (bud < L) return; if (bud > MS) bud = MS;
+    const pa = a * 16, pb = b * 16;
+    for (let k = 0; k < 16; k++) { o[k] = t[k] = S[pa + k]; o[16 + k] = t[16 + k] = S[pb + k]; }
+    const u = run(t, bud); used += u;
+    const c = u * 16; let ca = c >> 1; if (ca > ea) ca = ea; let cb = c - ca; if (cb > eb) { ca += cb - eb; cb = eb; } E[a] = ea - ca; E[b] = eb - cb;
+    let k = 0; while (k < 32 && t[k] === o[k]) k++; if (k === 32) return;
+    const ka = same(t, 0, o, 0) >= TH, kb = same(t, 16, o, 16) >= TH, ga = G[a], gb = G[b];
+    if (!(ka && kb) || (ga === 0) !== (gb === 0)) {
+      const was = same(o, 16, o, 0) >= TH || samr(o, 16, o, 0) >= TH;
+      if (!was && ka && !kb && (same(t, 16, o, 0) >= TH || samr(t, 16, o, 0) >= TH)) inherit(a, b, 16);
+      else if (!was && kb && !ka && (same(t, 0, o, 16) >= TH || samr(t, 0, o, 16) >= TH)) inherit(b, a, 0);
+      else if (ga || gb) {
+        const na = GN[a], nb = GN[b];
+        if (!ka) { if (plain(t, 0)) setG(a, 0, 0); else if (ga && same(t, 0, o, 0) >= 9) D[a] = 0; else if (gb && linMax[gb] >= 3 && kin(0, 16)) setG(a, gb, nb < 65535 ? nb + 1 : nb); else if (ga && kin(0, 0)) D[a] = 0; else setG(a, 0, 0); }
+        if (!kb) { if (plain(t, 16)) setG(b, 0, 0); else if (gb && same(t, 16, o, 16) >= 9) D[b] = 0; else if (ga && linMax[ga] >= 3 && kin(16, 0)) setG(b, ga, na < 65535 ? na + 1 : na); else if (gb && kin(16, 16)) D[b] = 0; else setG(b, 0, 0); }
+      }
+      if (was) { if (ka && G[a] && !G[b]) setG(b, G[a], GN[a]); else if (kb && G[b] && !G[a]) setG(a, G[b], GN[b]); }
+    }
+    for (k = 0; k < 16; k++) { S[pa + k] = t[k]; S[pb + k] = t[16 + k]; }
+  }
+
+  function sow(x, y) { touched++; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const c = ((y + dy + H) % H) * W + (x + dx + W) % W; for (let k = 0; k < 16; k++) S[c * 16 + k] = SEED[k]; setG(c, 0, 0); } }
+
+  function tick() {
+    now++;
+    if (p.sow && now === T / 10) { let b = 0; for (let i = 0; i < n; i++) if (LT[i] > LT[b]) b = i; sow(b % W, (b / W) | 0); }
+    if ((now & 15) === 0) light();
+    for (let i = 0; i < n; i++) { const e = E[i] + LT[i]; E[i] = e > CAP ? CAP : e; }
+    const w = 2 * R + 1;
+    for (let k = n >> 1; k > 0; k--) {
+      const a = below(n); let b;
+      if (R) { let dx, dy; do { dx = below(w) - R; dy = below(w) - R; } while (!dx && !dy); let x = a % W + dx, y = ((a / W) | 0) + dy; x = x < 0 ? x + W : x >= W ? x - W : x; y = y < 0 ? y + H : y >= H ? y - H : y; b = y * W + x; }
+      else b = below(n);
+      if (a !== b) meet(a, b);
+    }
+    radAcc += rad * n * L;
+    while (radAcc >= 1) { radAcc -= 1; const q = below(n * L); S[q] = rnd() >>> 28; const c = q >> 4; if (G[c] && ++D[c] >= 5) setG(c, 0, 0); }
+  }
+
+  // khởi tạo
+  Rng(p.seed); for (let i = 0; i < n * L; i++) S[i] = p.flat ? 0 : rnd() >>> 28;
+  { const keep = [a0, a1, a2, a3]; Rng(p.seed ^ 0x5bd1e995); makeStars(); use(keep); }
+  light(); if (p.nudge >= 0) S[p.nudge] = (S[p.nudge] + 1) & 15;
+
+  function checksum() { let h = 2166136261 | 0; for (let i = 0; i < n * L; i++) h = Math.imul(h ^ S[i], 16777619); for (let i = 0; i < n; i++) { h = Math.imul(h ^ E[i], 16777619); h = Math.imul(h ^ (G[i] & 255), 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); }
+  // thử một chuỗi riêng, tách khỏi vũ trụ, với K bạn cặp ngẫu nhiên: 1 tự sao chép, 2 cặp soi gương, 0 không
+  function assay(src, at, K, q) {
+    const test = x => { let d = 0, m = 0; for (let k = 0; k < K; k++) { for (let i = 0; i < 16; i++) { t[i] = x[i]; q = Math.imul(q ^ (q >>> 15), 0x2c1b3c6d) + 0x9e3779b9 | 0; t[16 + i] = q >>> 28; } run(t, MS); if (same(t, 16, x, 0) >= TH) d++; else if (samr(t, 16, x, 0) >= TH) m++; } return [d, m]; };
+    const x = src.slice(at, at + 16); if (plain(x, 0)) return 0;
+    const [d, m] = test(x); if ((d + m) * 2 < K) return 0; if (d * 2 >= K) return 1;
+    const [d2, m2] = test(x.slice().reverse()); return (d2 + m2) * 2 >= K ? 2 : d ? 1 : 0;
+  }
+  return {
+    W, n, T, S, E, LT, G, GN, stars, linT, linCell, linS, linN, linMax, linPop, linPeak, linRoot, tick, sow, checksum, assay, plain, ramp,
+    get now() { return now; }, get used() { return used; }, get copies() { return cpEv; }, get crystals() { return crEv; }, get nlin() { return nlin; }, get nroot() { return nroot; }, get touched() { return touched; },
+    set rad(v) { rad = v; }, set light(v) { lum = v; light(); }
+  };
+}
+// Phần chạy nền: giữ một vũ trụ, chạy nó, vẽ nó và ghi lại mốc thời gian.
+function Brain(post) {
+  let e = null, laws = null, playing = false, rate = 100, view = -1, focus = null, busy = 0, need = false, timer = 0, debt = 0, last = 0, snaps = [], series = [], marks = {}, roles = null, free = [];
+  const STEP = 100;
+  // màu của 16 loại hạt: [đỏ, lục, lam]
+  const C = [[24, 54, 47], [72, 160, 214], [140, 208, 240], [240, 190, 70], [253, 226, 150], [168, 140, 214], [210, 190, 240], [255, 98, 66], [255, 156, 74], [186, 242, 138], [84, 184, 84], [64, 110, 92], [74, 122, 100], [56, 98, 84], [84, 130, 106], [48, 88, 76]];
+  const LUT = new Uint32Array(3 * 64 * 16);
+  for (let k = 0; k < 3; k++) for (let b = 0; b < 64; b++) for (let c = 0; c < 16; c++) {
+    let [r, g, u] = C[c]; const v = b / 63, y = r * 0.3 + g * 0.5 + u * 0.2;
+    if (k === 0) { const q = 0.2 + 0.36 * v; r = (r * 0.22 + y * 0.42 + 8) * q + 5; g = (g * 0.22 + y * 0.5 + 22) * q + 13; u = (u * 0.22 + y * 0.46 + 18) * q + 12; }
+    else if (k === 1) { const q = 0.34 + 0.66 * v; r = r * q; g = g * q; u = u * q; }
+    else { const q = 0.3 + 0.62 * v; r = (130 + r * 0.3) * q; g = (175 + g * 0.3) * q; u = (190 + u * 0.24) * q; }
+    LUT[k * 1024 + b * 16 + c] = (255 << 24) | (Math.min(255, u) << 16) | (Math.min(255, g) << 8) | Math.min(255, r);
+  }
+  const bright = new Uint8Array(4097); for (let i = 0; i <= 4096; i++) bright[i] = Math.min(63, Math.round(63 * Math.sqrt(Math.min(1, i / 16 / 40))));
+
+  function kinds(out) { let live = 0, ice = 0; for (let i = 0; i < e.n; i++) { if (e.plain(e.S, i * 16)) { out[i] = 2; ice++; } else if (e.G[i]) { out[i] = 1; live++; } else out[i] = 0; } return [live, ice]; }
+  function snap() {
+    const m = e.n * 8, s = new Uint8Array(m), k = new Uint8Array(e.n); for (let i = 0; i < m; i++) s[i] = e.S[2 * i] | (e.S[2 * i + 1] << 4);
+    const [live, ice] = kinds(k); let lt = 0; for (let i = 0; i < e.n; i++) lt += e.LT[i];
+    // hỏi riêng 160 ô trong dòng họ: tự chép được không?
+    let self = 0, pair = 0, dead = 0; if (live > 200) { let tries = 0, i = (e.now * 7919) % e.n; while (self + pair + dead < 160 && tries++ < e.n) { i = (i + 9973) % e.n; if (!e.G[i]) continue; const z = e.assay(e.S, i * 16, 6, i + 1); z === 1 ? self++ : z === 2 ? pair++ : dead++; } }
+    snaps.push({ s, k, lt: e.LT.slice() }); series.push({ now: e.now, live: live / e.n, ice: ice / e.n, light: lt / e.n / 16, self, pair, dead });
+    if (!marks.root && e.nroot) { let r = 0; for (let g = 1; g <= e.nlin; g++) if (e.linRoot[g] && (!r || e.linRoot[g] < e.linRoot[r])) r = g; marks.root = { t: e.linT[r], at: e.linRoot[r], cell: e.linCell[r], s: Array.from(e.linS.slice(r * 16, r * 16 + 16)), id: r }; if (!focus || focus.auto) focus = { c: marks.root.cell, auto: true }; }
+    if (marks.root) { let g = 0; for (let i = 1; i <= e.nlin; i++) if (e.linMax[i] > g) g = e.linMax[i]; marks.gen = g; if (live * 200 < e.n && marks.root.at < e.now - 200) marks.gone = marks.gone || e.now; else marks.gone = 0; }
+    if (!marks.root) { let f = 0; for (let i = 1; i <= e.nlin; i++) if (e.linN[i] >= 3 && e.linPop[i] === 0) f++; marks.fail = f; } marks.first = e.nlin ? e.linT[1] : 0;
+  }
+  function frame() {
+    if (busy > 1) { need = true; return; } need = false; const W = e.W, w4 = W * 4, buf = free.pop() || new ArrayBuffer(w4 * w4 * 4), px = new Uint32Array(buf); let live = 0;
+    const old = view >= 0 && snaps[view], k = old ? old.k : kk, lt = old ? old.lt : e.LT; if (!old) live = kinds(kk)[0]; else live = series[view].live * e.n;
+    for (let c = 0, y = 0; y < W; y++) for (let x = 0; x < W; x++, c++) {
+      const o = k[c] * 1024 + bright[lt[c]] * 16; let p = (y * w4 + x) * 4;
+      if (old) for (let r = 0, q = c * 8; r < 4; r++, p += w4) { const a = old.s[q++], b = old.s[q++]; px[p] = LUT[o + (a & 15)]; px[p + 1] = LUT[o + (a >> 4)]; px[p + 2] = LUT[o + (b & 15)]; px[p + 3] = LUT[o + (b >> 4)]; }
+      else for (let r = 0, q = c * 16; r < 4; r++, p += w4) { px[p] = LUT[o + e.S[q++]]; px[p + 1] = LUT[o + e.S[q++]]; px[p + 2] = LUT[o + e.S[q++]]; px[p + 3] = LUT[o + e.S[q++]]; }
+    }
+    const at = old ? series[view].now : e.now, stars = e.stars.map(s => [s.x, s.y, s.k, e.ramp(s, at)]);
+    const f = focus ? focus.c : 0, K = 5, lens = new Uint8Array(K * K * 16), lk = new Uint8Array(K * K), lb = new Uint8Array(K * K), fx = f % W, fy = (f / W) | 0;
+    for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const c = ((fy + j - 2 + W) % W) * W + (fx + i - 2 + W) % W, z = j * K + i; lk[z] = k[c]; lb[z] = bright[lt[c]]; for (let q = 0; q < 16; q++) lens[z * 16 + q] = old ? (old.s[c * 8 + (q >> 1)] >> (q & 1 ? 4 : 0)) & 15 : e.S[c * 16 + q]; }
+    const cur = old ? series[view] : series[series.length - 1] || {};
+    busy++;
+    post({ t: 'frame', buf, w: w4, now: at, end: e.now, live: live / e.n, ice: cur.ice || 0, roles: cur.live ? [cur.self, cur.pair, cur.dead] : null, copies: e.copies, used: e.used, stars, focus: f, auto: !focus || focus.auto, lens, lk, lb, gen: old ? 0 : e.GN[f], marks, touched: e.touched, playing, live_view: !old, series: series.length !== sent ? series : null }, [buf]); sent = series.length;
+  }
+  let kk = null, sent = -1;
+  function loop() {
+    timer = 0; if (!e) return; const t0 = performance.now(), gap = Math.min(100, t0 - last); last = t0;
+    if (playing && view < 0 && e.now < e.T) {
+      debt = Math.min(debt + gap * rate / 1000, rate / 8 + 1);
+      while (debt >= 1 && e.now < e.T) { e.tick(); debt--; if (e.now % STEP === 0) snap(); if (performance.now() - t0 > 28) { debt = Math.min(debt, 2); break; } }
+      if (e.now >= e.T) playing = false;
+      frame(); go(Math.max(0, 15 - (performance.now() - t0)));
+    }
+  }
+  function go(ms) { if (!timer) timer = setTimeout(loop, ms || 0); }
+  function begin(l) {
+    laws = l; e = Engine({ W: 160, T: 10000, sow: 0, nudge: -1, ...l }); kk = new Uint8Array(e.n); snaps = []; series = []; marks = {}; view = -1; sent = -1; debt = 0; last = performance.now();
+    let b = 0; for (const s of e.stars) if (s.t0 < e.stars[b].t0) b = e.stars.indexOf(s); focus = { c: e.stars[b].y * e.W + e.stars[b].x, auto: true };
+    snap(); frame();
+  }
+  return function on(m) {
+    if (m.buf) { busy = Math.max(0, busy - 1); if (free.length < 3) free.push(m.buf); if (need) frame(); }
+    if (m.do === 'begin') { begin(m.laws); playing = m.play; rate = m.rate; if (playing) go(); }
+    if (m.do === 'play') { playing = m.on; view = -1; last = performance.now(); if (playing) go(); else frame(); }
+    if (m.do === 'rate') rate = m.rate;
+    if (m.do === 'seek') { const i = Math.round(m.now / STEP); if (m.now >= e.now - STEP / 2) view = -1; else { view = Math.min(i, snaps.length - 1); playing = false; } frame(); }
+    if (m.do === 'focus') { focus = m.cell < 0 ? { c: marks.root ? marks.root.cell : focus.c, auto: true } : { c: m.cell, auto: false }; if (!playing) frame(); }
+    if (m.do === 'sow') { if (view < 0 && e.now < e.T) { e.sow(m.x, m.y); focus = { c: m.y * e.W + m.x, auto: false }; frame(); } }
+    if (m.do === 'trial') { // chạy một vũ trụ khác tới khi nảy mầm hoặc hết giờ
+      const q = Engine({ W: 160, T: 10000, sow: 0, nudge: -1, ...m.laws }); let t = performance.now();
+      while (q.now < q.T && !q.nroot) { q.tick(); if (performance.now() - t > 250) { t = performance.now(); post({ t: 'part', id: m.id, p: q.now / q.T }); } }
+      post({ t: 'done', id: m.id, root: q.nroot ? q.now : 0 });
+    }
+  };
+}
+const $ = id => document.getElementById(id), vn = (x, d = 0) => Number(x).toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: d });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INK = ['#18362f', '#48a0d6', '#8cd0f0', '#f0be46', '#fde296', '#a88cd6', '#d2bef0', '#ff6242', '#ff9c4a', '#baf28a', '#54b854', '#406e5c', '#4a7a64', '#386254', '#54826a', '#30584c'];
+const SIGN = ['0', '<', '>', '{', '}', '−', '+', '.', ',', '[', ']', '·', '·', '·', '·', '·'];
+const ATOM = [['Số không', 'nằm yên, và là dấu để thoát vòng'], ['A lùi', 'đầu A lùi một chỗ'], ['A tiến', 'đầu A tiến một chỗ'], ['B lùi', 'đầu B lùi một chỗ'], ['B tiến', 'đầu B tiến một chỗ'], ['Bớt', 'hạt dưới đầu A giảm một bậc'], ['Thêm', 'hạt dưới đầu A tăng một bậc'], ['Chép A sang B', 'chép đúng một hạt'], ['Chép B sang A', 'chép đúng một hạt'], ['Mở vòng', 'gặp số không thì nhảy ra'], ['Đóng vòng', 'gặp hạt khác thì quay lại'], ['Năm loại trơ', 'nằm yên, chỉ chiếm chỗ']];
+const STAR = ['#ff9a6b', '#ffb97a', '#ffe08a', '#fff6df', '#bfe4ff'];
+const HOME = { seed: 24, light: 1, rad: 0.001, R: 2, ban: 0, flat: 0 };
+let laws = { ...HOME }, rate = 100, on = !calm, f = null, series = [], sowing = false, marks = {}, picked = null;
+
+/* ---- phần chạy nền ---- */
+const SRC = Engine + '\n' + Brain;
+let send, crew = null;
+function hire(hear) {
+  try {
+    const w = new Worker(URL.createObjectURL(new Blob([SRC + '\nconst on = Brain((m, t) => postMessage(m, t || [])); onmessage = e => on(e.data);'], { type: 'text/javascript' })));
+    w.onmessage = e => hear(e.data, w); return w;
+  } catch (e) { return null; }
+}
+let heard = false, alone = false;
+const main = hire(m => { heard = true; hear(m); });
+const local = () => { const q = Brain(m => setTimeout(() => hear(m), 0)); send = m => q(m); };
+if (main) { send = (m, t) => main.postMessage(m, t || []); main.onerror = () => { if (!heard) { alone = true; local(); start(); } }; } else { alone = true; local(); }
+function start() { series = []; marks = {}; picked = null; send({ do: 'begin', laws, play: on, rate }); sync(); }
+
+/* ---- sân khấu ---- */
+const sky = $('sky'), sc = sky.getContext('2d'), lens = $('lens'), lc = lens.getContext('2d'), tile = document.createElement('canvas'); let tc = null;
+function hear(m) {
+  if (m.t !== 'frame') return;
+  if (!tc) { tile.width = tile.height = m.w; tc = tile.getContext('2d'); }
+  tc.putImageData(new ImageData(new Uint8ClampedArray(m.buf), m.w, m.w), 0, 0); send({ buf: m.buf }, [m.buf]);
+  f = m; marks = m.marks; if (m.series) series = m.series; on = m.playing; draw(); panel();
+}
+function fit(c, x) { const r = Math.min(3, devicePixelRatio || 1), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } x.setTransform(r, 0, 0, r, 0, 0); return [c.clientWidth, c.clientHeight]; }
+function draw() {
+  if (!f) return; const [w] = fit(sky, sc), q = w / 160; sc.imageSmoothingEnabled = true; sc.imageSmoothingQuality = 'high'; sc.drawImage(tile, 0, 0, w, w);
+  sc.globalCompositeOperation = 'lighter';
+  if (laws.light) for (const [x, y, k, p] of f.stars) if (p) { const R = [7, 8, 10, 12, 15][k] * q * (0.5 + p / 512), cx = (x + .5) * q, cy = (y + .5) * q, g = sc.createRadialGradient(cx, cy, 0, cx, cy, R); g.addColorStop(0, STAR[k]); g.addColorStop(.16, STAR[k]); g.addColorStop(.3, STAR[k] + '55'); g.addColorStop(1, STAR[k] + '00'); sc.globalAlpha = p / 256 * .9; sc.fillStyle = g; sc.beginPath(); sc.arc(cx, cy, R, 0, 7); sc.fill(); }
+  sc.globalAlpha = 1; sc.globalCompositeOperation = 'source-over';
+  const fx = f.focus % 160, fy = (f.focus / 160) | 0; sc.strokeStyle = '#0a1f1b'; sc.lineWidth = 5; sc.strokeRect((fx - 2) * q - 2, (fy - 2) * q - 2, 5 * q + 4, 5 * q + 4); sc.strokeStyle = '#fffae8'; sc.lineWidth = 2; sc.strokeRect((fx - 2) * q - 2, (fy - 2) * q - 2, 5 * q + 4, 5 * q + 4);
+  glass(lc, lens, f.lens, f.lk, f.lb, 5);
+}
+function glass(c, el, s, kind, bright, K) {
+  const [w] = fit(el, c), q = w / K, d = q / 4; c.clearRect(0, 0, w, w); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 ' + Math.round(d * 1.02) + 'px ui-monospace,Menlo,Consolas,monospace';
+  for (let z = 0; z < K * K; z++) { const x = (z % K) * q, y = ((z / K) | 0) * q; for (let i = 0; i < 16; i++) { const v = s[z * 16 + i], b = bright ? .4 + .6 * bright[z] / 63 : 1; c.globalAlpha = (kind[z] === 1 ? 1 : kind[z] === 2 ? .75 : .36) * b; c.fillStyle = kind[z] === 2 ? '#9fc4cf' : INK[v]; c.fillRect(x + (i % 4) * d + .5, y + ((i / 4) | 0) * d + .5, d - .7, d - .7); if (d > 5 && v && v < 11) { c.globalAlpha = .8; c.fillStyle = kind[z] === 1 || kind[z] === 2 ? '#0c2822' : '#cfe3d6'; c.fillText(SIGN[v], x + (i % 4 + .5) * d, y + (((i / 4) | 0) + .55) * d); } } }
+  c.globalAlpha = 1; c.strokeStyle = '#0a1f1b'; c.lineWidth = 1.5; for (let i = 1; i < K; i++) { c.beginPath(); c.moveTo(i * q, 0); c.lineTo(i * q, w); c.moveTo(0, i * q); c.lineTo(w, i * q); c.stroke(); }
+}
+const str = s => Array.from(s, v => SIGN[v]).join('');
+const chart = $('chart'), hc = chart.getContext('2d');
+function drawChart() {
+  const [w, h] = fit(chart, hc), X = t => 10 + (w - 20) * t / 10000, base = h - 20, top = 8; hc.clearRect(0, 0, w, h);
+  const area = (get, col, line) => { if (series.length < 2) return; hc.beginPath(); hc.moveTo(X(0), base); for (const s of series) hc.lineTo(X(s.now), base - (base - top) * get(s)); hc.lineTo(X(series[series.length - 1].now), base); hc.closePath(); hc.fillStyle = col; hc.fill(); if (line) { hc.beginPath(); series.forEach((s, i) => hc[i ? 'lineTo' : 'moveTo'](X(s.now), base - (base - top) * get(s))); hc.strokeStyle = line; hc.lineWidth = 2; hc.stroke(); } };
+  hc.fillStyle = '#123a31'; hc.fillRect(X(0), top, w - 20, base - top);
+  area(s => Math.min(1, s.light / (48 * laws.light || 1)), '#f7d77433', '#f7d774'); area(s => s.ice, '#9fc4cf88', '#9fc4cf'); area(s => s.live, '#93d873aa', '#93d873');
+}
+function panel() {
+  const p = f.live * 100, lit = f.stars.filter(s => s[3]).length;
+  $('clock').innerHTML = 'Lượt ' + vn(f.now) + '<small>' + (!laws.light ? 'không có ánh sao' : f.now >= 8600 || (f.now > 200 && !lit) ? 'mọi ngôi sao đã tắt' : lit + ' ngôi sao đang sáng') + '</small>';
+  $('n1').textContent = p >= 10 ? vn(p) + '%' : p > 0 ? vn(p, 1) + '%' : '0%'; $('n2').textContent = vn(f.copies); $('n3').textContent = marks.root ? vn(marks.gen || 0) : '0'; $('n4').textContent = vn(marks.fail || 0);
+  $('play').textContent = f.playing ? 'Dừng' : f.end >= 10000 ? 'Chạy lại' : 'Chạy'; if (document.activeElement !== seek || f.playing) seek.value = f.now; seek.setAttribute('aria-valuetext', 'lượt ' + f.now);
+  drawChart(); say(); tell();
+}
+let said = '';
+function say() {
+  const r = marks.root, live = f.live, end = f.now >= 10000, dark = f.now >= 8600; let a, b;
+  if (laws.light === 0) [a, b] = ['Không có ánh sao thì không hạt nào làm được việc gì.', 'Phóng xạ vẫn đổi hạt này thành hạt khác, nhưng không có năng lượng để chép.'];
+  else if (r && f.now >= r.t) {
+    if (f.now < r.at + 150 && live < .2) [a, b] = ['Một chuỗi vừa tự chép được chính nó.', 'Nó hiện ra ở lượt ' + vn(r.t) + '. Khung vuông trên hình đánh dấu chỗ đó, phóng to ở kính lúp.'];
+    else if (dark && live > .01) [a, b] = ['Sao đã tắt hết, và các bản sao ngừng lại.', 'Không còn năng lượng để chép. Phóng xạ đang gặm dần từng chuỗi về lại hỗn độn.'];
+    else if (dark) [a, b] = [end ? 'Hết. Vũ trụ này lại giống hệt đống hỗn độn lúc đầu.' : 'Không còn dòng giống nào.', 'Từ đây chạy thêm bao lâu cũng vậy, vì không còn nguồn năng lượng nào để dựng lại trật tự.'];
+    else if (live < .005 && f.now > r.at + 300) [a, b] = ['Nó đã nảy mầm rồi tuyệt chủng.', 'Dòng giống sinh ở lượt ' + vn(r.t) + ' không qua được. Nếu còn sao sáng thì vẫn có thể có mầm khác.'];
+    else [a, b] = [live > .85 ? 'Con cháu của một chuỗi duy nhất phủ gần khắp vũ trụ.' : live > .5 ? 'Con cháu của một chuỗi duy nhất phủ hơn nửa vũ trụ.' : live > .1 ? 'Dòng giống bám quanh những ngôi sao.' : 'Dòng giống đang sống ở một góc nhỏ.', roles() || 'Vùng màu tươi là bản sao, vùng xám là hạt ngẫu nhiên.'];
+    if (f.ice > .25 && !dark) [a, b] = [f.ice > live ? 'Tinh thể đang lấn át sự sống.' : 'Tinh thể đang mọc lên giữa dòng giống sống.', 'Những mảng nhạt màu là chuỗi chỉ gồm một loại hạt lặp lại. Phóng xạ quá ít nên không có gì phá chúng ra.'];
+  } else if (f.ice > .12) [a, b] = ['Trật tự đang lan ra, nhưng không phải sự sống.', 'Những mảng nhạt màu là tinh thể: cả chuỗi chỉ gồm một loại hạt lặp lại, không tự chép được.'];
+  else if (end || dark) [a, b] = ['Hết sao mà chưa có gì nảy mầm.', 'Đã có ' + vn(marks.fail || 0) + ' mầm hụt: chuỗi được chép vài lần rồi mất. Thử một vũ trụ khác cùng luật xem.'];
+  else if (f.now < 60) [a, b] = ['Lúc đầu chỉ có hạt ngẫu nhiên.', '409.600 hạt thuộc 16 loại, rải đều và không có thứ tự gì.'];
+  else [a, b] = ['Vẫn đang hỗn độn.', marks.fail ? 'Đã có ' + vn(marks.fail) + ' mầm hụt: chuỗi được chép vài lần rồi mất.' : 'Các ô được sao chiếu sáng đang ghép đôi và chạy thử lẫn nhau.'];
+  if (f.touched) b += ' Bạn đã gieo mầm vào vũ trụ này, nên nó không còn tự nhiên nữa.';
+  const t = a + '|' + b; if (t !== said) { said = t; $('say').innerHTML = a + '<small></small>'; $('say').lastChild.textContent = b; }
+}
+function roles() { const r = f.roles; if (!r) return ''; const n = r[0] + r[1] + r[2]; if (n < 60) return ''; return 'Lấy mẫu trong dòng giống: ' + vn(r[0] * 100 / n) + '% tự chép ra chính mình, ' + vn(r[1] * 100 / n) + '% chép ra bản soi gương, ' + vn(r[2] * 100 / n) + '% là bản lỗi không chép được.'; }
+function tell() { const s = f.lens.slice(12 * 16, 13 * 16), k = f.lk[12]; $('cell').textContent = str(s); $('what').textContent = k === 1 ? (f.gen ? 'Bản sao đời thứ ' + vn(f.gen) + '.' : 'Thuộc một dòng giống.') : k === 2 ? 'Tinh thể, chỉ một hai loại hạt.' : 'Hạt ngẫu nhiên, chưa là bản sao của ai.'; $('back').hidden = f.auto; }
+
+const seek = $('seek');
+seek.oninput = () => send({ do: 'seek', now: +seek.value });
+$('play').onclick = () => { if (f && f.end >= 10000 && !f.playing) { on = true; start(); } else { on = !on; send({ do: 'play', on }); } };
+$('fast').onclick = () => { rate = rate === 100 ? 1000 : 100; $('fast').setAttribute('aria-pressed', rate > 100); send({ do: 'rate', rate }); if (!on && f && f.end < 10000) { on = true; send({ do: 'play', on }); } };
+$('zero').onclick = () => { on = true; start(); };
+$('other').onclick = () => { laws.seed = 1 + Math.floor(Math.random() * 999999); on = true; start(); };
+$('sow').onclick = () => { sowing = !sowing; $('sow').setAttribute('aria-pressed', sowing); $('sow').textContent = sowing ? 'Chạm vào hình' : 'Gieo mầm'; };
+sky.onclick = e => { const b = sky.getBoundingClientRect(), x = Math.max(0, Math.min(159, Math.floor((e.clientX - b.left) / b.width * 160))), y = Math.max(0, Math.min(159, Math.floor((e.clientY - b.top) / b.height * 160))); if (sowing) { send({ do: 'sow', x, y }); $('sow').click(); if (!on && f.end < 10000) { on = true; send({ do: 'play', on }); } } else send({ do: 'focus', cell: y * 160 + x }); };
+$('back').onclick = () => send({ do: 'focus', cell: -1 });
+new ResizeObserver(() => { if (f) { draw(); drawChart(); } }).observe($('view'));
+
+/* ---- luật ---- */
+const DIAL = [['light', 'Ánh sao', [[0, 'tắt'], [.1, '1/10'], [.25, '1/4'], [.5, '1/2'], [1, 'thường'], [2, 'gấp đôi']]], ['rad', 'Phóng xạ', [[0, 'không có'], [.0001, '1/10'], [.001, 'thường'], [.003, '3 lần'], [.01, '10 lần'], [.03, '30 lần']]], ['R', 'Mỗi ô gặp được ai', [[1, '8 ô sát bên'], [2, '24 ô gần'], [0, 'bất kỳ ô nào']]], ['flat', 'Lúc khởi đầu', [[0, 'hỗn độn'], [1, 'đồng đều']]]];
+$('dials').innerHTML = DIAL.map(([k, t, o]) => `<div class="dial"><h3 id="d-${k}">${t}</h3><div class="seg" role="group" aria-labelledby="d-${k}">${o.map(([v, s]) => `<button data-k="${k}" data-v="${v}">${s}</button>`).join('')}</div></div>`).join('');
+$('atoms').innerHTML = ATOM.map(([a, b], i) => { const act = i > 0 && i < 11, body = `<i style="background:${i ? INK[i] : '#8fb0a0'}">${i === 11 ? '·' : SIGN[i]}</i><span><b>${a}</b><small>${b}</small></span>`; return `<li>${act ? `<button data-op="${i}">${body}</button>` : `<div>${body}</div>`}</li>`; }).join('');
+$('dials').onclick = e => { const b = e.target.closest('button'); if (b) { laws[b.dataset.k] = +b.dataset.v; on = true; start(); } };
+$('atoms').onclick = e => { const b = e.target.closest('button'); if (b) { laws.ban ^= 1 << b.dataset.op; on = true; start(); } };
+$('seed').onchange = () => { const v = $('seed').value.replace(/\D/g, '').slice(0, 9); laws.seed = +v || 1; on = true; start(); };
+$('reset').onclick = () => { laws = { ...HOME, seed: laws.seed }; on = true; start(); };
+$('watch').onclick = () => { on = true; send({ do: 'play', on }); $('stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
+function load(l) { laws = { ...HOME, ...l }; on = true; start(); $('stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }
+function sync() {
+  for (const b of $('dials').querySelectorAll('button')) b.setAttribute('aria-pressed', laws[b.dataset.k] === +b.dataset.v);
+  for (const b of $('atoms').querySelectorAll('button')) b.setAttribute('aria-pressed', !(laws.ban >> b.dataset.op & 1));
+  $('seed').value = laws.seed; const std = ['light', 'rad', 'R', 'ban', 'flat'].every(k => laws[k] === HOME[k]) && !laws.sow;
+  $('which').textContent = 'Hạt giống ' + laws.seed + (std ? ', luật thường' : ', luật đã đổi'); $('reset').disabled = std; $('reset').style.opacity = std ? .45 : 1;
+  for (const b of $('many').children) b.firstChild.toggleAttribute('aria-current', std && +b.firstChild.dataset.s === laws.seed);
+}
+
+/* ---- chạy thêm 12 vũ trụ ---- */
+$('try').onclick = () => {
+  if (crew) { crew.forEach(w => w.terminate()); crew = null; $('try').textContent = 'Chạy 12 vũ trụ với luật này'; $('tryNote').textContent = 'Đã dừng.'; return; }
+  const l = { ...laws }, first = 1000 + Math.floor(Math.random() * 900000), box = $('tries'); let next = 0, done = 0, yes = 0; box.innerHTML = Array.from({ length: 12 }, (_, i) => `<button data-s="${first + i}" aria-label="Vũ trụ ${first + i}"></button>`).join('');
+  box.onclick = e => { const b = e.target.closest('button'); if (b) load({ ...l, seed: +b.dataset.s }); };
+  const give = w => { if (next < 12) { w.postMessage({ do: 'trial', id: next, laws: { ...l, seed: first + next } }); next++; } else w.terminate(); };
+  const got = (m, w) => { const b = box.children[m.id]; if (m.t === 'part') b.style.setProperty('--h', m.p * 100 + '%'); if (m.t === 'done') { b.className = m.root ? 'yes' : 'no'; b.setAttribute('aria-label', 'Vũ trụ ' + b.dataset.s + (m.root ? ': nảy mầm' : ': không')); done++; yes += m.root ? 1 : 0; $('tryNote').textContent = done < 12 ? `Xong ${done} trên 12, ${yes} nảy mầm.` : `${yes} trên 12 nảy mầm. Bấm vào một ô để xem vũ trụ đó.`; if (done === 12) { crew = null; $('try').textContent = 'Chạy 12 vũ trụ khác'; } give(w); } };
+  crew = alone ? [] : Array.from({ length: Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) }, () => hire(got)).filter(Boolean);
+  if (!crew.length) { crew = null; $('tryNote').textContent = 'Trình duyệt này không cho chạy nền, nên chưa thử hàng loạt được.'; return; }
+  $('try').textContent = 'Dừng lại'; $('tryNote').textContent = 'Đang chạy. Có thể mất vài phút, bạn cứ xem tiếp phần khác.'; crew.forEach(give);
+};
+
+/* ---- 200 vũ trụ đã chạy ---- */
+$('many').innerHTML = BASE.map(([s, r, p]) => `<li><button data-s="${s}" style="--h:${r ? Math.max(8, p) : 0}%" aria-label="Vũ trụ ${s}: ${r ? 'nảy mầm ở lượt ' + r + ', có lúc phủ ' + p + '%' : 'không nảy mầm'}"></button></li>`).join('');
+$('many').onclick = $('picks').onclick = e => { const b = e.target.closest('button'); if (b) load({ seed: +b.dataset.s }); };
+
+/* ---- thử từng biến ---- */
+const ref = BASE.filter(b => b[1]).length / BASE.length * 100;
+const group = ([g, rows]) => `<h3>${g}</h3>` + rows.map(([t, k, n, l, also]) => `<div class="v${l ? '' : ' x'}"><span>${t}</span><b>${k}/${n}</b>${l ? `<button data-l='${JSON.stringify(l)}' aria-label="Xem thử: ${t.replace(/<[^>]*>/g, '')}">Xem</button>` : ''}<div class="bar" aria-hidden="true"><i style="width:${k / n * 100}%"></i><u style="left:${ref}%"></u></div>${also ? `<span class="also">${also}</span>` : ''}</div>`).join('');
+$('vars').innerHTML = `<div>${VARS.slice(0, 4).map(group).join('')}</div><div>${VARS.slice(4).map(group).join('')}</div>`;
+$('vars').onclick = $('kinds').onclick = e => { const b = e.target.closest('button'); if (b) load(JSON.parse(b.dataset.l)); };
+
+/* ---- các thể ---- */
+for (const c of document.querySelectorAll('#kinds canvas')) { const s = c.dataset.s.split(' '), k = c.dataset.k.split('').map(Number), n = Math.sqrt(k.length), all = new Uint8Array(k.length * 16); k.forEach((_, z) => { const q = s[z % s.length]; for (let i = 0; i < 16; i++) all[z * 16 + i] = q === '?' ? Math.floor(16 * ((Math.sin(z * 91.7 + i * 47.3) * 9973 % 1 + 1) % 1)) : Math.max(0, SIGN.indexOf(q[i] === '-' ? '−' : q[i] === '_' ? '·' : q[i])); }); const x = c.getContext('2d'), go = () => glass(x, c, all, k, null, n); go(); new ResizeObserver(go).observe(c); }
+
+/* ---- xem chậm một lần sao chép ---- */
+{
+  const HOST = '[{.>]>.{[<_<>><>', code = c => c === '_' ? 11 : c === '-' ? 5 : SIGN.indexOf(c); let t, ip, a, b, n, note, clock = 0;
+  const DO = ['Số không: nằm yên.', 'Đầu A lùi một chỗ.', 'Đầu A tiến một chỗ.', 'Đầu B lùi một chỗ.', 'Đầu B tiến một chỗ.', 'Hạt dưới đầu A giảm một bậc.', 'Hạt dưới đầu A tăng một bậc.', 'Chép hạt ở đầu A sang chỗ đầu B.', 'Chép hạt ở đầu B sang chỗ đầu A.'];
+  const reset = () => { t = [...HOST].map(code).concat([12, 4, 0, 5, 14, 10, 1, 13, 6, 15, 2, 8, 11, 9, 5, 3]); ip = a = b = n = 0; note = 'Bên trái là một chuỗi biết tự chép, bên phải là hàng xóm toàn hạt ngẫu nhiên. Hai đầu A và B cùng đứng ở ô đầu tiên.'; show(); };
+  const show = () => { $('tape').innerHTML = t.map((v, i) => `<span class="${i === ip ? 'ip' : ''}" ${a === i || b === i ? `data-h="${(a === i ? 'A' : '') + (b === i ? 'B' : '')}"` : ''} style="background:${v ? INK[v] : '#8fb0a0'};${i > 15 && n === 0 ? 'opacity:.55' : ''}">${SIGN[v]}</span>`).join(''); $('slowSay').textContent = note; $('slowN').textContent = 'Bước ' + n; };
+  const step = () => {
+    if (ip > 31) return false; const c = t[ip]; n++;
+    if (c === 1) a = (a + 31) % 32; if (c === 2) a = (a + 1) % 32; if (c === 3) b = (b + 31) % 32; if (c === 4) b = (b + 1) % 32; if (c === 5) t[a] = (t[a] + 15) % 16; if (c === 6) t[a] = (t[a] + 1) % 16; if (c === 7) t[b] = t[a]; if (c === 8) t[a] = t[b]; note = DO[c] || 'Hạt trơ, bỏ qua.';
+    if (c === 9) { note = 'Mở vòng: hạt dưới đầu A khác số không nên đi tiếp vào vòng.'; if (!t[a]) { let d = 1, j = ip + 1; for (; j < 32; j++) { if (t[j] === 9) d++; else if (t[j] === 10 && !--d) break; } ip = j; note = 'Mở vòng: gặp số không nên nhảy ra.'; } }
+    if (c === 10) { note = 'Đóng vòng: hạt dưới đầu A là số không nên đi tiếp.'; if (t[a]) { let d = 1, j = ip - 1; for (; j >= 0; j--) { if (t[j] === 10) d++; else if (t[j] === 9 && !--d) break; } if (j < 0) { ip = 99; note = 'Không tìm thấy chỗ mở vòng, băng dừng.'; } else { ip = j; note = 'Đóng vòng: quay lại chép hạt kế tiếp.'; } } }
+    ip++; const m = t.slice(16).every((v, i) => v === code(HOST[15 - i])); if (m) { note = 'Xong sau ' + n + ' bước: nửa bên phải giờ là bản soi gương của nửa bên trái. Bản soi gương này cũng có một vòng chép ở đầu chuỗi, nên lần sau nó chép ngược lại thành đúng chuỗi ban đầu.'; stop(); }
+    show(); return !m;
+  };
+  const stop = () => { clearInterval(clock); clock = 0; $('slowPlay').textContent = 'Chạy'; };
+  $('slowStep').onclick = () => { stop(); step(); }; $('slowZero').onclick = () => { stop(); reset(); };
+  $('slowPlay').onclick = () => { if (clock) return stop(); if (n > 60) reset(); $('slowPlay').textContent = 'Dừng'; clock = setInterval(() => { if (!step()) stop(); }, 170); };
+  reset();
+}
+
+const hot = self.claude && self.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ laws }));
+const boot = d => { if (d && d.laws) laws = { ...HOME, ...d.laws }; start(); };
+hot && hot.ready ? hot.ready(boot) : boot((hot && hot.data) || {});
+}</script>
+</body>
+</html>

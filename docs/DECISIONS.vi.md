@@ -1,0 +1,34 @@
+# Các quyết định
+
+Tệp này đứng trên mọi tài liệu khác khi có chỗ khác nhau. Mỗi quyết định mới thêm một dòng, có ngày. Chỉ chủ dự án quyết.
+
+## Đã chốt (27/12/2026)
+
+| Việc | Quyết định |
+| --- | --- |
+| Tên | Testable Universe, tên Việt là Giả thuyết vũ trụ bằng mô hình |
+| Kế hoạch | Đồng ý toàn bộ, mục 1 tới 13 trong PLAN.vi.md |
+| Điều kiện sai | Mỗi giả thuyết ghi trước con số nào sẽ chứng tỏ nó sai |
+| Vote | Chỉ xếp thứ tự việc, không đổi kết luận |
+| Liên kết | Giả thuyết dẫn lời, phát triển hay sửa sai nhau thì nối với nhau trong hệ thống |
+| Duyệt bài | Gửi vào hàng chờ, AI sàng lọc lỗi và gian lận, quản trị viên xem và duyệt, rồi mới công khai |
+| Ngôn ngữ | Tiếng Anh là chính. Cộng đồng đóng góp ngôn ngữ khác qua API hoặc GitHub, theo cùng một bộ quy tắc |
+| Bài của chủ dự án | AI viết cả tiếng Việt và tiếng Anh |
+| Người mới | Có trang danh mục để biết bắt đầu từ đâu và xem được giả thuyết nào |
+| Chi phí | Dùng các gói miễn phí. Tên miền mua theo tên đã chốt. AI sàng lọc dùng API endpoint có sẵn của chủ dự án |
+| Nơi đặt trang | GitHub Pages với tên miền riêng |
+| Cách làm | Làm trên máy local trước, rồi mới đẩy lên GitHub hoặc máy chủ |
+| Kho mã | Công khai trên GitHub từ 27/12/2026, sớm hơn thứ tự giai đoạn trong CLAUDE.md |
+
+## Đang chờ chủ dự án
+
+| Việc | Đề xuất | Cần trước khi |
+| --- | --- | --- |
+| Mua tên miền nào | testableuniverse.org nếu còn trống. Chưa ai kiểm | Mở công khai |
+| API endpoint nói theo định dạng nào, dùng mô hình AI nào | Dạng chat phổ biến, xem hàm `ask()` trong tools/screen.py | Bật AI sàng lọc |
+| N100 đang ra internet bằng cách nào | Hỏi khi tới giai đoạn 2 | Mở cổng nhận bài |
+| Tên hiển thị thay cho `@owner` | Tên tài khoản GitHub cá nhân | Đẩy lên GitHub lần đầu |
+
+## Đề xuất của AI, chưa ai bàn riêng
+
+Các ngưỡng số trong RULES.md, phần I: một bài mỗi người mới, bốn bài mỗi tháng, tám bài chờ. Số trong SCREENING.md: ba lần gửi mỗi giờ, xoá bài bị từ chối sau 90 ngày. Đổi lúc nào cũng được.

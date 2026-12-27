@@ -1,0 +1,48 @@
+# The website
+
+Static, built from this repository, English first, every page also at `/vi/`. Astro Starlight is the planned tool: it handles several languages and shows English with a notice where a translation is missing. Nothing on the site is typed by hand twice: labels come from `tools/check.py`, buttons from `i18n/`, topics from `catalogue/`.
+
+## Pages
+
+| Address | For | Holds |
+| --- | --- | --- |
+| `/en/` | A first visit | One sentence on what this is, the three doors from `catalogue.yml`, then the latest verdicts, refuted ones included |
+| `/en/hypotheses/` | Browsing | The catalogue below |
+| `/en/h/H-0001/` | One hypothesis | One sentence, two labels, the model, number and wrong-condition, every run, links to and from it, discussion |
+| `/en/tests/` | Someone with half an hour | Tests waiting for a run, shortest first, with the command to copy |
+| `/en/submit/` | Someone with an idea | The form, what happens next, how many are waiting |
+| `/en/rules/` | Contributors | RULES.md |
+| `/en/translate/` | Translators | State of each language, both routes |
+
+## The catalogue
+
+- Grouped by the six topics, in the order of `catalogue.yml`. An empty topic shows "Nothing here yet" and a link to send an idea.
+- A card shows: title, one sentence, data verdict per test, model label, level, languages.
+- Filters: topic, result, level, language. The choice is kept in the address so that it can be shared.
+- Default order: tests waiting for a run first. Never by votes alone, never by "most promising".
+- Refuted cards look as solid as the others. No red cross, no grey-out.
+
+## Models
+
+- The visitor presses a button before a model runs, and there is always a stop button.
+- `<iframe sandbox="allow-scripts">`, no `allow-same-origin`, no network, at most 2 MB.
+- Served from another domain than the site: a second repository on `github.io`. Set the custom domain on the site's own repository and not on the organisation's `<name>.github.io` repository, because every other repository would inherit it.
+- Under every model: the `model.caption` line and both labels, inside the picture's frame, so that a screenshot carries them.
+
+## Hosting
+
+| Part | Where | Needed when |
+| --- | --- | --- |
+| Site and read-only API | GitHub Pages with the project's own domain (public repository) | Phase 2 |
+| Private preview | The owner's computer | Phases 0 and 1 |
+| Intake service and AI screening | N100 in its own container, or a free Cloudflare Worker | Phase 2 |
+| VPS | Not planned. Only if the N100 is off too often | |
+
+Use `www.` as the main address, let the bare domain redirect to it, and verify the domain in GitHub's settings before pointing it, so that nobody else can claim it.
+
+## Done when
+
+- A stranger finds a hypothesis that interests them within one minute, on a phone.
+- Every page exists at `/en/` and `/vi/`, with a notice where a translation is missing.
+- Changing a number in `hypothesis.yml` changes it on every page after one build.
+- The site works with the intake service switched off.

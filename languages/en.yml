@@ -1,0 +1,5 @@
+code: en
+name: English
+direction: ltr
+role: source            # the text that is judged
+keeper: "@owner"

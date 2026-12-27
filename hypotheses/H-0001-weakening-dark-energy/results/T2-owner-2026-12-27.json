@@ -1,0 +1,17 @@
+{
+  "test": "T2",
+  "version": "1.0.0",
+  "runner": {
+    "human": "@owner",
+    "ai": "Claude"
+  },
+  "independent_of_author": false,
+  "rewritten": false,
+  "code": "python tests/t1_t2.py T2",
+  "machine": "python 3.13.18, Linux x86_64",
+  "ran_on": "2026-12-27",
+  "sanity": 0.3008,
+  "value": 33.4103,
+  "gain_over_baseline": -32.896,
+  "best_x": 0.0586
+}

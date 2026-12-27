@@ -1,0 +1,49 @@
+id: H-0001
+version: 1.0.0
+rules: 1.1.0
+stage: registered            # draft | registered | closed
+registered_on: 2026-12-27
+lock: "1.0.0:c59b92a06b66"
+title: Dark energy weakens by a fixed share each time the universe doubles in size
+topic: dark-energy           # an id from catalogue/catalogue.yml
+level: intermediate          # an id from catalogue/catalogue.yml
+author: {human: "@owner", ai: "Claude, wrote text and code"}
+written_in: vi               # language the author first wrote in
+claim:
+  formula: "rho(a) = rho_0 * (1 + x * log2(a))"
+  value: {x: -0.5}
+  consequence: "Expansion stops about 60 Gyr after the Big Bang, collapse at about 120 Gyr"
+baseline: {name: "constant dark energy (LCDM)", value: {x: 0}}
+prior_work: ["arXiv:2503.14738"]
+links: []                    # - {type: extends, to: H-0000@1.0.0, part: claim}
+tests:
+  - id: T1
+    run: "node tests/t1.js"
+    rewrites: ["python tests/t1_t2.py T1"]
+    applies_to: {x: -0.5}
+    bridge: "Flat space, ordinary matter and light behave as in the standard model"
+    data: {name: "DESI DR2 BAO, Table IV, 13 numbers", ref: "arXiv:2503.14738", licence: CC-BY-4.0}
+    data_known_before: known # unseen | partly | known
+    fitted: {omega_m: [0.1, 0.6], H0_rd: free}
+    fixed: {omega_r: 9.1e-5}
+    sanity: {quantity: omega_m at x=0, published: 0.2975, error: 0.0086}
+    statistic: "dchi2 = chi2(claim) - chi2(best x)"
+    refuted_if: ">= 9"
+    compatible_if: "< 4"     # anything between is undecided
+    tolerance: 0.05
+    not_covered: "supernovae, early universe"
+  - id: T2
+    run: "python tests/t1_t2.py T2"
+    applies_to: {x: -0.5}
+    bridge: "Same as T1, and early-universe physics is standard"
+    data: {name: "T1 data + CMB angle and densities", ref: "arXiv:2503.14738 App. A, via arXiv:2602.09705", licence: CC-BY-4.0}
+    data_known_before: known
+    fitted: {omega_b: free, omega_bc: free, h: free}
+    fixed: {neutrino_mass_eV: 0.06}
+    sanity: {quantity: omega_m at x=0, published: 0.3027, error: 0.0036}
+    statistic: "dchi2 = chi2(claim) - chi2(best x)"
+    refuted_if: ">= 9"
+    compatible_if: "< 4"
+    tolerance: 0.5
+    approximations: ["recombination redshift from a fitting formula, calibrated once"]
+    not_covered: "supernovae"

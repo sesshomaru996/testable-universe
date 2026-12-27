@@ -1,0 +1,45 @@
+# Rerun test T1 on Windows
+
+This takes a computer with Windows 10 or 11, an internet connection and about 30 minutes or less. You need no account.
+
+1. **Python.** Get it from <https://www.python.org/downloads/> and run the installer. Say yes to what it offers.
+2. **Node.js.** Get the LTS installer for Windows from <https://nodejs.org/en/download> and keep the default choices.
+3. **The files.** Right-click the zip file you were sent, choose *Extract All*, and open the new folder. You should see `tools` and `hypotheses` in it.
+4. **PowerShell.** Click the address bar of that folder, type `powershell` and press Enter.
+5. Run these two commands, one at a time. If Python asks to install a runtime, answer yes.
+
+```powershell
+py -m pip install pyyaml
+```
+
+```powershell
+py tools/run.py H-0001 T1
+```
+
+It worked if the last line says `agrees with the recorded runs`. The `value` should be within 0.05 of 2.3253.
+
+Please send back a picture of the window and how many minutes it took. If you got stuck, say at which step and copy the error. That is just as useful.
+
+---
+
+# Chạy lại phép thử T1 trên Windows
+
+Bạn cần một máy Windows 10 hoặc 11, có mạng, và khoảng 30 phút trở xuống. Không cần tài khoản nào.
+
+1. **Python.** Tải ở <https://www.python.org/downloads/> rồi chạy tệp cài. Nó hỏi gì thì đồng ý.
+2. **Node.js.** Tải bản cài LTS cho Windows ở <https://nodejs.org/en/download>, giữ các lựa chọn mặc định.
+3. **Tệp của dự án.** Bấm chuột phải vào tệp zip bạn được gửi, chọn *Extract All*, rồi mở thư mục mới. Trong đó phải thấy `tools` và `hypotheses`.
+4. **PowerShell.** Bấm vào thanh địa chỉ của thư mục đó, gõ `powershell` rồi Enter.
+5. Chạy hai lệnh dưới đây, từng lệnh một. Python hỏi có cài bản chạy không thì đồng ý.
+
+```powershell
+py -m pip install pyyaml
+```
+
+```powershell
+py tools/run.py H-0001 T1
+```
+
+Được là khi dòng cuối ghi `agrees with the recorded runs`. Số ở `value` phải lệch không quá 0,05 so với 2,3253.
+
+Xong thì gửi lại ảnh chụp cửa sổ và số phút bạn đã mất. Nếu bị kẹt, hãy nói kẹt ở bước nào và chép lại lỗi. Thông tin đó cũng có ích như vậy.

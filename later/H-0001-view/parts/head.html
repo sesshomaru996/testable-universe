@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vũ trụ tới vô tận</title>
+<meta name="claude:search" content="Mô phỏng tương tác bằng tiếng Việt: một vũ trụ nhỏ làm từ mạng liên kết tự hình thành, chạy qua hôm nay rồi tới tương lai rất xa, sau khi lỗ đen cuối cùng bay hơi. Người xem kéo trục thời gian, đổi bảy luật và hạt giống, xem vũ trụ nguội lạnh, co sập, bị xé toạc hoặc nảy lại, rồi so các kết thúc cạnh nhau. Nền đỏ sẫm, chấm sao nhiều màu. Còn gọi: mô phỏng số phận vũ trụ, heat death, big crunch, big rip, universe sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--field:#2a0b14;--fi:#ffe9e0;--fs:#e0b3ac;--ice:#a8e6f7;
+--bg:light-dark(#ffffff,#170609);--ink:light-dark(#2a0b14,#fbe6df);--soft:light-dark(#6d4850,#cfa6a3);--line:light-dark(#e7cfcd,#4b2029);
+--rose:light-dark(#f9dcd5,#3a111c);--card:light-dark(#fff3ef,#4d1a27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;font-stretch:120%;letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.6vw,36px);line-height:1.12;font-weight:750;font-stretch:115%;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;font-weight:700}
+sup{font-size:.62em;line-height:0;vertical-align:.62em}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:0 14px;font-weight:650;cursor:pointer;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+#stage{background:var(--field);color:var(--fi);padding-block:18px 28px}
+#stage header p{max-width:80ch;margin-top:6px;color:var(--fs)}
+.view{position:relative;margin:12px calc(-1*max(5vw,16px)) 0}
+#sky{display:block;width:100%;aspect-ratio:1;touch-action:manipulation}
+#clock{position:absolute;left:max(5vw,16px);top:10px;pointer-events:none;font-variant-numeric:tabular-nums;line-height:1.05;font-weight:800;font-stretch:115%;font-size:clamp(27px,7.6vw,38px);text-shadow:0 0 12px var(--halo,#1a060b),0 0 4px var(--halo,#1a060b)}
+#clock small{display:block;font-size:14px;font-weight:600;font-stretch:100%;line-height:1.35;margin-top:4px}
+.view.hot #clock{color:#2a0b14;--halo:#ffd9ae}
+#nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 10px;margin-top:8px;font-size:13px;line-height:1.25;color:var(--fs);font-variant-numeric:tabular-nums}
+#nums b{display:block;font-size:17px;color:var(--fi);font-weight:700;white-space:nowrap}
+#time{position:relative;margin-top:12px}
+#chart{display:block;width:100%;height:88px}
+#seek{position:absolute;left:0;top:0;width:100%;height:88px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:pan-y}
+#seek::-webkit-slider-runnable-track{height:88px;background:none}#seek::-moz-range-track{height:88px;background:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:88px;border:0;background:radial-gradient(circle at 50% 78px,var(--ice) 0 8px,transparent 8.6px),linear-gradient(90deg,transparent 9px,var(--ice) 9px 11px,transparent 11px)}
+#seek::-moz-range-thumb{width:20px;height:88px;border:0;border-radius:0;background:radial-gradient(circle at 50% 78px,var(--ice) 0 8px,transparent 8.6px),linear-gradient(90deg,transparent 9px,var(--ice) 9px 11px,transparent 11px)}
+#seek:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:4px}
+#eras{display:grid;gap:3px;padding-inline:10px}
+#eras button{min-height:44px;padding:5px 0 0;border-radius:0;border-top:3px solid rgb(255 233 224/.28);font-size:13px;line-height:1.15;font-weight:600;color:var(--fs);display:flex;justify-content:center;align-items:flex-start;text-align:center}
+#eras button[aria-current]{border-color:var(--ice);color:var(--fi)}
+#say{min-height:126px;margin-top:14px;font-size:17px;line-height:1.42;font-weight:600}
+#say small{display:block;font-size:15px;font-weight:450;margin-top:4px;color:var(--fs)}
+#say small b{color:var(--fi);font-weight:650}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#stage .row button{border:2px solid var(--fs);flex:1 1 auto;padding:0 9px}#eras+.row{margin-top:2px}
+#stage .row #play{background:var(--fi);color:var(--field);border-color:var(--fi);min-width:104px}
+#stage button[aria-pressed=true]{background:var(--fi);color:var(--field);border-color:var(--fi)}
+#stage h3{margin-top:18px;font-size:16px}
+#stage #preset{gap:6px;margin-top:8px}#stage #preset button{padding:0 7px;font-size:15px}
+.back{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin-top:14px;font-size:15px;color:var(--fs)}
+.back b{color:var(--fi);display:block;font-size:16px}
+
+#laws{background:var(--rose)}
+#laws ol{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#laws li{background:var(--card);border-radius:14px;padding:16px}
+#laws li p{font-size:15px;color:var(--soft);margin-top:4px;max-width:66ch}
+#laws .sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:start}
+code{font:600 15px/1.5 ui-monospace,Menlo,Consolas,"Roboto Mono",monospace;overflow-wrap:anywhere;display:block;margin-top:8px;color:var(--ink)}
+[role=switch]{width:60px;min-height:44px;padding:0;position:relative}
+[role=switch]::before{content:"";position:absolute;inset:8px 4px;border-radius:14px;border:2px solid currentColor}
+[role=switch]::after{content:"";position:absolute;top:14px;left:10px;width:16px;height:16px;border-radius:50%;background:currentColor}
+[role=switch][aria-checked=true]::before{background:currentColor}[role=switch][aria-checked=true]::after{left:34px;background:var(--card)}
+.back [role=switch]{color:var(--fi)}.back [role=switch][aria-checked=true]::after{background:var(--field)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:2px solid var(--ink);border-radius:12px;padding:3px;margin-top:10px;max-width:440px}
+.seg button{padding:0 6px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;margin-top:16px;font-weight:650}
+.lab output{font-size:20px;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+#laws input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block;color:var(--ink)}
+#laws input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ink)}
+#laws input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--ink)}
+#laws input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--card);border:6px solid var(--ink);margin-top:-11px}
+#laws input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--card);border:6px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+.seed{display:flex;gap:8px;margin-top:10px;max-width:440px}
+.seed input{flex:1 1 90px;width:90px;height:48px;border:2px solid var(--ink);border-radius:10px;background:none;padding:0 12px;font-size:18px;font-weight:650}
+.seed button{border:2px solid var(--ink);height:48px}.seed :disabled{opacity:.45}
+#curve{display:block;width:100%;height:190px;margin-top:10px;overflow:visible}
+#laws #fate{font-weight:650;font-size:16px;color:var(--ink);margin-top:8px;min-height:3em}
+#go{position:sticky;bottom:0;z-index:2;background:var(--field);color:var(--fi)}
+#go[hidden]{display:none}
+#go .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px max(5vw,16px)}
+#go button{background:var(--ice);color:#10252c;flex:0 1 auto}
+#go div div{display:flex;gap:8px}#go #undo{background:none;color:var(--fi);border:2px solid var(--fs)}
+
+#worlds{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px 40px}
+#worlds button{display:block;width:100%;height:auto;padding:0;border-radius:6px;text-align:left;font-weight:450;line-height:1.45}
+#worlds .trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0;font-size:14px;color:var(--soft)}
+#worlds canvas{display:block;outline:1px solid var(--line);outline-offset:-1px;width:100%;aspect-ratio:1;background:#1a060b;margin-bottom:4px}
+#worlds .trip span:first-child canvas{border-radius:10px 0 0 10px}#worlds .trip span:last-child canvas{border-radius:0 10px 10px 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 56px}
+.duo p{max-width:64ch}.duo p+p{margin-top:12px}
+#forever{background:var(--field);color:var(--fi)}
+#forever .big{font-size:clamp(40px,11vw,76px);line-height:1;font-weight:800;font-stretch:118%;color:var(--ice);font-variant-numeric:tabular-nums}
+#forever .big+p{font-weight:600;margin-top:8px;max-width:40ch}
+.trio{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px;margin-top:22px}
+.trio ul{padding:0;list-style:none;margin-top:8px}
+.trio li{padding:10px 0;border-top:1px solid var(--line);max-width:64ch}
+footer{color:var(--soft);font-size:14px;margin-top:28px;max-width:96ch}
+@media(min-width:660px){
+ #stage .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 clamp(20px,3.5vw,52px);align-items:start}
+ #stage header{grid-column:1/-1;margin-bottom:14px}
+ .view{margin:0;position:sticky;top:12px}#sky{border-radius:14px}#clock{left:14px}
+ #nums{margin-top:0}
+ #worlds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:960px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}#laws ol{grid-template-columns:repeat(2,minmax(0,1fr))}#laws li.wide{grid-column:1/-1}.push{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}}
+</style>
+</head>
+<body>
+<section id="stage" class="band"><div class="in">
+ <header><h1>Vũ trụ tới vô tận</h1><p>Nó tự hình thành, chạy qua hôm nay, rồi đi tiếp tới khi không còn gì xảy ra.</p></header>
+ <div class="view" id="view"><canvas id="sky" role="img" aria-label="Mạng liên kết của vũ trụ: mỗi cụm chấm là một đảo thiên hà, mỗi đường nối là một liên kết"></canvas><div id="clock"></div></div>
+ <div>
+  <div id="nums"><div>đảo<b id="n1"></b></div><div>liên kết<b id="n2"></b></div><div>nền trời<b id="n3"></b></div><div>không gian<b id="n4"></b></div></div>
+  <div id="time"><canvas id="chart" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Kéo để đi tới một thời điểm"></div>
+  <div id="eras"></div>
+  <div class="row"><button id="play">Dừng</button><button id="fast" aria-pressed="false">Nhanh 3×</button><button id="zero">Từ đầu</button><button id="today">Hôm nay</button><button id="last">Tận cùng</button></div>
+  <p id="say" aria-live="polite"></p>
+  <h3 id="lp">Sức đẩy của không gian</h3>
+  <div class="row" id="preset" role="group" aria-labelledby="lp"></div>
+  <div class="back"><div><b id="lb">Chừa cửa hậu</b><span id="tb">Bật rồi chạm vào một đảo để thả thêm vật chất vào đó.</span></div><button role="switch" id="door" aria-labelledby="lb" aria-checked="false"></button></div>
+ </div>
+</div></section>
+
+<section id="laws" class="band"><div class="in">
+ <h2>Bảy luật, và bạn sửa được cả bảy</h2>
+ <ol>
+  <li><h3>1. Chỉ lưu quan hệ</h3><p>Vũ trụ này không lưu tọa độ. Nó chỉ lưu ai nối với ai và liên kết dài bao nhiêu. Hình bạn thấy được vẽ ra từ các độ dài đó.</p>
+   <div class="seg" role="group" aria-label="Số hàng xóm của mỗi nút" id="ties"><button data-v="4">4 hàng xóm</button><button data-v="6">6</button><button data-v="8">8</button></div></li>
+  <li><div class="sw"><div><h3 id="l2">2. Đối xứng: luật giống nhau ở mọi nơi</h3></div><button role="switch" id="same" aria-labelledby="l2"></button></div>
+   <p>Tắt thử: nửa bên phải hút mạnh gấp đôi, và vật chất dồn thành khối lớn ở đó. Nhờ đối xứng mà có các định luật bảo toàn. Riêng năng lượng của cả vũ trụ đang nở thì không được bảo toàn theo nghĩa thường, vì không gian hôm nay đã khác hôm qua.</p></li>
+  <li><div class="sw"><div><h3 id="l3">3. Chỉ hỏi hàng xóm: tín hiệu có tốc độ tối đa</h3></div><button role="switch" id="local" aria-labelledby="l3"></button></div>
+   <p>Hai đầu rời nhau nhanh hơn tín hiệu thì liên kết đứt, và hai bên không bao giờ biết tin nhau nữa. Tắt thử: liên kết chỉ dài ra mãi, không đứt.</p></li>
+  <li><div class="sw"><div><h3 id="l6">4. Vật chất cũng già đi</h3></div><button role="switch" id="decay" aria-labelledby="l6"></button></div>
+   <p>Bật: proton tự rã sau cỡ 10<sup>37</sup> năm. Tắt: xác sao nguội nằm lại mãi. Ngoài đời chưa ai thấy proton nào rã.</p></li>
+  <li class="wide"><h3>5. Một công thức chung cho mọi liên kết</h3>
+   <div class="push"><div>
+   <p>Mỗi cách đi từ trạng thái này sang trạng thái sau có một số điểm. Cách đi thật là cách mà nhích lệch một chút thì điểm gần như không đổi.</p>
+   <code>điểm = tổng theo thời gian của<br>½·v² + G·M/ℓ + ½·Đ·ℓ²</code>
+   <p>ℓ là độ dài liên kết, v là tốc độ nó dài ra, M là vật chất ở hai đầu, Đ là sức đẩy của không gian. Từ đó chỉ có một luật chuyển động: gia tốc = Đ·ℓ − G·M/ℓ².</p>
+   <div class="lab"><label for="level">Sức đẩy hôm nay</label><output id="olevel" for="level"></output></div>
+   <input type="range" id="level" min="-1" max="2" step="0.5"><div class="ends"><span>kéo vào</span><span>đẩy mạnh</span></div>
+   <div class="lab"><label for="change">Mỗi lần không gian rộng gấp đôi</label><output id="ochange" for="change"></output></div>
+   <input type="range" id="change" min="-100" max="100" step="10"><div class="ends"><span>yếu dần</span><span>không đổi</span><span>mạnh dần</span></div>
+   </div><div><svg id="curve" role="img" aria-label="Cỡ của không gian theo thời gian với luật đang chọn"></svg><p id="fate"></p></div></div></li>
+  <li><h3>6. Ngẫu nhiên, và một chút lệch</h3><p>Cùng hạt giống và cùng luật thì ra đúng cùng một vũ trụ. Chọn ngẫu nhiên thật thì tương lai không nằm sẵn ở đâu cả, nên không chạy lại được.</p>
+   <div class="seg" id="truly" role="group" aria-label="Nguồn ngẫu nhiên"><button data-v="0">Hạt giống</button><button data-v="1">Ngẫu nhiên thật</button></div>
+   <div class="seed"><input id="seed" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Hạt giống"><button id="dice">Hạt khác</button></div>
+   <div class="lab"><label for="surplus">Vật chất dư ra so với phản vật chất</label><output id="osurplus" for="surplus"></output></div>
+   <input type="range" id="surplus" min="0" max="5" step="1"><div class="ends"><span>không dư</span><span>dư gấp 3</span></div></li>
+  <li><h3>7. Khi bị nén tới cùng</h3><p>Chỉ có tác dụng nếu không gian co lại. Nảy lại nghĩa là mật độ có mức tối đa, chạm tới thì bật ra thành một vũ trụ mới. Đây là phỏng đoán.</p>
+   <div class="seg" id="bounce" role="group" aria-label="Khi không gian co tới cùng"><button data-v="0">Sập là hết</button><button data-v="1">Nảy lại</button></div></li>
+ </ol>
+</div></section>
+<div id="go" hidden><div class="in"><b>Luật đã đổi, vũ trụ chưa chạy lại.</b><div><button id="undo">Bỏ</button><button id="run">Chạy vũ trụ này</button></div></div></div>
+
+<section class="band"><div class="in">
+ <h2>Hôm nay gần như nhau, tận cùng khác hẳn</h2>
+ <p style="max-width:66ch;margin-top:10px">Bốn vũ trụ mẫu này cùng hạt giống, chỉ khác sức đẩy. Nhìn quanh lúc này gần như không phân biệt được, nên các nhà thiên văn phải đo sức đẩy rất kỹ. Bấm vào một hàng để chạy. Vũ trụ bạn tự chỉnh sẽ hiện thêm ở đầu.</p>
+ <ul id="worlds"></ul>
+</div></section>
+
+<section id="forever" class="band"><div class="in duo">
+ <div><h2>Chạy mãi thì sao?</h2><p class="big" id="bignum" style="margin-top:20px"></p><p id="bigsay"></p></div>
+ <div><p id="settle"></p><p id="told"></p>
+ <p>Ngoài đời, phần sau đó chưa ngã ngũ. Khoảng không có thể vẫn ấm hơn 0 tuyệt đối một chút xíu, cỡ 10<sup>−30</sup> độ. Có thể nó không bền và một ngày đổi sang trạng thái khác. Và nếu thời gian thật sự vô tận thì về lý thuyết, may rủi có thể dựng lại bất cứ thứ gì, dù phải chờ lâu hơn mọi con số ở trên. Chưa có cách nào kiểm tra.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Phần nào thật, phần nào là đồ chơi</h2>
+ <div class="trio">
+  <div><h3>Dựa trên phép đo và công thức thật</h3><ul>
+   <li>Tuổi 13,8 tỷ năm, vật chất khoảng 31,5%, sức đẩy khoảng 68,5%. Với các số này, mô hình tự nở tới đúng cỡ hôm nay.</li>
+   <li>Luật của liên kết là luật hấp dẫn trong không gian đang nở, giống cách tính khi nào một đám thiên hà kết lại hay bị xé rời.</li>
+   <li>Sao nhỏ sống lâu hơn sao lớn. Sao nhỏ nhất cháy cỡ 10 nghìn tỷ năm, và khoảng 10<sup>14</sup> năm thì hết khí để sinh sao mới.</li>
+   <li>Thiên hà tan ra quanh 10<sup>19</sup> đến 10<sup>20</sup> năm. Lỗ đen bay hơi theo công thức Hawking, lỗ lớn nhất mất cỡ 10<sup>100</sup> năm. Đây là suy luận, chưa ai nhìn thấy.</li></ul></div>
+  <div><h3>Đồ chơi</h3><ul>
+   <li>Cả vũ trụ chỉ có 676 nút, mỗi nút nặng cỡ một nhóm thiên hà nhỏ, và một chấm sao thay cho hàng tỷ ngôi sao. Độ lệch ban đầu được phóng to để kịp kết cụm.</li>
+   <li>Ở chiều yếu dần, mình cho sức đẩy giảm đều và không có đáy, nên mức âm nào cuối cùng cũng sập. Nếu ngoài đời nó yếu đi rồi dừng ở một mức dương thì không gian vẫn nở mãi.</li>
+   <li>Hình vẽ giữ các đảo ở lại trong khung. Nếu vẽ đúng tỉ lệ, sau vài trăm tỷ năm mỗi khung chỉ còn một đảo.</li>
+   <li>Entropy ở đây chỉ tính ánh sáng cũ và lỗ đen, là hai phần lớn nhất. Khi nảy lại, mô hình tự đặt nó về thấp, còn ngoài đời thì chưa ai giải thích được bước đó.</li></ul></div>
+  <div><h3>Chưa ai biết</h3><ul>
+   <li>Kết thúc nào là của chúng ta. Đo đạc tới cuối năm 2026 hơi nghiêng về khả năng sức đẩy đang yếu đi, chắc chừng 2 đến gần 4 sigma tùy bộ dữ liệu, trong khi cần 5 mới gọi là phát hiện. Yếu đi cũng chưa có nghĩa là sẽ sập.</li>
+   <li>Proton có rã không. Thí nghiệm mới chỉ cho biết nó sống lâu hơn 10<sup>34</sup> năm. Nếu nó bền, vài xác sao cuối cùng có thể còn nổ ở khoảng 10<sup>1100</sup> năm.</li>
+   <li>Xác sao có tự bay hơi như lỗ đen không. Một nghiên cứu năm 2025 nói có, và mọi thứ sẽ hết sớm hơn, nhưng chưa được kiểm chứng.</li>
+   <li>Trước Big Bang và sau lúc sập có gì, và vì sao vũ trụ bắt đầu với entropy thấp đến vậy.</li></ul></div>
+ </div>
+ <footer>Nguồn số liệu: Planck 2018 (tuổi và thành phần vũ trụ); Adams và Laughlin 1997 (các thời đại tới 10<sup>100</sup> năm); Caldwell, Kamionkowski và Weinberg 2003 (vũ trụ bị xé); Egan và Lineweaver 2010 (entropy); Wang và cộng sự 2026 (dữ liệu DESI, DES về năng lượng tối); Super-Kamiokande 2020 (proton); Caplan 2020 (xác sao cuối cùng); Falcke và cộng sự 2025 (xác sao bay hơi).</footer>
+</div></section>
+<script>{

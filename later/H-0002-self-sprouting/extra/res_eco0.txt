@@ -1,0 +1,15 @@
+seed 35 infectors max 0.0%@0 sum 0 best +0.00@0 
+seed 11 infectors max 25.6%@1600 sum 373 best +0.65@5200 <<[<,<]<}<<<<<,<
+seed 23 infectors max 13.2%@5600 sum 72 best +0.46@5200 {[{.>]].>]>.{[{[
+seed 41 infectors max 1.6%@7600 sum 5 best +0.16@7200 <[{.>]<>>]>.{[<<
+seed 7 infectors max 1.2%@2800 sum 6 best +0.33@4000 [[.>,[_[[{[[[[[[
+seed 24 infectors max 1.2%@6000 sum 7 best +0.88@6000 [<,}}}<<____}_<[
+seed 6 infectors max 0.4%@5200 sum 1 best +0.26@5200 ___}>{{....}}.{{
+seed 43 infectors max 8.0%@6000 sum 189 best +0.69@4400 {{[<},]]],}<[<{{
+seed 26 infectors max 50.4%@6800 sum 156 best +0.54@6800 <[<,<]<[<]<,<[<<
+seed 29 infectors max 0.8%@5600 sum 2 best +0.13@5600 }<{,+_<>[<+,},.,
+seed 32 infectors max 0.0%@0 sum 0 best +0.00@0 
+seed 33 infectors max 0.8%@8400 sum 6 best +0.82@6400 [{.>][[<[[0]>.{[
+seed 44 infectors max 0.8%@2400 sum 11 best +0.72@6400 [<,}][[<.0[]},<[
+seed 46 infectors max 0.8%@7200 sum 3 best +0.19@7600 {[{.>]{>{]>.{{{{
+seed 48 infectors max 0.8%@2800 sum 10 best +0.59@5200 <[<,}]},,]},<[<[
