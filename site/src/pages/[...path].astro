@@ -58,7 +58,7 @@ const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.
 ---
 <StarlightPage hasSidebar={false} frontmatter={{ title, description, template:'splash' }}>
   {blocks ? <article class="reading prose">
-    {vi && <small>{ctx.ui['translation.unchecked']}</small>}
+    {vi && !['black-holes', 'faster-than-light'].includes(path) && <small>{ctx.ui['translation.unchecked']}</small>}
     <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
     {path!=='contact' && <Contents headings={blocks.filter(b => b.depth===2)} {vi}/>}
     <Markdown nodes={blocks.slice(1)} {...ctx}/>
