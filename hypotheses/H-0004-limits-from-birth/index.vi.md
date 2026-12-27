@@ -3,7 +3,7 @@ lang: vi
 source: index.en.md
 source_hash: "5058e265176c"
 translated_by: {human: "@sesshomaru996", ai: "Codex"}
-checked_by: none
+checked_by: "@sesshomaru996"
 ---
 # Có phải vũ trụ đã có những giới hạn của mình ngay từ lúc ra đời?
 
