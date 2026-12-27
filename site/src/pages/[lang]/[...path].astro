@@ -1,0 +1,24 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { localize, languages, project } from '../../data.js';
+import Catalogue from '../../Catalogue.astro';
+import Detail from '../../Detail.astro';
+import Tests from '../../Tests.astro';
+import Start from '../../Start.astro';
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap(lang => {
+    const ctx = localize(lang);
+    return [undefined, 'hypotheses', 'tests', ...ctx.items.map(h => 'h/'+h.id)].map(path =>
+      ({params:{ lang, path }, props:{ ctx }}));
+  });
+}
+const { ctx } = Astro.props;
+const { path, lang } = Astro.params;
+const h = ctx.items.find(item => path === 'h/'+item.id);
+const title = h?.page.title ?? (path ? ctx.ui[path === 'tests' ? 'nav.tests' : 'nav.catalogue'] : project.name[lang]);
+---
+<StarlightPage hasSidebar={false} frontmatter={{ title, description: h?.summary || project.tagline[lang], template:'splash' }}>
+  {h ? <Detail {...ctx} {h} /> : path==='tests' ? <Tests {...ctx}/> :
+    path==='hypotheses' ? <Catalogue {...ctx}/> : <Start {...ctx}/>}
+</StarlightPage>

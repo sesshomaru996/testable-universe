@@ -1,0 +1,13 @@
+---
+import { project, languages } from './data.js';
+import data from '../generated.json';
+const lang = Astro.locals.starlightRoute.lang;
+const path = Astro.url.pathname.slice(4);
+const links = [['','start'], ['hypotheses/','catalogue'], ['tests/','tests']];
+---
+<div class="bar">
+  <a class="brand" href={`/${lang}/`}><img src="/orbit.svg" width="36" height="36" alt="" />{project.name[lang]}</a>
+  <nav>{links.map(([url,key]) => <a href={`/${lang}/${url}`} aria-current={path === url ? 'page' : undefined}>{data.ui[lang]['nav.'+key]}</a>)}</nav>
+  <div class="languages">{Object.entries(languages).map(([code,name]) =>
+    <a href={`/${code}/${path}`} lang={code} aria-label={name} aria-current={lang===code?'true':undefined}>{code.toUpperCase()}</a>)}</div>
+</div>

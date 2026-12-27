@@ -1,0 +1,36 @@
+---
+const { items, ui } = Astro.props;
+const rows = items.flatMap(h => h.stage==='closed' ? [] : h.tests.map(t => ({h,t})));
+// Keep source order for ties; do not estimate runtimes from the command.
+rows.sort((a,b) => (a.t.seconds ?? Infinity) - (b.t.seconds ?? Infinity) ||
+  Number(!!a.t.latest) - Number(!!b.t.latest));
+---
+<p>{ui.instructions}</p>
+{!rows.length && <p>{ui.empty}</p>}
+{[true,false].map(waiting => {
+  const group = rows.filter(({t}) => t.waiting === waiting);
+  return group.length > 0 && <section>
+    <h2>{waiting ? ui.waiting : ui.more}</h2>
+    {group.map(({h,t}) => <article class="panel">
+      <div class="meta"><b>{h.id} / {t.id}</b> <span class="badge">{t.label}</span></div>
+      <h3><a href={h.href+'#'+t.id}>{h.page.title} →</a></h3>
+      <p>{t.data.name} · {ui.tolerance}: {t.tolerance}</p>
+      <div class="command"><code>{t.command}</code>
+        <button data-done={ui.copied}>{ui.copy}</button>
+      </div>
+    </article>)}
+  </section>;
+})}
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-done]')) {
+    const code = btn.previousElementSibling!;
+    const label = btn.textContent;
+    btn.addEventListener('click',async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        btn.textContent = btn.dataset.done!;
+        setTimeout(() => btn.textContent = label, 2000);
+      } catch { window.getSelection()?.selectAllChildren(code); }
+    });
+  }
+</script>

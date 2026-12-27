@@ -1,0 +1,61 @@
+"""Build the site input without running any hypothesis code."""
+import json
+from pathlib import Path
+import sys
+
+SITE = Path(__file__).resolve().parent
+sys.path.insert(0, str(SITE.parent / 'tools'))
+import check
+import translations
+from common import ROOT, CALL, dump, hypotheses, languages, load, page, read, write
+
+
+def article(h, lang):
+    state = translations.state(h, lang) if lang != 'en' else 'source'
+    source = 'en' if state == 'missing' else lang
+    meta, text = page(h['dir'] / f'index.{source}.md')
+    heading, _, body = translations.filled(h, text).strip().partition('\n')
+    return dict(title=heading.lstrip('# '), body=body.strip(), lang=source,
+                state=state, reviewer=meta.get('checked_by'))
+
+
+def record(h, all_h, langs):
+    tests = []
+    for t in h['tests']:
+        tests.append({**t, 'verdict': check.verdict(h, t), 'runs': check.runs(h, t),
+                      'command': f"python tools/run.py {h['id']} {t['id']}"})
+    return {**{k: v for k, v in h.items() if k != 'dir'}, 'tests': tests,
+            'model': check.model_label(h), 'warnings': check.base_changed(h, all_h),
+            'pages': {lang: article(h, lang) for lang in langs}}
+
+
+def export():
+    items = hypotheses()
+    errors = check.problems(items)
+    if errors:
+        raise ValueError('\n'.join(errors))
+    langs = languages()
+    return dict(project=load(ROOT / 'project.yml'), catalogue=load(ROOT / 'catalogue/catalogue.yml'),
+                languages={c: langs[c]['name'] for c in ('en', 'vi')},
+                ui={c: json.loads(read(ROOT / f'i18n/{c}/ui.json')) for c in ('en', 'vi')},
+                items=[record(h, items, langs) for h in items.values()])
+
+
+def self_check(data):
+    original = hypotheses()
+    assert data['items'] and len(data['items']) == len(original)
+    for item in data['items']:
+        h = original[item['id']]
+        assert item['model'] == check.model_label(h)
+        assert not CALL.search(dump(item['pages']))
+        assert [(t['verdict'], t['runs']) for t in item['tests']] == [
+            (check.verdict(h, t), check.runs(h, t)) for t in h['tests']]
+    print('Export OK:', len(original))
+
+
+if __name__ == '__main__':
+    output = dump(export())
+    if '--check' in sys.argv:
+        self_check(json.loads(output))
+    else:
+        write(SITE / 'generated.json', output)

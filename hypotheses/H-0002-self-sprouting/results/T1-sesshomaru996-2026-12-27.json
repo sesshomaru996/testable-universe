@@ -1,0 +1,17 @@
+{
+  "test": "T1",
+  "version": "1.0.0",
+  "runner": {
+    "human": "@sesshomaru996",
+    "ai": "Claude and Codex wrote the test"
+  },
+  "independent_of_author": false,
+  "rewritten": false,
+  "code": "node tests/t1.js",
+  "machine": "node 24.22.3, Windows AMD64",
+  "ran_on": "2026-12-27",
+  "sanity": 8,
+  "value": 0.36003600360036003,
+  "sprouted": 105,
+  "universes": 200
+}

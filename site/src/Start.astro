@@ -1,0 +1,39 @@
+---
+import { project, catalogue } from './data.js';
+import Planet from './Planet.astro';
+const { items, ui, lang, base } = Astro.props;
+const latest = items.flatMap(h => h.tests.filter(t => t.latest).map(t => ({h,t})))
+  .sort((a,b) => b.t.latest.localeCompare(a.t.latest)).slice(0,6);
+const icons = {
+  see:'M3 5l9-3 9 3v15l-9-3-9 3z M12 2v15',
+  rerun:'M2 4h20v16H2z M6 9l3 3-3 3 M12 15h5',
+  contribute:'M12 3a9 9 0 1 0 .01 0 M12 8v8 M8 12h8'
+};
+---
+<div class="hero">
+  <Planet/>
+  <p>{project.tagline[lang]}</p>
+  <a class="action" href={base+'hypotheses/'}>{ui.browse} <span>→</span></a>
+</div>
+<h2>{ui['nav.start']}</h2>
+<div class="doors">
+  {catalogue.start_here.map(door => {
+    const href = door.goes_to === 'open_tests' ? base+'tests/' : items.find(h => h.id===door.goes_to)?.href;
+    const Tag = href ? 'a' : 'div';
+    return <Tag class="panel door" href={href}>
+      <div class="doorhead">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[door.id]}/></svg>
+        <small>{href ? door[lang].minutes+' '+ui.minutes : ui.soon}</small>
+      </div>
+      <h3>{door[lang].title} {href && '→'}</h3><p>{door[lang].text}</p>
+    </Tag>;
+  })}
+</div>
+<section>
+  <h2>{ui.latest}</h2>
+  {!latest.length && <p>{ui.empty}</p>}
+  {latest.map(({h,t}) => <a class="latest" href={h.href+'#'+t.id}>
+    <b>{h.id} / {t.id}</b><strong>{h.page.title}</strong>
+    <span class="badge">{t.label}</span><time>{t.latest}</time>
+  </a>)}
+</section>

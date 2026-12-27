@@ -1,0 +1,30 @@
+---
+const series = n => Array.from({length:n},(_,i)=>i);
+---
+<svg class="planet" aria-hidden="true" viewBox="-300 -160 600 320">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#6756cb" stop-opacity=".45"/><stop offset="1" stop-color="#463ca4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="surface" cx=".24" cy=".06" r=".9">
+      <stop stop-color="#d3fcff"/><stop offset=".24" stop-color="#ab9bff"/><stop offset=".57" stop-color="#6552c3"/><stop offset=".85" stop-color="#231c52"/><stop offset="1" stop-color="#100f28"/>
+    </radialGradient>
+    <linearGradient id="rings"><stop stop-color="#6853bb"/><stop offset=".43" stop-color="#fff"/><stop offset=".8" stop-color="#a4defe"/><stop offset="1" stop-color="#7761d9"/></linearGradient>
+    <clipPath id="sphere"><circle r="103"/></clipPath>
+    <clipPath id="front"><rect x="-280" width="560" height="80"/></clipPath>
+    <g id="orbit" fill="none" stroke="url(#rings)">
+      {series(32).map(i => <ellipse rx={147+i*2.5} ry={31+i*.52} opacity={i%7===0?.96:.25+.2*Math.sin(i*.7)} stroke-width={i%7===0?1:2.2}/>)}
+      <ellipse rx="258" ry="55" opacity=".4"/>
+    </g>
+  </defs>
+  <ellipse rx="300" ry="160" fill="url(#sky)"/>
+  {series(130).map(i => <circle cx={270*Math.sin(i*58)} cy={145*Math.cos(i*711)} r={i%13===0?1.7:.8} fill="white" opacity={.55+.35*Math.sin(i)}/>)}
+  <g transform="rotate(-19)">
+    <use href="#orbit"/>
+    <circle r="103" fill="url(#surface)"/>
+    <g clip-path="url(#sphere)" fill="none" stroke="#ebe4ff">
+      {series(80).map(i => <path d={`M-110 ${i*3-139} q110 53 220 0`} opacity={.14+.12*Math.sin(i*.54)} stroke-width={1+Math.cos(i*1.9)}/>)}
+    </g>
+    <use href="#orbit" clip-path="url(#front)"/>
+    <circle cx="-232" cy="-24" r="12" fill="url(#surface)"/>
+    <circle cx="151" cy="44" r="6" fill="#83f3df"/>
+  </g>
+</svg>

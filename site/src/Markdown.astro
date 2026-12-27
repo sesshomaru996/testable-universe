@@ -1,0 +1,11 @@
+---
+const { nodes } = Astro.props;
+const tags = { paragraph:'p', strong:'strong', emphasis:'em', listItem:'li', blockquote:'blockquote',
+  inlineCode:'code', code:'pre', break:'br', thematicBreak:'hr' };
+---
+{nodes.map(node => {
+  const link = node.type === 'link' && /^(https?:\/\/|#|\/(?!\/))/.test(node.url);
+  const Tag = link ? 'a' : node.type === 'list' ? (node.ordered ? 'ol':'ul') :
+    node.type === 'heading' ? 'h'+Math.max(2,node.depth) : tags[node.type] ?? 'span';
+  return <Tag href={link ? node.url : undefined}>{node.children ? <Astro.self nodes={node.children} /> : node.value}</Tag>;
+})}

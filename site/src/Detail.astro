@@ -1,0 +1,45 @@
+---
+import Markdown from './Markdown.astro';
+const { h, items, ui, base } = Astro.props;
+const values = obj => Object.entries(obj ?? {}).map(([k,v]) => k+' = '+v).join(', ');
+const related = items.filter(other => other.links.some(l => l.to.split('@')[0]===h.id));
+---
+<div class="reading">
+  <a href={base+'hypotheses/'}>← {ui['nav.catalogue']}</a>
+  <div class="meta"><b>{h.id}</b> · v{h.version} · {h.levelText} · {ui.model}: {h.modelText}</div>
+  {h.page.state!=='source' && <aside>{ui['translation.'+h.page.state].replace('{name}',h.page.reviewer)}</aside>}
+  {h.warnings.map(message => <aside lang="en">{message}</aside>)}
+  <div lang={h.page.lang}><Markdown nodes={h.blocks}/></div>
+  <section class="panel">
+    <h2>{ui.claim}</h2>
+    <code lang="en">{h.claim.formula}</code>
+    <p>{values(h.claim.value)}</p>
+    <p lang="en">{h.claim.consequence}</p>
+    <p><strong>{ui.baseline}:</strong> {h.baseline.name} {values(h.baseline.value)}</p>
+  </section>
+  {!h.tests.length && <p><strong>{ui['label.untestable']}</strong> — {h.why_not_testable}</p>}
+  {h.tests.map(t => <section id={t.id}>
+    <h2>{t.id} <span class="badge">{t.label}</span></h2>
+    {t.about==='model' && <aside>{ui['model.caption']}</aside>}
+    <p><strong>{ui.data}:</strong> {t.data.name} · {t.data.ref}</p>
+    <p><code>{t.statistic}</code></p>
+    <p>{ui.sanity}: <span lang="en">{t.sanity.quantity}</span> = {t.sanity.published} ± {t.sanity.error}</p>
+    <div class="conditions">
+      <div>{ui.wrong}<b>{t.refuted_if}</b></div>
+      <div>{ui.compatible}<b>{t.compatible_if}</b></div>
+      <div>{ui.tolerance}<b>{t.tolerance}</b></div>
+    </div>
+    <h3>{ui.runs}</h3>
+    {!t.runs.length && <p>{ui.empty}</p>}
+    {t.runs.map(r => <div class="run">
+      <div><b>{r.runner.human}</b> · {r.ran_on} · v{r.version}<br/><code>{r.code}</code>
+        <br/><small>{r.machine} · {ui.sanity}: {r.sanity}</small></div>
+      <strong>{r.sprouted != null && `${r.sprouted} / ${r.universes} · `}{r.value}</strong>
+    </div>)}
+    <code>{t.command}</code>
+  </section>)}
+  {h.links.length > 0 && <h2>{ui.links}</h2>}
+  {h.links.map(l => <p>{l.type}: <a href={base+'h/'+l.to.split('@')[0]+'/'}>{l.to}</a></p>)}
+  {related.length > 0 && <h2>{ui.incoming}</h2>}
+  {related.map(o => <p><a href={o.href}>{o.id} · {o.page.title}</a></p>)}
+</div>
