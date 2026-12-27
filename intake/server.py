@@ -46,7 +46,9 @@ def verify(secret, token):
 
 def notify(key, kind):
     """Mail the owner that something waits. No submitted text goes in: it is a stranger's material."""
-    user, password, to = (os.getenv(k, '') for k in ('SMTP_USER', 'SMTP_PASSWORD', 'NOTIFY_TO'))
+    # Pasted values carry hidden characters; addresses and app passwords are plain ASCII without spaces.
+    user, password, to = (''.join(c for c in os.getenv(k, '') if '!' <= c <= '~')
+                          for k in ('SMTP_USER', 'SMTP_PASSWORD', 'NOTIFY_TO'))
     if not (user and password): return
     command = os.getenv('NOTIFY_COMMAND') or 'docker compose exec intake python intake/admin.py {action} {id}'
     def run(action, extra=''): return command.replace('{action}', action).replace('{id}', key + extra)

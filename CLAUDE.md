@@ -32,6 +32,7 @@ Creating a repository or an account, pushing, making anything public, deploying,
     python tools/knowledge.py build          rebuild knowledge/INDEX.md
     python tools/knowledge.py check          catch a stale index
     python tools/knowledge.py todo           review results, neighbours and unused facts
+    python tools/knowledge.py changes [--base REF]   changed results, labels, facts and article sections since HEAD or REF
     python tools/knowledge.py reviewed H-0001   stamp after reading the results and explanation
     python tools/test_tools.py               tests of the tools; run after every change to them
 Needs Python 3.9 or newer with PyYAML, and Node. Git for history. On Windows `python` may be `py`.

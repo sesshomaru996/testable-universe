@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Cross-references for readers, page authors and the static API."""
-import argparse, json, re, sys, yaml
+import argparse, json, re, subprocess, sys, yaml
 from common import CALL, ROOT, fingerprint, hypotheses, page, read, write
-from check import facts, model_label, runs, verdict
+from check import counted_value, facts, middle_value, model_label, runs, verdict
 from translations import filled
 
 def results_hash(h):
@@ -82,12 +82,90 @@ def todo(H, memory):
     for k, f in memory['facts'].items():
         if not f['used_by']: print('unused fact:', k)
 
+def historical(base):
+    """Read data blobs only; never check out a tree or run its programs."""
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=ROOT).decode('utf-8')
+    tree = git('rev-parse', '--verify', '--end-of-options', base + '^{tree}').strip()
+    paths = git('ls-tree', '-rz', '--name-only', tree, '--', 'hypotheses', 'knowledge/facts.yml').split('\0')
+    def blob(path): return git('show', tree + ':' + path)
+    old, shared = {}, {}
+    for path in paths:
+        if not re.fullmatch(r'hypotheses/[^/]+/hypothesis\.yml', path): continue
+        h = yaml.safe_load(blob(path))
+        prefix = path.rsplit('/', 1)[0] + '/results/'
+        h['records'] = [json.loads(blob(p)) for p in paths if p.startswith(prefix) and p.endswith('.json')]
+        old[h['id']] = h
+    if 'knowledge/facts.yml' in paths:
+        for f in yaml.safe_load(blob('knowledge/facts.yml')):
+            if 'count' in f:
+                f['value'] = counted_value(blob(f['count']))
+            shared[f['id']] = f
+    return old, shared
+
+def summary(h, get_runs=runs):
+    if not h: return {}
+    out = {'model': model_label(h, get_runs)}
+    for t in h['tests']:
+        now = [r for r in get_runs(h, t) if r['version'] == h['version']]
+        out[t['id']] = (middle_value(now), verdict(h, t, get_runs))
+    return out
+
+def sections(H, owner, key):
+    for i, h in H.items():
+        for p in sorted(h['dir'].glob('index.*.md')):
+            heading = 'opening'
+            seen = set()
+            for line in page(p)[1].splitlines():
+                title = re.match(r'^#{1,6}\s+(.+)', line)
+                if title: heading = title[1]
+                if key.startswith('fact.'):
+                    hit = key in CALL.findall(line)
+                elif i != owner:
+                    hit = re.search(rf'\b{owner}\b', line)
+                elif key == 'model':
+                    hit = re.search(r'\b(model|mô hình|M[0-3])\b', line, re.I)
+                else:
+                    hit = re.search(rf'\b{key}\b', line)
+                if hit and heading not in seen:
+                    seen.add(heading)
+                    print(f'    {p.relative_to(ROOT).as_posix()} : {heading}')
+
+def changes(H, base):
+    old, previous = historical(base)
+    def recorded(h, t): return [r for r in h['records'] if r['test'] == t['id']]
+    def show(v): return ' / '.join(map(str, v)) if isinstance(v, tuple) else str(v)
+    found = False
+    for i in sorted(old.keys() | H.keys()):
+        before, after = summary(old.get(i), recorded), summary(H.get(i))
+        for key in sorted(before.keys() | after.keys()):
+            a, b = before.get(key), after.get(key)
+            if a == b: continue
+            found = True
+            print(f'{i} {key}: {show(a)} -> {show(b)}')
+            sections(H, i, key)
+    current = facts()
+    for k in sorted(previous.keys() | current.keys()):
+        a, b = previous.get(k, {}), current.get(k, {})
+        if a == b: continue
+        found = True
+        for field in sorted(a.keys() | b.keys()):
+            if a.get(field) != b.get(field):
+                print(f'fact.{k} {field}: {a.get(field)} -> {b.get(field)}')
+        sections(H, None, 'fact.' + k)
+    if not found: print('No changes.')
+
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
-    a.add_argument('command', choices=['build','check','todo','reviewed'])
+    a.add_argument('command', choices=['build','check','todo','reviewed','changes'])
+    a.add_argument('--base', default='HEAD')
     a.add_argument('id', nargs='?'); args = a.parse_args()
     try:
         H = hypotheses()
+        if args.command == 'changes':
+            try: changes(H, args.base)
+            except subprocess.CalledProcessError: sys.exit(f'cannot read base {args.base}')
+            sys.exit()
         if args.command == 'reviewed':
             if args.id not in H: a.error('expected a hypothesis id')
             reviewed(H[args.id]); sys.exit()

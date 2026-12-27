@@ -1,13 +1,13 @@
 id: H-0001
-version: 1.0.0
+version: 1.0.1
 rules: 1.1.0
 stage: registered            # draft | registered | closed
 registered_on: 2026-12-27
-lock: "1.0.0:c59b92a06b66"
+lock: "1.0.1:ed6c5e589132"
 title: Dark energy weakens by a fixed share each time the universe doubles in size
 topic: dark-energy           # an id from catalogue/catalogue.yml
 level: intermediate          # an id from catalogue/catalogue.yml
-author: {human: "@sesshomaru996", ai: "Claude, wrote text and code"}
+author: {human: "@sesshomaru996", ai: "Claude, wrote text and code; Codex, corrected formula and articles"}
 written_in: vi               # language the author first wrote in
 claim:
   formula: "rho(a) = rho_0 * (1 + x * log2(a))"

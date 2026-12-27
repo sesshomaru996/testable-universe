@@ -1,9 +1,9 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "fdadc99a843c"
-translated_by: {human: "@sesshomaru996", ai: "Claude"}
-checked_by: "@sesshomaru996"
+source_hash: "58daeab7ca63"
+translated_by: {human: "@sesshomaru996", ai: "Claude, Codex"}
+checked_by: none
 ---
 # Năng lượng tối yếu dần khi vũ trụ lớn lên
 
@@ -74,12 +74,13 @@ Giả thuyết nói x bằng {{claim.value.x}}, còn 0 nghĩa là “không đ�
 
 ## Trang này đã đổi gì
 
+- 2026-12-27: sửa chương trình và chạy lại cả hai phép thử. Với x dương, trước đây mỗi lần vũ trụ lớn gấp đôi, chương trình cộng thêm một phần mật độ ở lần trước. Nay phần cộng thêm được tính theo mật độ hôm nay, đúng như đã đăng ký. T1 khớp nhất ở x âm nên không đổi. T2 khớp nhất ở x dương và nay khớp tốt hơn một chút, nên khoảng cách với giả thuyết tăng lên. Giả thuyết và các ngưỡng không đổi. Các lần chạy cũ vẫn được liệt kê theo phiên bản.
 - 2026-12-27: bản dài đầu tiên. Giả thuyết và các phép thử giữ nguyên như trước.
 - Nói rõ thêm về cách viết cũ: “chưa bị bác” ở T1 không có nghĩa là “được ủng hộ”. Năng lượng tối không đổi khớp T1 tốt hơn giả thuyết này một chút.
 
 ## Giới hạn của trang này
 
-Mình đọc phần tóm tắt của các bài báo ở trên, không đọc từng trang. Cả hai phép thử đều chưa dùng sao nổ. Phần vũ trụ trẻ trong T2 dùng một công thức gần đúng. Cùng một AI viết phép thử và bài này, và chưa có ai ngoài dự án chạy lại T2.
+Mình đọc phần tóm tắt của các bài báo ở trên, không đọc từng trang. Cả hai phép thử đều chưa dùng sao nổ. Phần vũ trụ trẻ trong T2 dùng một công thức gần đúng. Claude viết phép thử và bài gốc. Codex sửa cả hai. Chưa có ai ngoài dự án chạy lại T2.
 
 ## Đọc tiếp
 

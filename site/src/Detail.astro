@@ -51,11 +51,6 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
     </>}
     <strong> {t.label}</strong>
   </p>)}
-  {h.id==='H-0001' && <aside>
-    {vi ? 'Khi' : 'For'} <code>x &gt; 0</code>, {vi ? 'các chương trình dùng' : 'the programs use'} <code>(1+x)^log2(a)</code>
-    {vi ? ' thay cho hệ số trong công thức đã đăng ký. Một lần kiểm tra riêng dùng công thức đã đăng ký cho mọi x cho điểm chênh lệch T2 cao hơn một chút. Lần này không được ghi vào danh sách kết quả.'
-        : ' instead of the factor in the registered formula. A one-off check using the registered formula for every x gave a slightly larger T2 gap. It was not a recorded run.'}
-  </aside>}
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   {h.id==='H-0002' && <Sprouting {h} {ui} {lang}/>}
   {headings.length>0 && <article lang={h.page.lang}>

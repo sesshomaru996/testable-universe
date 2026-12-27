@@ -39,7 +39,7 @@ def nm(f,x0,st,it=400):
             else:
                 S=[S[0]]+[[S[0][j]+.5*(s[j]-S[0][j]) for j in range(n)] for s in S[1:]];F=[F[0]]+[f(s) for s in S[1:]]
     i=min(range(n+1),key=lambda i:F[i]);return S[i],F[i]
-def lawx(x): return lambda a:1+x*math.log(a,2) if x<=0 else (1+x)**math.log(a,2)
+def lawx(x): return lambda a:1+x*math.log(a,2)
 def laww(w): return lambda a:a**(-3*(1+w))
 def bao(dm,dh):
     s=0
@@ -50,10 +50,14 @@ def bao(dm,dh):
             u=(m-r['DM'][0])/r['DM'][1];v=(h-r['DH'][0])/r['DH'][1];k=r['r'];s+=(u*u+v*v-2*k*u*v)/(1-k*k)
     return s
 OR=9.1e-5
+class NoExpansion(ValueError): pass
+def expansion_rate(h2):
+    if not h2 > 0: raise NoExpansion("No expanding solution: H squared is nonpositive")
+    return math.sqrt(h2)
 def t1(p,law):
     om,hr=p # hr=H0*rd/100
-    if not .05<om<.9: return 1e9
-    E=lambda z:math.sqrt(OR*(1+z)**4+om*(1+z)**3+(1-om-OR)*law(1/(1+z)))
+    if not .1<=om<=.6: return 1e9
+    E=lambda z:expansion_rate(OR*(1+z)**4+om*(1+z)**3+(1-om-OR)*law(1/(1+z)))
     k=c/100/hr
     return bao(lambda z:k*integ(lambda q:1/E(q),0,z),lambda z:k/E(z))
 # --- T2
@@ -69,7 +73,7 @@ def inv3(m):
 IC=inv3(CV)
 def Hz(obh,h,law): # returns H(z)/100
     nu0=onu(1);ode=h*h-obh-og-nu0
-    return lambda z:math.sqrt(og*(1+z)**4+onu(1/(1+z))+obh*(1+z)**3+ode*law(1/(1+z)))
+    return lambda z:expansion_rate(og*(1+z)**4+onu(1/(1+z))+obh*(1+z)**3+ode*law(1/(1+z)))
 def theta(ob,obh,H,cal=1.):
     om=obh+onu(1);g1=.0783*ob**-.238/(1+39.5*ob**.763);g2=.560/(1+21.1*ob**1.81)
     zs=1048*(1+.00124*ob**-.738)*(1+g1*om**g2);R0=31500*ob*(2.7255/2.7)**-4
@@ -85,7 +89,10 @@ def t2(p,law,parts=False):
     d=(theta(ob,obh,H,CAL)[0]-MU[0],ob-MU[1],obh-MU[2]);m=sum(d[i]*IC[i][j]*d[j] for i in range(3) for j in range(3))
     return (b,m) if parts else b+m
 def fit(t,law,x0,st):
-    s,f=nm(lambda p:t(p,law),x0,st);return nm(lambda p:t(p,law),s,[q/5 for q in st])
+    def score(p):
+        try: return t(p,law)
+        except NoExpansion: return math.inf
+    s,f=nm(score,x0,st);return nm(score,s,[q/5 for q in st])
 def scan(t,L,lo,hi,x0,st):
     f=lambda v:fit(t,L(v),x0,st)[1];g=(5**.5-1)/2;a,b=lo,hi
     for _ in range(28):

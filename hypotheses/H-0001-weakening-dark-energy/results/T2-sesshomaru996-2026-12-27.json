@@ -1,0 +1,17 @@
+{
+  "test": "T2",
+  "version": "1.0.1",
+  "runner": {
+    "human": "@sesshomaru996",
+    "ai": "Codex"
+  },
+  "independent_of_author": false,
+  "rewritten": false,
+  "code": "python tests/t1_t2.py T2",
+  "machine": "python 3.14.11, Windows AMD64",
+  "ran_on": "2026-12-27",
+  "sanity": 0.3008,
+  "value": 33.4631,
+  "gain_over_baseline": -32.896,
+  "best_x": 0.0603
+}
