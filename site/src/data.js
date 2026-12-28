@@ -13,6 +13,7 @@ export function pageUrl(lang, path = '') {
 
 const extra = {
   en: {
+    'reader.note':'Articles gather what is already known. They are not hypotheses, so there is no test to run.', 'reader.more':'Read',
     'short.tests':'Tests',
     'nav.about':'About', 'nav.guide':'Guide', 'nav.contact':'Contact', 'nav.rerun':'Rerun a test',
     noMatch: 'No matches for these filters', copyFailed: 'Copy failed. Copy the selected command manually.',
@@ -50,6 +51,7 @@ const extra = {
     send: 'Sending via POST /v1/translations is not open yet. When it opens, use templates/translation.json with the same source_hash. Both routes use the same checks and review.',
   },
   vi: {
+    'reader.note':'Bài viết tổng hợp những điều đã biết. Đây không phải giả thuyết nên không có phép thử để chạy.', 'reader.more':'Đọc bài',
     'short.catalogue':'Giả thuyết', 'short.tests':'Phép thử',
     'nav.about':'Giới thiệu', 'nav.guide':'Hướng dẫn', 'nav.contact':'Liên hệ', 'nav.rerun':'Chạy lại phép thử',
     noMatch: 'Không có kết quả khớp với bộ lọc', copyFailed: 'Không sao chép được. Hãy tự sao chép lệnh đã chọn.',

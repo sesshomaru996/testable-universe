@@ -11,7 +11,7 @@ const filters = [
   ['language',ui['filter.language'],Object.entries(languages)],
 ];
 ---
-<ReaderLinks {base} {ui}/>
+<ReaderLinks {base} {ui} {lang}/>
 <form id="filters">
   {filters.map(([name,label,values]) => <label>{label}
     <select name={name}><option value="">{ui.all}</option>

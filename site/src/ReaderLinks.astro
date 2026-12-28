@@ -1,10 +1,29 @@
 ---
-import { readerPaths } from './data.js';
-const { base, ui } = Astro.props;
+import { toString } from 'mdast-util-to-string';
+import { article, facts, readerPaths } from './data.js';
+const { base, ui, lang } = Astro.props;
+const texts = import.meta.glob('./text/*.md', { query: '?raw', import: 'default', eager: true });
+// The teaser is the article's own first paragraph, so a new article needs nothing extra here.
+const teaser = path => toString(article(texts[`./text/${path}.${lang === 'vi' ? 'vi' : 'en'}.md`]
+  .replace(/\{\{fact\.(\w+)\}\}/g, (_, id) => facts.find(f => f.id === id).display[lang]))[0]);
+// Decorative cover per article; a new one gets the plain starfield until someone draws it.
+const art = {
+  'black-holes': '<ellipse cx="120" cy="50" rx="78" ry="17" transform="rotate(-9 120 50)"/><circle cx="120" cy="50" r="25" class="core"/><path d="M90 46a31 31 0 0 1 60-4"/>',
+  'faster-than-light': '<path d="M14 72 150 40M40 90 185 49M8 46 120 27M62 18l88-9"/><circle cx="178" cy="34" r="7" class="dot"/>',
+  'origin-of-the-universe': '<circle cx="120" cy="50" r="6" class="dot"/><circle cx="120" cy="50" r="20"/><circle cx="120" cy="50" r="38" stroke-dasharray="3 7"/><circle cx="120" cy="50" r="60" stroke-dasharray="1 9"/><path d="M120 34V6M134 58l30 18M106 58 76 76"/>',
+  'more-than-one-time': '<circle cx="96" cy="50" r="33"/><circle cx="144" cy="50" r="33" stroke-dasharray="4 6"/><path d="M96 29v21l15 8M144 29v21l-17 6"/>',
+};
+const stars = '<path d="M70 30h.1M112 68h.1M150 22h.1M188 58h.1M44 70h.1M206 30h.1M94 16h.1M166 82h.1" stroke-width="3"/><circle cx="120" cy="48" r="16"/>';
 ---
-<section>
+<section class="articles">
   <h2>{ui['reader.heading']}</h2>
+  <p>{ui['reader.note']}</p>
   <ul>
-    {readerPaths.map(path => <li><a href={base+path+'/'}>{ui['nav.'+path]}</a></li>)}
+    {readerPaths.map(path => <li><a class="panel" href={base+path+'/'}>
+      <svg viewBox="0 0 240 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={art[path] ?? stars}/>
+      <h3>{ui['nav.'+path]}</h3>
+      <p>{teaser(path)}</p>
+      <span>{ui['reader.more']} →</span>
+    </a></li>)}
   </ul>
 </section>

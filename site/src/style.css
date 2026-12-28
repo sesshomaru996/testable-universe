@@ -206,3 +206,21 @@ main footer strong {margin-bottom:.3rem}
 @media(max-width:44rem) {main footer {grid-template-columns:1fr 1fr}}
 main .sl-container>footer {margin-top:3rem}
 main footer [aria-current] {color:var(--ink)}
+.articles>p {margin-bottom:1.1rem}
+.articles ul {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:1rem}
+.articles li {margin:0;display:grid}
+.articles a {--hue:var(--violet);display:flex;flex-direction:column;overflow:hidden;padding:0;color:var(--soft);font-weight:400}
+.articles li:nth-child(4n+2) a {--hue:var(--mint)}
+.articles li:nth-child(4n+3) a {--hue:#f6bf94}
+.articles li:nth-child(4n) a {--hue:#9fd0ff}
+.articles svg {width:100%;height:7.5rem;fill:none;stroke:var(--hue);stroke-width:1.5;stroke-linecap:round;
+  background:url('/stars.svg'),radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--hue) 30%,transparent),transparent 72%),#0b1020}
+.articles svg .core {fill:#05070f}
+.articles svg .dot {fill:var(--hue)}
+.articles h3 {margin:1rem 1.1rem 0}
+.articles a>p {margin:.6rem 1.1rem 0;font-size:.93rem;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.articles a>span {margin:auto 1.1rem 0;padding:.9rem 0 1.1rem;color:var(--hue);font-weight:700;font-size:.9rem}
+.articles a:hover {border-color:var(--hue);box-shadow:0 8px 28px color-mix(in srgb,var(--hue) 22%,transparent)}
+@media(prefers-reduced-motion:no-preference) {.articles a:hover {transform:translateY(-4px)}}
+/* Phones: one swipeable row, so the articles don't bury what follows them. */
+@media(max-width:44rem) {.articles ul {grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem 0 .8rem}.articles li {scroll-snap-align:start}}
