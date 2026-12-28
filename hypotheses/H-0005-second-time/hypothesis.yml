@@ -1,7 +1,9 @@
 id: H-0005
 version: 1.0.0
 rules: 1.1.0
-stage: draft
+stage: registered
+registered_on: 2026-12-28
+lock: "1.0.0:ec3ab8a3ef0f"
 title: Could a second time direction leave a signal?
 topic: space-time
 level: advanced
@@ -18,5 +20,5 @@ prior_work:
 links:
   - {type: cites, to: H-0003@1.0.0, part: claim}
   - {type: cites, to: H-0004@1.0.0, part: claim}
-why_not_testable: "Draft for owner review. The proposed wave signature needs a stable model with a named source and a required minimum signal."
+why_not_testable: "The proposed wave signature needs a stable model with a named source and a required minimum signal."
 tests: []

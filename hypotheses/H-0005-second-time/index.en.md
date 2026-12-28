@@ -5,9 +5,9 @@ lang: en
 
 **In one sentence.** A second independent timelike direction is physically accessible through a wave mode with nonzero momentum along it.
 
-**What would show this is wrong.** Proposal for the owner to approve: choose a stable model in which a named source must excite that mode. Fix the frequency offset, operating band and minimum received amplitude before observing new data. At fixed wavelength the new branch must sit below the ordinary massless branch by the fixed offset in squared frequency. If the independent receivers see only the ordinary branch and their upper bound at the predicted branch excludes the model's minimum amplitude across the chosen band, the proposed version fails.
+**What would show this is wrong.** choose a stable model in which a named source must excite that mode. Fix the frequency offset, operating band and minimum received amplitude before observing new data. At fixed wavelength the new branch must sit below the ordinary massless branch by the fixed offset in squared frequency. If the independent receivers see only the ordinary branch and their upper bound at the predicted branch excludes the model's minimum amplitude across the chosen band, the proposed version fails.
 
-**What this does not say.** This is a draft, not a registered condition. There is no experiment to run here. The proposal does not say that a boost reveals another time or that every theory written with two time coordinates predicts this mode.
+**What this does not say.** The claim is registered, but no test is. There is no experiment to run here. The proposal does not say that a boost reveals another time or that every theory written with two time coordinates predicts this mode.
 
 ## Short answer
 
@@ -37,6 +37,7 @@ Compare with one-time wave propagation in a setup that recovers the ordinary bra
 
 ## What changed on this page
 
+- 2026-12-28: the owner approved the claim and it was registered. There is still no test to run.
 - 2026-12-28: drafted the claim and proposed wrong-condition for owner review. Nothing is locked.
 
 ## Limits of this page

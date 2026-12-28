@@ -5,7 +5,7 @@ lang: en
 
 **In one sentence.** The universe runs like a program whose faults can temporarily change a physical rule in a detectable way.
 
-**What would show this is wrong.** Proposal for the owner to approve: define a repeatable trigger that the proposed update rule says must cause a temporary step in the fine-structure constant, followed by a return. Fix the step's sign, minimum size, duration and propagation delays before recording new trials. Compare triggered trials with sham trials in which the trigger is absent. If independent clock ratios calibrated to see the minimum step show no excursion of the predicted shape at the scheduled times, and the upper bound lies below that minimum, the trigger version fails.
+**What would show this is wrong.** define a repeatable trigger that the proposed update rule says must cause a temporary step in the fine-structure constant, followed by a return. Fix the step's sign, minimum size, duration and propagation delays before recording new trials. Compare triggered trials with sham trials in which the trigger is absent. If independent clock ratios calibrated to see the minimum step show no excursion of the predicted shape at the scheduled times, and the upper bound lies below that minimum, the trigger version fails.
 
 **What this does not say.** There is no model of a particular trigger yet and no test to run. A hidden programmer free to change every record would not make this prediction, so a null result would not address that story.
 
@@ -37,6 +37,7 @@ First reproduce the baseline behavior and inject known perturbations to check se
 
 ## What changed on this page
 
+- 2026-12-28: the owner approved the claim and it was registered. There is still no test to run.
 - 2026-12-28: drafted the claim and proposed wrong-condition for owner review. Nothing is locked.
 
 ## Limits of this page

@@ -1,7 +1,7 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "6e2765ce7bf9"
+source_hash: "8b91408c0669"
 translated_by: {human: "@sesshomaru996", ai: "Codex"}
 checked_by: none
 ---
@@ -9,7 +9,7 @@ checked_by: none
 
 **Trong một câu.** Vũ trụ chạy như một chương trình mà lỗi có thể làm thay đổi tạm thời một quy tắc vật lý theo cách đo được.
 
-**Điều gì cho thấy ý này sai.** Đề xuất để chủ dự án duyệt: định nghĩa một tác nhân có thể lặp lại mà quy tắc cập nhật đề xuất nói rằng bắt buộc làm hằng số cấu trúc tinh tế nhảy lên hoặc xuống tạm thời rồi trở về. Chốt dấu, độ lớn tối thiểu, thời gian duy trì và độ trễ lan truyền trước khi ghi dữ liệu mới. So những lượt có tác nhân với những lượt đối chứng không có tác nhân. Nếu các tỉ số đồng hồ độc lập đã hiệu chuẩn để thấy bước nhảy tối thiểu mà vẫn không thấy dạng sai lệch dự đoán vào các lúc đã định, và giới hạn trên thấp hơn mức tối thiểu ấy, phiên bản có tác nhân không đứng vững.
+**Điều gì cho thấy ý này sai.** định nghĩa một tác nhân có thể lặp lại mà quy tắc cập nhật đề xuất nói rằng bắt buộc làm hằng số cấu trúc tinh tế nhảy lên hoặc xuống tạm thời rồi trở về. Chốt dấu, độ lớn tối thiểu, thời gian duy trì và độ trễ lan truyền trước khi ghi dữ liệu mới. So những lượt có tác nhân với những lượt đối chứng không có tác nhân. Nếu các tỉ số đồng hồ độc lập đã hiệu chuẩn để thấy bước nhảy tối thiểu mà vẫn không thấy dạng sai lệch dự đoán vào các lúc đã định, và giới hạn trên thấp hơn mức tối thiểu ấy, phiên bản có tác nhân không đứng vững.
 
 **Điều chưa nói.** Chưa có mô hình nêu một tác nhân cụ thể và chưa có phép thử để chạy. Người lập trình ẩn có thể sửa mọi bản ghi tùy ý sẽ không đưa ra dự đoán bắt buộc này, nên không thấy tín hiệu cũng không đụng tới câu chuyện đó.
 
@@ -41,6 +41,7 @@ Trước hết tái lập đáp ứng chuẩn rồi đưa vào nhiễu có độ
 
 ## Trang này đã đổi gì
 
+- 2026-12-28: chủ dự án duyệt mệnh đề và đã đăng ký. Vẫn chưa có phép thử để chạy.
 - 2026-12-28: viết nháp mệnh đề và đề xuất điều kiện sai để chủ dự án xem. Chưa khóa gì.
 
 ## Giới hạn của trang này

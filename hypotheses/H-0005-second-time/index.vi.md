@@ -1,7 +1,7 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "f556e092e96c"
+source_hash: "fe5f9e84d506"
 translated_by: {human: "@sesshomaru996", ai: "Codex"}
 checked_by: none
 ---
@@ -9,9 +9,9 @@ checked_by: none
 
 **Trong một câu.** Có thể tiếp cận một chiều thời gian độc lập thứ hai qua một mode sóng có động lượng khác không dọc theo chiều đó.
 
-**Điều gì cho thấy ý này sai.** Đề xuất để chủ dự án duyệt: chọn một mô hình ổn định trong đó một nguồn xác định buộc phải kích thích mode ấy. Chốt độ lệch tần số, dải làm việc và biên độ thu nhỏ nhất trước khi quan sát dữ liệu mới. Tại bước sóng cố định, nhánh mới phải có bình phương tần số thấp hơn nhánh không khối lượng thông thường một lượng đã chốt. Nếu các máy thu độc lập chỉ thấy nhánh thông thường, và giới hạn trên tại nhánh dự đoán thấp hơn biên độ tối thiểu của mô hình trên cả dải đã chọn, phiên bản đề xuất không đứng vững.
+**Điều gì cho thấy ý này sai.** chọn một mô hình ổn định trong đó một nguồn xác định buộc phải kích thích mode ấy. Chốt độ lệch tần số, dải làm việc và biên độ thu nhỏ nhất trước khi quan sát dữ liệu mới. Tại bước sóng cố định, nhánh mới phải có bình phương tần số thấp hơn nhánh không khối lượng thông thường một lượng đã chốt. Nếu các máy thu độc lập chỉ thấy nhánh thông thường, và giới hạn trên tại nhánh dự đoán thấp hơn biên độ tối thiểu của mô hình trên cả dải đã chọn, phiên bản đề xuất không đứng vững.
 
-**Điều chưa nói.** Đây là bản nháp, chưa đăng ký điều kiện. Không có thí nghiệm nào để chạy ở đây. Đề xuất không nói rằng đổi hệ chuyển động sẽ lộ thêm thời gian, hoặc mọi lý thuyết viết với hai tọa độ thời gian đều dự đoán mode này.
+**Điều chưa nói.** Mệnh đề đã đăng ký, nhưng chưa có phép thử nào. Không có thí nghiệm nào để chạy ở đây. Đề xuất không nói rằng đổi hệ chuyển động sẽ lộ thêm thời gian, hoặc mọi lý thuyết viết với hai tọa độ thời gian đều dự đoán mode này.
 
 ## Trả lời ngắn
 
@@ -41,6 +41,7 @@ So với sóng truyền trong một chiều thời gian, ở thiết bị đã �
 
 ## Trang này đã đổi gì
 
+- 2026-12-28: chủ dự án duyệt mệnh đề và đã đăng ký. Vẫn chưa có phép thử để chạy.
 - 2026-12-28: viết nháp mệnh đề và đề xuất điều kiện sai để chủ dự án xem. Chưa khóa gì.
 
 ## Giới hạn của trang này
