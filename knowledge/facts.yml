@@ -130,3 +130,10 @@
 - {id: s_noloop, kind: simulated, what: {en: "Repeating a loop forbidden", vi: "Cấm quay lại vòng lặp"}, count: later/H-0002-self-sprouting/runs/ban10.txt}
 - {id: s_sown, kind: simulated, what: {en: "Nine self-copying strings sown at the start", vi: "Gieo sẵn chín chuỗi tự chép"}, count: later/H-0002-self-sprouting/runs/sow.txt}
 - {id: s_sown_dim, kind: simulated, what: {en: "Sown, with a tenth of the starlight", vi: "Gieo sẵn, ánh sao còn một phần mười"}, count: later/H-0002-self-sprouting/runs/sowlight01.txt}
+- id: cmd_hidden
+  value: "60"
+  unit: {en: "of 241", vi: "trong số 241"}
+  what: {en: "Patients with no observable response to commands who did respond on brain scans or recordings", vi: "Bệnh nhân không biểu lộ phản ứng trước yêu cầu nhưng có tín hiệu đáp ứng trên ảnh hoặc bản ghi não"}
+  kind: measured
+  source: {name: "Bodien and others 2024, abstract", url: "https://doi.org/10.1056/NEJMoa2400645"}
+  read: 2026-12-28

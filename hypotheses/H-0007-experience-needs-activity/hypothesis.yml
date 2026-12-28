@@ -1,0 +1,40 @@
+id: H-0007
+version: 1.0.0
+rules: 1.1.0
+stage: draft
+registered_on:
+lock: ""
+title: Does experience require a particular kind of physical activity?
+topic: life
+level: beginner
+author: {human: "@sesshomaru996", ai: "Claude and Codex, drafted the claim, wrong-condition and text"}
+written_in: vi
+claim:
+  formula: "Experience occurs only where physical processes are organised and working in particular ways."
+  value: {}
+  consequence: "No experience occurs without such an organisation at work. A reliably documented case without the activity fixed as necessary in a specific version would count against that version."
+baseline: {name: "", value: {}}
+prior_work:
+  - "https://arxiv.org/abs/1807.06209"
+  - "https://doi.org/10.1038/s41559-024-02461-1"
+  - "https://plato.stanford.edu/entries/physicalism/"
+  - "https://plato.stanford.edu/entries/idealism/"
+  - "https://plato.stanford.edu/entries/panpsychism/"
+  - "https://consc.net/papers/facing.html"
+  - "https://doi.org/10.1038/s41586-025-08888-1"
+  - "https://doi.org/10.1056/NEJMoa2400645"
+  - "https://doi.org/10.1126/scitranslmed.3006294"
+  - "https://doi.org/10.1016/j.resuscitation.2023.109903"
+  - "https://sites.google.com/nyu.edu/nydeclaration/declaration"
+  - "https://arxiv.org/abs/1902.05080"
+  - "https://arxiv.org/abs/quant-ph/9907009"
+  - "https://arxiv.org/abs/quant-ph/0005025"
+links: []
+why_not_testable: >-
+  The broad claim does not yet specify a measurable kind of activity that must
+  be present. The page proposes a wrong-condition for a narrower version, but
+  the activity, recording sensitivity, scoring and above-chance threshold
+  have not been fixed, and the owner has not approved the condition. Whether
+  isolated particles feel nothing cannot be tested by behaviour that competing
+  views predict equally well.
+tests: []
