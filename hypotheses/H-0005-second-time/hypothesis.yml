@@ -1,0 +1,22 @@
+id: H-0005
+version: 1.0.0
+rules: 1.1.0
+stage: draft
+title: Could a second time direction leave a signal?
+topic: space-time
+level: advanced
+author: {human: "@sesshomaru996", ai: "Codex, drafted both languages and proposed a wrong-condition"}
+written_in: vi
+claim:
+  formula: "A second independent timelike direction is physically accessible through a wave mode with nonzero momentum along it."
+  value: {}
+  consequence: "The proposed version would produce an extra branch in a wave's frequency and wavelength relation."
+baseline: {name: "One timelike dimension with standard wave propagation and calibrated instrument response", value: {}}
+prior_work:
+  - "https://arxiv.org/abs/gr-qc/9702052"
+  - "https://arxiv.org/abs/hep-th/0008164"
+links:
+  - {type: cites, to: H-0003@1.0.0, part: claim}
+  - {type: cites, to: H-0004@1.0.0, part: claim}
+why_not_testable: "Draft for owner review. The proposed wave signature needs a stable model with a named source and a required minimum signal."
+tests: []

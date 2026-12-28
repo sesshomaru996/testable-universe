@@ -54,6 +54,9 @@ def export():
                 items=[record(h, items, langs, shared) for h in public.values()])
 
 
+READER_ARTICLES = ('origin-of-the-universe', 'more-than-one-time')
+
+
 class LinkCheck(HTMLParser):
     def __init__(self, page, files):
         super().__init__()
@@ -73,11 +76,30 @@ class LinkCheck(HTMLParser):
 
 
 def self_check(data):
+    for slug in READER_ARTICLES:
+        en = read(SITE / f'src/text/{slug}.en.md')
+        vi = read(SITE / f'src/text/{slug}.vi.md')
+        errors = translations.compare(en, vi)
+        assert not errors, f'{slug}: {errors}'
+        assert 1500 <= len(en.split()) <= 3000, f'{slug}: English article length'
+
     dist = SITE / 'dist'
     if dist.exists():
         sitemap = (dist / 'sitemap-0.xml').read_text(encoding='utf8')
         assert '<loc>https://testableuniverse.com/</loc>' in sitemap, 'Missing English homepage'
         assert 'testableuniverse.com/en/' not in sitemap, 'Legacy URL in sitemap'
+        for base in ('/', '/vi/'):
+            for slug in READER_ARTICLES:
+                path = f'{base}{slug}/'
+                assert f'<loc>https://testableuniverse.com{path}</loc>' in sitemap, f'Missing {path}'
+                html = read(dist / path.lstrip('/') / 'index.html')
+                assert '<article class="reading prose">' in html, f'{path}: did not render an article'
+                assert not CALL.search(html), f'{path}: unresolved fact'
+                for hid in ('H-0001', 'H-0002', 'H-0003', 'H-0004'):
+                    assert f'href="{base}h/{hid}/"' in html, f'{path}: missing local link to {hid}'
+                for source in (base, base + 'hypotheses/', base + 'guide/'):
+                    html = read(dist / source.lstrip('/') / 'index.html')
+                    assert f'href="{path}"' in html, f'{source}: missing link to {path}'
         files = {'/' + p.relative_to(dist).as_posix() for p in dist.rglob('*') if p.is_file()}
         for page in dist.rglob('*.html'):
             path = page.relative_to(dist).as_posix().removesuffix('index.html')

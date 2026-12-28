@@ -1,6 +1,7 @@
 ---
 import { catalogue, languages } from './data.js';
 import Card from './Card.astro';
+import ReaderLinks from './ReaderLinks.astro';
 const { items, ui, lang, base } = Astro.props;
 const options = list => list.map(o => [o.id, o[lang]]);
 const filters = [
@@ -10,6 +11,7 @@ const filters = [
   ['language',ui['filter.language'],Object.entries(languages)],
 ];
 ---
+<ReaderLinks {base} {ui}/>
 <form id="filters">
   {filters.map(([name,label,values]) => <label>{label}
     <select name={name}><option value="">{ui.all}</option>

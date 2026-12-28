@@ -1,0 +1,10 @@
+---
+import { readerPaths } from './data.js';
+const { base, ui } = Astro.props;
+---
+<section>
+  <h2>{ui['reader.heading']}</h2>
+  <ul>
+    {readerPaths.map(path => <li><a href={base+path+'/'}>{ui['nav.'+path]}</a></li>)}
+  </ul>
+</section>

@@ -1,9 +1,9 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "5ad9b7f35dac"
-translated_by: {human: "@sesshomaru996", ai: "Claude"}
-checked_by: "@sesshomaru996"
+source_hash: "336f796de8b1"
+translated_by: {human: "@sesshomaru996", ai: "Claude and Codex"}
+checked_by: none
 ---
 # Có phải một chiều không gian đã trở thành thời gian?
 
@@ -30,7 +30,7 @@ checked_by: "@sesshomaru996"
 
 `space and time:  -dt² + dx² + dy² + dz²`
 
-Dòng trên là bốn chiều không gian, dòng dưới là không gian và thời gian. Chính dấu trừ đó khiến bạn đi về chỗ cũ được, nhưng không về lúc cũ được. Nếu nó là dấu cộng, “trước” và “sau” cũng chỉ là hai hướng như trái và phải.
+Dòng trên là bốn chiều không gian, dòng dưới là không gian và thời gian. Dấu trừ giúp phân biệt tại chỗ đường đi của đồng hồ hay tín hiệu ánh sáng với đường kiểu không gian. Chỉ riêng dấu ấy không loại được mọi đường kiểu thời gian khép kín trong mọi hình học. Nếu chỉ có dấu cộng thì công thức không có nón ánh sáng hay hướng thời gian nào cả, chứ không phải có hai hướng thời gian như trái và phải.
 
 **Điều tác giả đề xuất.** Lúc đầu mọi dấu đều là cộng. Rồi một dấu lật, và từ đó mới có chuyện gì xảy ra “tiếp theo”. Vì vậy câu hỏi “trước đó có gì?” mất nghĩa ở mép ấy, giống như hỏi “phía bắc của Bắc Cực”.
 
@@ -80,6 +80,7 @@ Dòng trên là bốn chiều không gian, dòng dưới là không gian và th�
 
 ## Trang này đã đổi gì
 
+- 2026-12-28: làm rõ rằng dấu trong mêtric phân biệt đường kiểu không gian và kiểu thời gian tại chỗ, chứ không cấm vòng thời gian trên toàn cục. Mệnh đề đã đăng ký giữ nguyên.
 - 2026-12-27: bản dài đầu tiên, thêm công thức, lỗ đen, phần so sánh và các giả thuyết khác. Ý chính giữ nguyên như trước.
 - Phần nói về Bolliet và cộng sự được cố ý viết hẹp: một phiên bản bị loại, không phải cả ý tưởng.
 

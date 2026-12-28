@@ -21,6 +21,10 @@ import holesEn from '../text/black-holes.en.md?raw';
 import holesVi from '../text/black-holes.vi.md?raw';
 import fasterEn from '../text/faster-than-light.en.md?raw';
 import fasterVi from '../text/faster-than-light.vi.md?raw';
+import originEn from '../text/origin-of-the-universe.en.md?raw';
+import originVi from '../text/origin-of-the-universe.vi.md?raw';
+import timeEn from '../text/more-than-one-time.en.md?raw';
+import timeVi from '../text/more-than-one-time.vi.md?raw';
 import contactEn from '../text/contact.en.md?raw';
 import contactVi from '../text/contact.vi.md?raw';
 import rerunText from '../../../docs/RERUN.md?raw';
@@ -38,8 +42,18 @@ export function getStaticPaths() {
 const { ctx, path } = Astro.props;
 const { lang } = ctx;
 const vi = lang==='vi';
-const prose = vi ? {about:aboutVi, guide:guideVi, 'black-holes':holesVi, 'faster-than-light':fasterVi, contact:contactVi} : {about:aboutEn, guide:guideEn, 'black-holes':holesEn, 'faster-than-light':fasterEn, contact:contactEn};
-const blocks = prose[path] && article(prose[path]);
+const prose = {
+  about: [aboutEn, aboutVi],
+  guide: [guideEn, guideVi],
+  'black-holes': [holesEn, holesVi],
+  'faster-than-light': [fasterEn, fasterVi],
+  'origin-of-the-universe': [originEn, originVi],
+  'more-than-one-time': [timeEn, timeVi],
+  contact: [contactEn, contactVi],
+};
+const text = prose[path]?.[vi ? 1 : 0];
+const blocks = text && article(text.replace(/\{\{fact\.(\w+)\}\}/g,
+  (_, id) => facts.find(f => f.id === id).display[lang]));
 const h = ctx.items.find(item => path === 'h/'+item.id);
 const rerun = path==='rerun' && article(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]);
 const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);

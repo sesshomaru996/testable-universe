@@ -1,0 +1,21 @@
+id: H-0006
+version: 1.0.0
+rules: 1.1.0
+stage: draft
+title: Does the universe run like a program that has faults?
+topic: origin
+level: intermediate
+author: {human: "@sesshomaru996", ai: "Codex, drafted both languages and proposed a wrong-condition"}
+written_in: vi
+claim:
+  formula: "The universe runs like a program whose faults can temporarily change a physical rule in a detectable way."
+  value: {}
+  consequence: "The proposed version would leave repeatable, synchronized excursions in independent clock ratios."
+baseline: {name: "Stable dimensionless constants with ordinary clock responses and measured instrument noise", value: {}}
+prior_work:
+  - "https://arxiv.org/abs/1210.1847v2"
+  - "https://arxiv.org/abs/2010.06620v2"
+links:
+  - {type: cites, to: H-0004@1.0.0, part: claim}
+why_not_testable: "Draft for owner review. The proposed clock comparison needs an update rule that predicts a trigger and a required minimum signal."
+tests: []

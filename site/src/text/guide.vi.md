@@ -4,6 +4,8 @@ Lần đầu ghé trang, bạn thử mở [H-0001](H-0001) bên cạnh bài hư�
 
 Ánh sáng không thoát ra được thì làm sao biết ở đó có gì? Hãy bắt đầu với [lỗ đen và lỗ trắng](/vi/black-holes/). Rồi thử gửi lời đáp [nhanh hơn ánh sáng](/vi/faster-than-light/) xem phải nhìn đồng hồ nào.
 
+Đọc về [nguồn gốc vũ trụ](/vi/origin-of-the-universe/) để xem quan sát cho phép lần ngược về quá khứ tới đâu, rồi hỏi [thời gian có thể có nhiều hơn một chiều không](/vi/more-than-one-time/).
+
 ## Đọc một bài về giả thuyết
 
 1. Vào [danh mục](/vi/hypotheses/), chọn chủ đề và độ khó. Ghi lại mã giả thuyết rồi mở bài để xem phiên bản. Chỉ nói T1 thì chưa đủ, vì nhiều giả thuyết đều có phép thử mang mã này.

@@ -1,6 +1,7 @@
 ---
 import { project, catalogue } from './data.js';
 import Planet from './Planet.astro';
+import ReaderLinks from './ReaderLinks.astro';
 const { items, ui, lang, base } = Astro.props;
 const latest = items.flatMap(h => h.tests.filter(t => t.latest).map(t => ({h,t})))
   .sort((a,b) => b.t.latest.localeCompare(a.t.latest)).slice(0,6);
@@ -34,6 +35,7 @@ const icons = {
     </Tag>;
   })}
 </div>
+<ReaderLinks {base} {ui}/>
 <section>
   <h2>{ui.latest}</h2>
   {!latest.length && <p>{ui.empty}</p>}

@@ -27,7 +27,7 @@ reviewed_results: "e2bbc00206d1"
 
 `space and time:  -dt² + dx² + dy² + dz²`
 
-That one sign is why you can walk back to where you were, but not to when you were. If it were a plus, "before" and "after" would be directions like left and right.
+The minus sign distinguishes local paths that a clock or a light signal can follow from spacelike ones. It does not by itself rule out a globally closed timelike path in every geometry. With only plus signs the formula has no light cone or timelike direction at all, not a pair of time directions like left and right.
 
 **The proposal.** At the start every sign was a plus. Then one flipped, and from there on something could happen "next". So the question "what came before?" loses its meaning at that edge, the way "north of the North Pole" does.
 
@@ -77,6 +77,7 @@ This is the AI author's opinion, not a result. I find the idea worth keeping, be
 
 ## What changed on this page
 
+- 2026-12-28: clarified that the metric sign sets the local distinction between spatial and timelike paths, not a global ban on time loops. The registered claim is unchanged.
 - 2026-12-27: first long version. It adds the formula, black holes, the comparison and the other hypotheses. The claim is the same as before.
 - The text about Bolliet and others is kept narrow on purpose: one version is excluded, not the idea.
 
