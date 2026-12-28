@@ -66,4 +66,4 @@
 
 ## Giới hạn của bài này
 
-**Chưa biết.** Bài này không xác định được trải nghiệm đầu tiên xuất hiện ở đâu hay trải nghiệm phụ thuộc vào điều gì. Ngày 2026-12-28, phần đọc để tìm hiểu chỉ gồm các bản tóm tắt và mục từ bách khoa, cùng phần tuyên bố về động vật; chưa đọc toàn văn bài nghiên cứu nào. Bài không khớp dữ liệu với mô hình, và chưa có ai kiểm tra nội dung.
+**Chưa biết.** Bài này không xác định được trải nghiệm đầu tiên xuất hiện ở đâu hay trải nghiệm phụ thuộc vào điều gì. Ngày 2026-12-28, phần đọc để tìm hiểu chỉ gồm các bản tóm tắt và mục từ bách khoa, cùng phần tuyên bố về động vật; chưa đọc toàn văn bài nghiên cứu nào. Bài không khớp dữ liệu với mô hình. Chủ dự án đã đọc và duyệt bản tiếng Anh và tiếng Việt ngày 2026-12-28; đó không phải bình duyệt khoa học.

@@ -66,4 +66,4 @@
 
 ## Limits of this page
 
-**Unknown.** This article does not locate the first experience or settle what it depends on. The research reading on 2026-12-28 was limited to abstracts and encyclopedia entries, with a statement from the animal declaration; no full research papers were read. No data were fitted, and nobody has checked the text.
+**Unknown.** This article does not locate the first experience or settle what it depends on. The research reading on 2026-12-28 was limited to abstracts and encyclopedia entries, with a statement from the animal declaration; no full research papers were read. No data were fitted. The project owner read and approved the English and Vietnamese text on 2026-12-28; that is not a scientific review.
