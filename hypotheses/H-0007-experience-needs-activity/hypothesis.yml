@@ -1,9 +1,9 @@
 id: H-0007
 version: 1.0.0
 rules: 1.1.0
-stage: draft
-registered_on:
-lock: ""
+stage: registered
+registered_on: 2026-12-28
+lock: "1.0.0:5a99a895803e"
 title: Does experience require a particular kind of physical activity?
 topic: life
 level: beginner
@@ -34,7 +34,7 @@ why_not_testable: >-
   The broad claim does not yet specify a measurable kind of activity that must
   be present. The page proposes a wrong-condition for a narrower version, but
   the activity, recording sensitivity, scoring and above-chance threshold
-  have not been fixed, and the owner has not approved the condition. Whether
+  have not been fixed. Whether
   isolated particles feel nothing cannot be tested by behaviour that competing
   views predict equally well.
 tests: []

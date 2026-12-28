@@ -1,7 +1,7 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "f012ab5fb360"
+source_hash: "fca2bb41198d"
 translated_by: {human: "@sesshomaru996", ai: "Claude and Codex"}
 checked_by: none
 ---
@@ -9,7 +9,7 @@ checked_by: none
 
 **Trong một câu.** Trải nghiệm chỉ xuất hiện ở nơi các quá trình vật lý được tổ chức và vận hành theo những cách nhất định; nếu không có kiểu tổ chức ấy đang hoạt động thì không có trải nghiệm.
 
-**Điều gì cho thấy ý này sai.** Với một phiên bản nêu rõ dạng hoạt động não cần có, phản ví dụ được đề xuất là người tham gia nhiều lần báo đúng mục tiêu chọn ngẫu nhiên, dù mục tiêu chỉ xuất hiện khi bản ghi đủ tốt cho thấy dạng hoạt động ấy vắng mặt. Kết quả phải vượt ngưỡng cao hơn mức đoán mò đã định trước, và một nhóm độc lập phải thu được kết quả tương tự với cùng các biện pháp kiểm soát. Đây mới là đề xuất, chưa đăng ký hay khoá. Chủ dự án phải duyệt trước khi nó có thể trở thành phép thử của dự án.
+**Điều gì cho thấy ý này sai.** Với một phiên bản nêu rõ dạng hoạt động não cần có, phản ví dụ được đề xuất là người tham gia nhiều lần báo đúng mục tiêu chọn ngẫu nhiên, dù mục tiêu chỉ xuất hiện khi bản ghi đủ tốt cho thấy dạng hoạt động ấy vắng mặt. Kết quả phải vượt ngưỡng cao hơn mức đoán mò đã định trước, và một nhóm độc lập phải thu được kết quả tương tự với cùng các biện pháp kiểm soát. Chủ dự án đã duyệt mệnh đề và điều kiện này. Hiện vẫn chưa có phép thử nào để chạy.
 
 **Điều chưa nói.** Chủ dự án còn giả định từng hạt riêng lẻ không cảm thấy gì. Nếu một cách giải thích theo thuyết toàn tâm cho rằng các hạt có trải nghiệm nhưng dự đoán đúng y những hành vi mà cách giải thích ngược lại dự đoán, thì không hành vi nào ta quan sát được có thể phân biệt hai bên. Phép thử này không thể bác bỏ phần giả định đó. Mệnh đề không nói mọi hệ có tổ chức đều có cảm giác, hay phải có phản ứng bên ngoài mới có trải nghiệm.
 
@@ -51,11 +51,12 @@ Khi bắt đầu mỗi khoảng có mục tiêu, hệ thống tự động chọ
 
 ## Trang này đã đổi gì
 
-- 2026-12-28: bản nháp đầu tiên của mệnh đề và điều kiện bác bỏ đề xuất. Chưa khoá nội dung nào và chưa đăng ký phép thử.
+- 2026-12-28: chủ dự án duyệt mệnh đề và điều kiện sai, giả thuyết được đăng ký. Hiện vẫn chưa có phép thử nào để chạy.
+- 2026-12-28: bản nháp đầu tiên của mệnh đề và điều kiện bác bỏ đề xuất.
 
 ## Giới hạn của trang này
 
-Ngày 2026-12-28, chúng tôi chỉ đọc tóm tắt các bài nghiên cứu, chưa đọc toàn văn. Chưa phân tích bản ghi hay khớp dữ liệu với mô hình. Chưa có ai kiểm tra nội dung. Phương pháp ghi, ngưỡng và các biện pháp kiểm soát vẫn cần được xác định cụ thể; điều kiện bác bỏ cần được chủ dự án duyệt.
+Ngày 2026-12-28, chúng tôi chỉ đọc tóm tắt các bài nghiên cứu, chưa đọc toàn văn. Chưa phân tích bản ghi hay khớp dữ liệu với mô hình. Chưa có ai kiểm tra nội dung. Phương pháp ghi, ngưỡng và các biện pháp kiểm soát vẫn cần được xác định cụ thể trước khi có thể lập phép thử.
 
 ## Đọc tiếp
 

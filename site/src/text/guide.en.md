@@ -4,7 +4,7 @@ For a first visit, open [H-0001](H-0001) alongside this guide. Try answering one
 
 How do we know something is there if light cannot escape? Start with [black holes and white holes](/black-holes/). Then try sending a reply [faster than light](/faster-than-light/) and see which clock matters.
 
-Go back to [the origin of the universe](/origin-of-the-universe/) to see how far observations let us rewind, then ask [whether time could have more than one dimension](/more-than-one-time/).
+Go back to [the origin of the universe](/origin-of-the-universe/) to see how far observations let us rewind, then ask [whether time could have more than one dimension](/more-than-one-time/). After that, ask [whether matter or mind comes first](/matter-or-mind/).
 
 ## Read a hypothesis
 

@@ -6,7 +6,7 @@ reviewed_results: "e2bbc00206d1"
 
 **In one sentence.** Experience occurs only where physical processes are organised and working in particular ways; without that organisation at work, there is no experience.
 
-**What would show this is wrong.** For a version that names a required kind of brain activity, the proposed counterexample is a reliable run of correct reports about randomly chosen targets presented only while adequate recordings show that activity was absent. Reports must clear a threshold set in advance above chance, and an independent team must get the same result under the same controls. This condition is proposed, not registered or locked. The owner must approve it before it can become a project test.
+**What would show this is wrong.** For a version that names a required kind of brain activity, the proposed counterexample is a reliable run of correct reports about randomly chosen targets presented only while adequate recordings show that activity was absent. Reports must clear a threshold set in advance above chance, and an independent team must get the same result under the same controls. The owner approved the claim and this condition. There is still no test to run.
 
 **What this does not say.** The owner also supposes that single particles feel nothing. If a panpsychist account gives particles experience but predicts exactly the same behaviour as an account that denies it, no behaviour we can observe can tell those accounts apart. This test could not reject that part of the supposition. The claim does not say that every organised system feels or that an outward response is necessary for experience.
 
@@ -48,11 +48,12 @@ This is the AI author's opinion, not a result. We would look first at what the b
 
 ## What changed on this page
 
-- 2026-12-28: first draft of the claim and proposed wrong-condition. Neither is locked; no test has been registered.
+- 2026-12-28: the owner approved the claim and the wrong-condition, and it was registered. There is still no test to run.
+- 2026-12-28: first draft of the claim and proposed wrong-condition.
 
 ## Limits of this page
 
-We read research abstracts, not full papers, on 2026-12-28. No recordings were analysed and no data were fitted. Nobody has checked the text. The recording method, threshold and controls still need to be specified and the owner must approve the wrong-condition.
+We read research abstracts, not full papers, on 2026-12-28. No recordings were analysed and no data were fitted. Nobody has checked the text. The recording method, threshold and controls still need to be specified before there can be a test.
 
 ## Read next
 
