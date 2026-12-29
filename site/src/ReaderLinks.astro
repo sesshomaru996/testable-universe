@@ -8,6 +8,7 @@ const teaser = path => toString(article(texts[`./text/${path}.${lang === 'vi' ? 
   .replace(/\{\{fact\.(\w+)\}\}/g, (_, id) => facts.find(f => f.id === id).display[lang]))[0]);
 // Decorative cover per article; a new one gets the plain starfield until someone draws it.
 const art = {
+  'matter-or-mind': '<path d="M119 14a36 36 0 0 0 0 72zM128 16l25 12-8 25 20 14-33 17-4-68m0 0 17 37-13 31m21-56 12 39"/><circle class="dot" cx="145" cy="53" r="4"/><circle cx="99" cy="50" r="7"/>',
   'black-holes': '<ellipse cx="120" cy="50" rx="78" ry="17" transform="rotate(-9 120 50)"/><circle cx="120" cy="50" r="25" class="core"/><path d="M90 46a31 31 0 0 1 60-4"/>',
   'faster-than-light': '<path d="M14 72 150 40M40 90 185 49M8 46 120 27M62 18l88-9"/><circle cx="178" cy="34" r="7" class="dot"/>',
   'origin-of-the-universe': '<circle cx="120" cy="50" r="6" class="dot"/><circle cx="120" cy="50" r="20"/><circle cx="120" cy="50" r="38" stroke-dasharray="3 7"/><circle cx="120" cy="50" r="60" stroke-dasharray="1 9"/><path d="M120 34V6M134 58l30 18M106 58 76 76"/>',

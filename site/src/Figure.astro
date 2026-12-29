@@ -8,8 +8,8 @@ const path = `./figures/${name}.js`;
 const figure = figures[path]?.default;
 const l = lang === 'vi' ? 'vi' : 'en';
 const word = l === 'vi'
-  ? { start: 'Chạy', stop: 'Dừng', reset: 'Làm lại', real: 'Phần nào thật', toy: 'Phần nào là đồ chơi', note: 'Hình minh họa để dễ hình dung. Đây không phải phép thử và không cho kết luận nào.' }
-  : { start: 'Start', stop: 'Stop', reset: 'Reset', real: 'What is real here', toy: 'What is a toy', note: 'An illustration to help you picture the idea. It is not a test and gives no verdict.' };
+  ? { start: 'Chạy', stop: 'Dừng', reset: 'Làm lại', real: 'Phần nào thật', toy: 'Giới hạn của hình minh họa', note: 'Hình minh họa để dễ hình dung. Đây không phải phép thử và không cho kết luận nào.' }
+  : { start: 'Start', stop: 'Stop', reset: 'Reset', real: 'What is real here', toy: 'Limits of the illustration', note: 'An illustration to help you picture the idea. It is not a test and gives no verdict.' };
 const script = figure && sources[path].replace('export default', 'const figure =') + `
 (() => {
   const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
@@ -50,21 +50,14 @@ const script = figure && sources[path].replace('export default', 'const figure =
 ---
 {figure && <Sandbox title={figure.title[l]} {lang}>
   <style is:inline>
-    body {margin:0;padding:16px;background:#131728;color:#f3f4ff;font:15px/1.45 system-ui;color-scheme:dark}
-    h2 {font-size:19px;margin:0 0 8px} h3 {font-size:15px;margin:12px 0 4px}
+    h3 {font-size:15px;margin:12px 0 4px}
     p {margin:8px 0} ul {margin:0;padding-left:20px}
     .row,label {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     label {margin:6px 0}
-    input,select,button {font:inherit;border:1px solid #9199b8;border-radius:8px;padding:8px;accent-color:#85e4d4}
     input[type=range] {flex:1;min-width:120px;border:0}
     input[type=checkbox] {width:20px;height:20px}
-    button {font-weight:600;cursor:pointer}
-    button:disabled {opacity:.5;cursor:default}
-    #start {background:#bdacff;color:#19132c}
-    :focus-visible {outline:3px solid #85e4d4;outline-offset:3px}
-    canvas {display:block;width:min(100%,540px);aspect-ratio:36/28;margin:8px auto;background:#0a0d19;border-radius:8px}
+    canvas {display:block;width:min(100%,540px);aspect-ratio:36/28;margin:8px auto;background:#0b131e;border-radius:8px}
     #out {color:#85e4d4;min-height:3em}
-    footer {border-top:1px solid #444961;color:#cbd1e4;font-size:14px;margin-top:10px}
   </style>
   <h2>{figure.title[l]}</h2>
   <p>{figure.intro[l]}</p>

@@ -34,7 +34,7 @@ Chữ **M** cho biết ai đã làm đến bước nào: M0 chưa chạy, M1 tá
 1. Chọn một mục trong [danh sách phép thử](/vi/tests/). Ghi lại cả hai mã và sai số cho phép. Lần đầu, bạn nên thử H-0001 T1.
 2. Làm theo [hướng dẫn trên Windows](/vi/rerun/) để tải tệp, kiểm tra phần mềm rồi chạy lệnh từ thư mục dự án. Nếu chọn phép thử khác, nhớ dùng đúng cặp mã của nó.
 3. So con số hiện ra với kết quả đã ghi cho cùng phiên bản. **Sai số cho phép** là mức chênh lệch chấp nhận được giữa các lần chạy, không phải ngưỡng bác bỏ mệnh đề.
-4. Giữ lại kết quả kể cả khi không khớp. Ghi thêm hệ điều hành và thời gian đã mất. Bạn có thể gửi kết quả bằng [pull request](https://github.com/sesshomaru996/testable-universe/pulls) hoặc báo lại bước mình bị vướng.
+4. Giữ lại kết quả kể cả khi không khớp. Ghi thêm hệ điều hành và thời gian đã mất. Nếu chạy độc lập với tác giả, bạn có thể chọn lưu tệp rồi gửi ở [trang phép thử](/vi/tests/). Bạn cũng có thể gửi kết quả bằng [pull request](https://github.com/sesshomaru996/testable-universe/pulls) hoặc báo lại bước mình bị vướng.
 
 ## Gửi ý tưởng
 

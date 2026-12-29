@@ -10,7 +10,7 @@ const files = ['index', ...targets.map(([code]) => 'translate/'+code), ...items.
   <h2 id="status">{ui.status}</h2>
   {targets.map(([code, name]) => <div class="panel">
     <h3 lang={code}>{name} ({code})</h3>
-    {items.map(h => {
+    {[...items].sort((a,b)=>Number(a.pages[code].state==='checked')-Number(b.pages[code].state==='checked')).map(h => {
       const page = h.pages[code];
       return <p><a href={h.href}>{h.id} · {h.page.title}</a><br/>
         {ui['translation.'+page.state].replace('{name}', page.reviewer)}</p>;
@@ -23,10 +23,10 @@ const files = ['index', ...targets.map(([code]) => 'translate/'+code), ...items.
     <p>{ui.stamp}</p>
     <pre>{'python tools/translations.py stamp <code> <id>\npython tools/translations.py check'}</pre>
   </section>
-  <section id="api">
-    <h2>{ui.api}</h2>
+  <details id="api" class="technical">
+    <summary>{ui.api}</summary>
     <p>{ui.read}</p>
     {files.map(file => <p><a href={'/api/v1/'+file+'.json'}>/api/v1/{file}.json</a></p>)}
     <aside>{ui.send}</aside>
-  </section>
+  </details>
 </div>

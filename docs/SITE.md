@@ -1,17 +1,17 @@
 # The website
 
-Static, built from this repository, English first, every page also at `/vi/`. Astro Starlight is the planned tool: it handles several languages and shows English with a notice where a translation is missing. Nothing on the site is typed by hand twice: labels come from `tools/check.py`, buttons from `i18n/`, topics from `catalogue/`.
+Static, built from this repository, English first, every page also at `/vi/`. Astro Starlight handles several languages and shows English with a notice where a translation is missing. Labels come from `tools/check.py`, shared translations from `i18n/` and `site/src/data.js`, topics from `catalogue/`. See [DESIGN.md](DESIGN.md) for the shared UI, single header/footer and verification checklist.
 
 ## Pages
 
 | Address | For | Holds |
 | --- | --- | --- |
-| `/` | A first visit | One sentence on what this is, the three doors from `catalogue.yml`, then the latest verdicts, refuted ones included |
+| `/` | A first visit | A hypothesis with actual test results, more topics, three starting points, reader articles and the latest verdicts including refutations |
 | `/hypotheses/` | Browsing | The catalogue below |
 | `/h/H-0001/` | One hypothesis | Opening, verdicts, interactive model where available, article and contents, numbers used, test conditions and runs |
 | `/facts/` and `/vi/facts/` | Checking a number | Every shared fact, its source and links to the hypotheses using it |
-| `/tests/` | Someone with half an hour | Tests waiting for a run, shortest first, with the command to copy |
-| `/submit/` | Someone with an idea | The form, what happens next, how many are waiting |
+| `/tests/` | Someone with half an hour | Tests waiting for a run, shortest first, with commands and optional independent result submission |
+| `/submit/` | Someone with an idea | Grouped form, privacy, review and alternatives |
 | `/rules/` | Contributors | RULES.md |
 | `/translate/` | Translators | State of each language, both routes |
 
@@ -19,7 +19,7 @@ On each build, {{fact.age}}, {{T1.run.value}} and {{T1.verdict}} refresh from ch
 
 ## The catalogue
 
-- Grouped by the six topics, in the order of `catalogue.yml`. An empty topic shows "Nothing here yet" and a link to send an idea.
+- Grouped by topic in the order of `catalogue.yml`. Skip empty groups. When filters match nothing, show a single reset action.
 - A card shows: title, one sentence, data verdict per test, model label, level, languages.
 - Filters: topic, result, level, language. The choice is kept in the address so that it can be shared.
 - Default order: tests waiting for a run first. Never by votes alone, never by "most promising".

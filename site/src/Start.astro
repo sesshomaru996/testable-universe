@@ -1,9 +1,12 @@
 ---
+import Verdict from './Verdict.astro';
 import { project, catalogue } from './data.js';
 import Planet from './Planet.astro';
 import ReaderLinks from './ReaderLinks.astro';
 const { items, ui, lang, base } = Astro.props;
-const featured = items.filter((h,i) => items.findIndex(other => other.topic === h.topic) === i).slice(0,3);
+const lead = items.find(h=>h.tests.some(t=>t.latest));
+const others = items.filter(h=>h!==lead);
+const featured = others.filter((h,i) => others.findIndex(other => other.topic === h.topic) === i).slice(0,3);
 const latest = items.flatMap(h => h.tests.filter(t => t.latest).map(t => ({h,t})))
   .sort((a,b) => b.t.latest.localeCompare(a.t.latest)).slice(0,6);
 const icons = {
@@ -20,14 +23,39 @@ const icons = {
     <a href={base+'guide/'}>{ui['nav.guide']} →</a>
   </div>
 </div>
-<h2>{ui['nav.start']}</h2>
+{lead && <section class="spotlight">
+  <div>
+    <div class="meta"><b>{lead.id}</b> · {catalogue.topics.find(t=>t.id===lead.topic)[lang]}</div>
+    <h2 lang={lead.page.lang}><a href={lead.href}>{lead.page.title} →</a></h2>
+    <p lang={lead.page.lang}>{lead.summary}</p>
+  </div>
+  <div class="labels">
+    <strong>{lang==='vi'?'Kết quả từng phép thử':'Results by test'}</strong>
+    {lead.tests.map(t=><a href={lead.href+'#'+t.id}><b>{t.id}</b><Verdict {t}/></a>)}
+  </div>
+</section>}
+{featured.length > 0 && <section>
+  <div class="section-head">
+    <h2>{ui['nav.catalogue']}</h2>
+    <a href={base+'hypotheses/'}>{lang==='vi' ? 'Xem tất cả' : 'View all'} →</a>
+  </div>
+  <div class="doors">
+    {featured.map(h => <a class="door featured" href={h.href}>
+      <div class="doorhead"><b>{h.id}</b>{catalogue.topics.find(t => t.id===h.topic)[lang]}</div>
+      <h3 lang={h.page.lang}>{h.page.title}</h3>
+      <p lang={h.page.lang}>{h.summary}</p>
+      <span>{h.levelText} <strong aria-hidden="true">→</strong></span>
+    </a>)}
+  </div>
+</section>}
+<section><h2>{ui['nav.start']}</h2>
 <div class="doors">
   {catalogue.start_here.map(door => {
     const open = project.intake.url && project.intake.turnstile;
     const href = door.goes_to === 'submit' ? base+(open ? 'submit/' : 'translate/') :
       door.goes_to === 'open_tests' ? base+'rerun/' : items.find(h => h.id===door.goes_to)?.href;
     const Tag = href ? 'a' : 'div';
-    return <Tag class="panel door" href={href}>
+    return <Tag class="door" href={href}>
       <div class="doorhead">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icons[door.id]}/></svg>
         <small>{href ? door[lang].minutes+' '+ui.minutes : ui.soon}</small>
@@ -36,26 +64,13 @@ const icons = {
     </Tag>;
   })}
 </div>
-{featured.length > 0 && <section>
-  <div class="section-head">
-    <h2>{ui['nav.catalogue']}</h2>
-    <a href={base+'hypotheses/'}>{lang==='vi' ? 'Xem tất cả' : 'View all'} →</a>
-  </div>
-  <div class="doors">
-    {featured.map(h => <a class="panel door featured" href={h.href}>
-      <div class="doorhead"><b>{h.id}</b>{catalogue.topics.find(t => t.id===h.topic)[lang]}</div>
-      <h3 lang={h.page.lang}>{h.page.title}</h3>
-      <p lang={h.page.lang}>{h.summary}</p>
-      <span>{h.levelText} <strong aria-hidden="true">→</strong></span>
-    </a>)}
-  </div>
-</section>}
+</section>
 <ReaderLinks {base} {ui} {lang}/>
 <section>
   <h2>{ui.latest}</h2>
   {!latest.length && <p>{ui.empty}</p>}
   {latest.map(({h,t}) => <a class="latest" href={h.href+'#'+t.id}>
     <b>{h.id} / {t.id}</b><strong>{h.page.title}</strong>
-    <span class="badge">{t.label}</span><time>{t.latest}</time>
+    <Verdict {t}/><time>{t.latest}</time>
   </a>)}
 </section>

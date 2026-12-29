@@ -1,7 +1,35 @@
 ---
 const { headings, vi } = Astro.props;
 ---
-<details class="contents" open>
+{headings.length>0 && <details class="contents" open>
   <summary>{vi ? 'Trong bài này' : 'On this page'}</summary>
   <ol>{headings.map(b => <li><a href={'#'+b.id}>{b.title}</a></li>)}</ol>
-</details>
+</details>}
+<script>
+  const contents=document.querySelector<HTMLDetailsElement>('.contents');
+  if (contents) {
+    const narrow=matchMedia('(max-width:68rem)');
+    const layout=()=>{contents.open=!narrow.matches};
+    layout();
+    narrow.addEventListener('change',layout);
+    const links=[...contents.querySelectorAll('a')];
+    const targets=links.map(a=>document.getElementById(a.hash.slice(1)));
+    for(const [i,a] of links.entries()) a.onclick=()=>{
+      if (narrow.matches) contents.open=false;
+      const el=targets[i];
+      if (el instanceof HTMLDetailsElement) el.open=true;
+    };
+    let active=-1;
+    function track() {
+      const y=document.querySelector('header.header')!.getBoundingClientRect().bottom+70;
+      let next=-1;
+      for(const [i,el] of targets.entries()) if(el && el.getBoundingClientRect().top<=y) next=i;
+      if(active===next) return;
+      links[active]?.removeAttribute('aria-current');
+      active=next;
+      links[active]?.setAttribute('aria-current','location');
+    }
+    addEventListener('scroll',track,{passive:true});
+    track();
+  }
+</script>

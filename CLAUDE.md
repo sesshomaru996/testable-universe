@@ -3,6 +3,8 @@
 An open community that turns hypotheses about the universe, many of them written with AI, into numbers and models that anyone can check. It lives in this folder until the owner says otherwise.
 
 ## Read first
+For website work, read [docs/DESIGN.md](docs/DESIGN.md) first. It is the shared design and collaboration guide for Claude, Codex and human contributors. Header and footer are global Starlight components, never page-local copies.
+
 Before writing or changing a hypothesis page or a reader article: `knowledge/INDEX.md` (what is already here) and `docs/PAGES.md` (how a page is written: research, detailed article, every number sourced, other hypotheses considered, and an interactive illustration on every page).
 
 1. `docs/DECISIONS.vi.md`: what the owner has decided and what is still open. It wins over every other file.

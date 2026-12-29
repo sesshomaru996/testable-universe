@@ -1,0 +1,6 @@
+---
+const {f,base}=Astro.props;
+const href=f.count ? 'https://github.com/sesshomaru996/testable-universe/blob/main/'+f.count :
+  f.source.url.startsWith('https://') ? f.source.url : base+'h/'+f.source.url+'/';
+---
+<a {href}>{f.source?.name ?? f.count.split('/').at(-1)}</a>

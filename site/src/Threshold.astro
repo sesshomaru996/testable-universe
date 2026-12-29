@@ -1,0 +1,21 @@
+---
+const {t,ui,lang}=Astro.props;
+// Show a linear scale only for this documented, ordered pair of inequalities.
+const lower = Number(/^<\s*(\d+(?:\.\d+)?)$/.exec(t.compatible_if)?.[1]);
+const upper = Number(/^>=\s*(\d+(?:\.\d+)?)$/.exec(t.refuted_if)?.[1]);
+const value=t.middle?.value;
+const valid=Number.isFinite(value) && value>=0 && lower>0 && upper>lower &&
+  ['compatible','refuted','undecided'].includes(t.key);
+const max=Math.max(upper,value)*1.12;
+// Very close tick labels would overlap on narrow screens; keep the numeric conditions instead.
+const readable=valid && (upper-lower)/max>.09;
+const pos=n=>(n/max*100)+'%';
+---
+{readable && <figure class="threshold">
+  <figcaption>{ui.statistic}: <b>{value.toLocaleString(lang,{maximumSignificantDigits:8})}</b></figcaption>
+  <div aria-hidden="true" class="scale" style={`--low:${pos(lower)};--high:${pos(upper)}`}>
+    <i style={{left:pos(value)}}></i>
+    <span style={{left:pos(lower)}}>{lower}</span>
+    <span style={{left:pos(upper)}}>{upper}</span>
+  </div>
+</figure>}

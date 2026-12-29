@@ -7,8 +7,8 @@ const links = [['about','about'], ['guide','guide'], ['hypotheses','catalogue'],
 ---
 <div class="bar">
   <a class="brand" href={pageUrl(lang)}><img src="/orbit.svg" width="36" height="36" alt="" />{project.name[lang]}</a>
-  <nav>{links.map(([url,key]) =>
-    <a href={pageUrl(lang, url)} aria-current={path === url ? 'page' : undefined}>{ui['short.'+key] ?? ui['nav.'+key]}</a>
+  <nav aria-label={lang==='vi'?'Chính':'Main'}>{links.map(([url,key]) =>
+    <a href={pageUrl(lang, url)} aria-current={path === url ? 'page' : (url==='hypotheses' && path.startsWith('h/') || url==='tests' && path==='rerun') ? 'location' : undefined}>{ui['short.'+key] ?? ui['nav.'+key]}</a>
   )}</nav>
   <div class="languages">{Object.entries(languages).map(([code,name]) =>
     <a href={pageUrl(code, path)} lang={code} aria-label={name} aria-current={lang===code?'true':undefined}>{code.toUpperCase()}</a>)}</div>

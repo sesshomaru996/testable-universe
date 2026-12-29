@@ -34,7 +34,7 @@ Read **M** as a record of work: M0 no runs, M1 author run, M2 someone else reran
 1. Choose a row in [Tests to run](/tests/). Write down both IDs and the tolerance. For a first try, use H-0001 T1.
 2. Follow the [Windows walkthrough](/rerun/) to download the files, check the software and run the command from the project folder. For another test use its own pair of IDs.
 3. Compare the printed value with recorded runs for that version. **Tolerance** is how far runs can differ, not the threshold for rejecting the claim.
-4. Keep the output even if it differs. Note your system and elapsed time. Share a rerun by [pull request](https://github.com/sesshomaru996/testable-universe/pulls), or report where the instructions failed.
+4. Keep the output even if it differs. Note your system and elapsed time. If you are independent of the author, you can save and submit a file from the [tests page](/tests/). You can also share a rerun by [pull request](https://github.com/sesshomaru996/testable-universe/pulls), or report where the instructions failed.
 
 ## Send an idea
 

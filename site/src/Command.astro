@@ -1,0 +1,54 @@
+---
+const {t,h,ui,lang,save=false} = Astro.props;
+const vi=lang==='vi';
+---
+<div class="runner" data-command={t.command} data-id={h.id}>
+  {save && <>
+    <label class="independent"><input type="checkbox"/>
+      {vi ? 'Tôi chạy độc lập với tác giả và muốn lưu tệp để gửi' : 'I am running independently of the author and want a file to submit'}
+    </label>
+    <div class="save-options" hidden>
+      <label>{vi ? 'Bút danh công khai' : 'Public handle'}
+        <input class="handle" maxlength="40" placeholder="@name" autocomplete="off" required/>
+      </label>
+      <small>{vi ? 'Dùng @, chữ cái, số, dấu gạch dưới hoặc gạch nối. Nếu có AI giúp, thêm vào cuối lệnh:' : 'Use @, letters, numbers, underscores or hyphens. If AI helped, append:'}
+        <code>{vi ? '--ai "tên công cụ và việc đã làm"' : '--ai "tool and task"'}</code></small>
+    </div>
+  </>}
+  <div class="command"><code>{t.command}</code>
+    <button type="button" class="secondary" aria-label={ui.copy+' '+h.id+' '+t.id} data-done={ui.copied} data-failed={ui.copyFailed}>{ui.copy}</button>
+  </div>
+  <small role="status"></small>
+</div>
+<script>
+  for (const runner of document.querySelectorAll<HTMLElement>('.runner')) {
+    const copy=runner.querySelector('button')!, code=runner.querySelector('.command code')!;
+    const status=runner.querySelector('[role=status]')!;
+    const box=runner.querySelector<HTMLInputElement>('[type=checkbox]');
+    const handle=runner.querySelector<HTMLInputElement>('.handle');
+    function update() {
+      const saving=box?.checked;
+      if (handle) {
+        runner.querySelector<HTMLElement>('.save-options')!.hidden=!saving;
+        handle.setCustomValidity(/^@[\p{L}\p{N}_-]{1,39}$/u.test(handle.value) ? '' :
+          (document.documentElement.lang.startsWith('vi') ? 'Sau @ dùng 1–39 chữ cái, chữ số, gạch dưới hoặc gạch nối.' : 'Use @ followed by 1–39 letters, numbers, underscores or hyphens.'));
+      }
+      code.textContent=runner.dataset.command!+(saving ?
+        ' --save --by "'+(handle!.validity.valid ? handle!.value : '@name')+'" --independent' : '');
+      status.textContent='';
+    }
+    box?.addEventListener('change',update);
+    handle?.addEventListener('input',update);
+    update();
+    copy.addEventListener('click',async () => {
+      if (box?.checked && !handle!.reportValidity()) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        status.textContent=copy.dataset.done!;
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        status.textContent=copy.dataset.failed!;
+      }
+    });
+  }
+</script>

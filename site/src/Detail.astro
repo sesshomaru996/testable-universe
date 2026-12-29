@@ -1,4 +1,8 @@
 ---
+import Verdict from './Verdict.astro';
+import Command from './Command.astro';
+import Threshold from './Threshold.astro';
+import { facts } from './data.js';
 import Contents from './Contents.astro';
 import Field from './Field.astro';
 import Markdown from './Markdown.astro';
@@ -10,6 +14,13 @@ import Figure from './Figure.astro';
 const { h, items, ui, base, lang } = Astro.props;
 const vi = lang==='vi';
 const headings = h.blocks.filter(b => b.depth===2);
+const sources = vi ? 'Nguồn, giả định và người đóng góp' : 'Sources, assumptions and contributors';
+const anchors = [
+  ...(facts.some(f=>f.used_by.includes(h.id)) ? [{id:'numbers', title:ui['nav.facts']}] : []),
+  {id:'claim',title:ui.claim},
+  ...h.tests.map(t=>({id:t.id,title:t.id+' · '+ui.runs})),
+  {id:'sources',title:sources}
+];
 const split = headings.length ? h.blocks.indexOf(headings[0]) : h.blocks.length;
 const exact = n => n.toLocaleString(lang,{maximumSignificantDigits:17});
 const format = n => n.toLocaleString(lang, { maximumFractionDigits: 2 });
@@ -28,6 +39,8 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
 <div class="reading">
   <a href={base+'hypotheses/'}>← {ui['nav.catalogue']}</a>
   <div class="meta"><b>{h.id}</b> · v{h.version} · {h.levelText} · {ui.model}: {h.modelText}</div>
+  <Contents headings={[...headings,...anchors]} {vi}/>
+  <div class="jump-links">{anchors.map(a=><a href={'#'+a.id}>{a.title}</a>)}</div>
   {h.page.state!=='source' && <aside>{ui['translation.'+h.page.state].replace('{name}',h.page.reviewer)}</aside>}
   {h.stale && <aside>{vi ? 'Đã có kết quả mới kể từ khi viết bài này. Các con số và nhãn đã cập nhật, nhưng phần giải thích có thể chưa theo kịp.'
     : 'New results have come in since this text was written. The numbers and labels are current; the explanation may lag behind.'}</aside>}
@@ -55,7 +68,6 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   {h.id==='H-0002' && <Sprouting {h} {ui} {lang}/>}
   <Figure name={h.id} {h} {ui} {lang}/>
-  {headings.length>0 && <Contents {headings} {vi}/>}
   {headings.length>0 && <article lang={h.page.lang}>
     <Markdown nodes={h.blocks.slice(split)} {names} {base} {ui}/>
   </article>}
@@ -63,7 +75,7 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   {h.tests.map(t => t.gap && <aside>{t.id}: {vi
     ? 'Hai lần chạy hợp lệ của phiên bản này cho kết quả chênh nhau quá mức cho phép'
     : 'Two valid runs of this version differ by more than the tolerance'} ({exact(t.gap[0])} {vi ? 'và' : 'and'} {exact(t.gap[1])}).</aside>)}
-  <section class="panel">
+  <section class="panel" id="claim">
     <h2>{ui.claim}</h2>
     <code><Field {lang} text={h.claim.formula}/></code>
     <p>{values(h.claim.value)}</p>
@@ -71,11 +83,12 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
     {h.baseline.name && <p><strong>{ui.baseline}:</strong> <Field {lang} text={h.baseline.name}/> {values(h.baseline.value)}</p>}
   </section>
   {h.tests.map(t => <section id={t.id}>
-    <h2><span class="test-id">{t.id}</span> <span class="badge">{t.label}</span></h2>
+    <h2><span class="test-id">{t.id}</span> <Verdict {t}/></h2>
     {t.about==='model' && <aside>{ui['model.caption']}</aside>}
     <p><strong>{ui.data}:</strong> <Field {lang} text={t.data.name}/></p>
     <p><code>{t.statistic}</code></p>
     <p>{ui.sanity}: <Field {lang} text={t.sanity.quantity}/> = {t.sanity.published} ± {t.sanity.error}</p>
+    <Threshold {t} {ui} {lang}/>
     <div class="conditions">
       <div>{ui.wrong}<b>{t.refuted_if}</b></div>
       <div>{ui.compatible}<b>{t.compatible_if}</b></div>
@@ -88,11 +101,11 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
         <br/><small>{r.machine} · {ui.sanity}: {r.sanity}</small></div>
       <strong>{r.sprouted != null && `${r.sprouted} / ${r.universes} · `}{ui.statistic}: {format(r.value)}</strong>
     </div>)}
-    <code>{t.command}</code><br/>
+    <Command {t} {h} {lang} {ui}/>
     <a href={base+'rerun/'}>{ui.first} →</a>
   </section>)}
-  <section>
-    <h2>{vi ? 'Nguồn, giả định và người đóng góp' : 'Sources, assumptions and contributors'}</h2>
+  <section id="sources">
+    <h2>{sources}</h2>
     <p>{vi ? 'Tác giả' : 'Author'}: {h.author.human} · AI: <Field {lang} text={h.author.ai}/></p>
     <p>{vi ? 'Công trình trước' : 'Prior work'}: {h.prior_work.map(ref => refs(ref).map(({text,href}) => <a {href}>{text} </a>))}</p>
     {h.tests.map(t => <p><strong>{t.id}</strong> · {refs(t.data.ref).map(({text,href}) => href ? <a {href}>{text}</a> : text)}<br/>

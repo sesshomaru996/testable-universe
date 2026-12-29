@@ -1,44 +1,41 @@
 ---
+import Verdict from './Verdict.astro';
 import Field from './Field.astro';
 import SendResult from './SendResult.astro';
+import Command from './Command.astro';
+import Observatory from './Observatory.astro';
+import { project } from './data.js';
 const { items, ui, base, lang } = Astro.props;
+const vi=lang==='vi';
 const rows = items.flatMap(h => h.stage==='closed' ? [] : h.tests.map(t => ({h,t})));
-// Keep source order for ties; do not estimate runtimes from the command.
 rows.sort((a,b) => (a.t.seconds ?? Infinity) - (b.t.seconds ?? Infinity) ||
   Number(!!a.t.latest) - Number(!!b.t.latest));
+const choices=items.filter(h => h.stage==='registered' && h.tests.length);
+const send=!!(project.intake.url && project.intake.turnstile && choices.length);
+const groups=[true,false].map(waiting=>rows.filter(({t})=>t.waiting===waiting)).filter(g=>g.length);
 ---
-<p>{ui.instructions} <a href={base+'rerun/'}>{ui.guide} →</a></p>
-{!rows.length && <p>{ui.empty}</p>}
-<SendResult {items} {lang}/>
-{[true,false].map(waiting => {
-  const group = rows.filter(({t}) => t.waiting === waiting);
-  return group.length > 0 && <section>
-    <h2>{waiting ? ui.waiting : ui.more}</h2>
-    {group.map(({h,t}) => <article class="panel">
-      <div class="meta test-meta"><b>{h.id} / {t.id}</b> <span class="badge">{t.label}</span></div>
-      <h3><a href={h.href+'#'+t.id}>{h.page.title} →</a></h3>
-      <p><Field {lang} text={t.data.name}/> · {ui.tolerance}: {t.tolerance}</p>
-      <div class="command"><code>{t.command}</code>
-        <button aria-label={ui.copy+' '+h.id+' '+t.id} data-done={ui.copied} data-failed={ui.copyFailed}>{ui.copy}</button>
-      </div>
-      <div role="status" aria-live="polite"></div>
-      <a href={base+'rerun/'}>{ui.first} →</a>
-    </article>)}
-  </section>;
-})}
-<script>
-  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-done]')) {
-    const code = btn.previousElementSibling!;
-    const status = btn.parentElement!.nextElementSibling!;
-    btn.addEventListener('click',async () => {
-      status.textContent = "";
-      try {
-        await navigator.clipboard.writeText(code.textContent!);
-        status.textContent = btn.dataset.done!;
-      } catch {
-        window.getSelection()?.selectAllChildren(code);
-        status.textContent = btn.dataset.failed!;
-      }
-    });
-  }
-</script>
+<div class="tests-intro">
+  <p>{vi ? 'Chọn một phép thử để chạy trên máy tính của bạn.' : 'Choose a test to run on your computer.'}</p>
+  <p>{ui.instructions}</p>
+  <a href={base+'rerun/'}>{ui.guide} →</a>
+  {send && <a class="send-jump" href="#send">{vi?'Gửi kết quả':'Send results'} ↓</a>}
+  <Observatory/>
+</div>
+<div class="test-layout">
+  <div>
+    {!rows.length && <p>{ui.empty}</p>}
+    {groups.map((group,i) => <section class="test-list">
+      <h2>{group[0].t.waiting ? ui.waiting : ui.more}</h2>
+      {group.map(({h,t},j) => <details class="test" name="tests" open={!i&&!j}>
+        <summary>
+          <span class="test-meta"><b>{h.id} / {t.id}</b><Verdict {t}/></span>
+          <strong lang={h.page.lang}>{h.page.title}</strong>
+        </summary>
+        <p><Field {lang} text={t.data.name}/> · {ui.tolerance}:&nbsp;{t.tolerance}
+          {' '}<a href={h.href+'#'+t.id}>{vi?'Chi tiết':'Details'} →</a></p>
+        <Command {t} {h} {ui} {lang} save={send && choices.includes(h)}/>
+      </details>)}
+    </section>)}
+  </div>
+  {send && <SendResult {choices} {lang}/>}
+</div>

@@ -11,6 +11,7 @@ const groups = [
 ];
 ---
 <footer>
+  <a class="footer-logo" href={pageUrl(lang)}><img src="/orbit.svg" width="38" height="38" alt=""/>Testable Universe</a>
   {groups.map(([name,keys]) => <div>
     <strong>{name}</strong>
     {keys.map(key => <a href={pageUrl(lang, key)} aria-current={pageUrl(lang, key)===Astro.url.pathname?'page':undefined}>

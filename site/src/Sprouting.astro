@@ -8,20 +8,13 @@ const title = vi ? 'Theo dõi các dòng tự chép' : 'Follow the copying linea
 ---
 <Sandbox {title} {lang}>
   <style is:inline>
-    body {margin:0;padding:16px;background:#131728;color:#f3f4ff;font:15px/1.45 system-ui;color-scheme:dark}
-    h2 {font-size:19px;margin:0 0 12px}
     div,label {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     div {margin-bottom:10px}
-    input,button {font:inherit;border:1px solid #9199b8;border-radius:8px;padding:8px}
     input {width:7em;accent-color:#85e4d4}
     input[type=checkbox] {width:20px;height:20px}
-    button {font-weight:600;cursor:pointer}
-    #start {background:#bdacff;color:#19132c}
-    :focus-visible {outline:3px solid #85e4d4;outline-offset:3px}
     canvas {display:block;width:min(100%,320px);margin:auto;image-rendering:pixelated;background:#080d19}
     p {margin:10px 0}
     b {color:#85e4d4;font-variant-numeric:tabular-nums}
-    footer {border-top:1px solid #444961;color:#cbd1e4;font-size:14px}
   </style>
   <h2>{title}</h2>
   <div>

@@ -1,15 +1,15 @@
 ---
+import Contents from './Contents.astro';
 import Form from './Form.astro';
 import Rules from './Rules.astro';
-import Contents from './Contents.astro';
 import { project } from './data.js';
 const { ui, base, lang, limits } = Astro.props;
 const open = project.intake.url && project.intake.turnstile;
 ---
 <div class="reading">
+  {open ? <Form {lang} {base}/> : <aside>{ui.intake}</aside>}
   <Contents headings={[{id:'process', title:ui.process}, {id:'own', title:ui.own}, {id:'rule-I', title:limits.split(/\r?\n/)[0]}]} vi={lang==='vi'}/>
   <p><a href={base+'translate/'}>{ui.contribute} →</a></p>
-  {open ? <Form {lang} {base}/> : <aside>{ui.intake}</aside>}
   <section id="process">
     <h2>{ui.process}</h2>
     <ol>{ui.steps.map(step => <li>{step}</li>)}</ol>

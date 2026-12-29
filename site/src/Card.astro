@@ -1,8 +1,9 @@
 ---
+import Verdict from './Verdict.astro';
 import { languages } from './data.js';
 const { h, ui } = Astro.props;
 ---
-<article class="panel card" data-topic={h.topic} data-level={h.level} data-result={h.results.join(' ')} data-language={h.available.join(' ')}>
+<article class="card" data-topic={h.topic} data-level={h.level} data-result={h.results.join(' ')} data-language={h.available.join(' ')}>
   <div>
     <div class="meta"><b>{h.id}</b> · {h.levelText} <span class="available">{h.available.map(c => languages[c]).join(' / ')}</span></div>
     <h3 lang={h.page.lang}><a href={h.href}>{h.page.title} →</a></h3>
@@ -10,7 +11,7 @@ const { h, ui } = Astro.props;
     {h.page.state==='missing' && <small>{ui['translation.missing']}</small>}
   </div>
   <div class="labels">
-    {h.tests.map(t => <a href={h.href+'#'+t.id}><b>{t.id}</b> <span class="badge">{t.label}</span></a>)}
+    {h.tests.map(t => <a href={h.href+'#'+t.id}><b>{t.id}</b> <Verdict {t}/></a>)}
     {!h.tests.length && <span class="badge">{ui['label.untestable']}</span>}
     <small>{ui.model}: {h.modelText}</small>
   </div>

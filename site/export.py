@@ -62,9 +62,19 @@ class LinkCheck(HTMLParser):
         super().__init__()
         self.page = page
         self.files = files
+        self.shell = {'header': 0, 'footer': 0}
+        self.ids = set()
+        self.fragments = set()
 
     def handle_starttag(self, tag, attrs):
-        href = dict(attrs).get('href')
+        attrs = dict(attrs)
+        if tag in self.shell:
+            self.shell[tag] += 1
+        if attrs.get('id'):
+            self.ids.add(attrs['id'])
+        href = attrs.get('href')
+        if href and href.startswith('#') and len(href) > 1:
+            self.fragments.add(unquote(href[1:]))
         if not href or href.startswith('#'):
             return
         url = urlsplit(urljoin(self.page, href))
@@ -106,6 +116,13 @@ def self_check(data):
             links = LinkCheck('https://testableuniverse.com/' + path, files)
             links.feed(page.read_text(encoding='utf8'))
             links.close()
+            # /en/ files are redirect stubs, not content pages. Sandbox srcdoc
+            # contains its own caption markup, not part of the page shell.
+            if page.name == 'index.html' and not path.startswith('en/'):
+                assert all(n == 1 for n in links.shell.values()), f'{path}: expected one shared header/footer: {links.shell}'
+                assert not links.fragments - links.ids, f'{path}: missing anchors: {links.fragments - links.ids}'
+                if path.endswith('guide/'):
+                    assert 'labels' in links.ids, f'{path}: catalogue links to #labels'
     original = hypotheses()
     assert {i['id'] for i in data['items']} == {k for k, h in original.items() if h['stage'] != 'draft'}
     for item in data['items']:

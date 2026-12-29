@@ -1,8 +1,9 @@
 ---
+import Verification from './Verification.astro';
 import { project } from './data.js';
 const { lang, base } = Astro.props;
 const vi = lang==='vi';
-const { url, turnstile } = project.intake;
+const { url } = project.intake;
 // name, longest text in tools/screen.py, rows, required, label, help
 const fields = vi ? [
   ['title', 120, 1, true, 'Tên giả thuyết', 'Một câu nói rõ điều bạn cho là đúng.'],
@@ -21,6 +22,12 @@ const fields = vi ? [
   ['ai_used', 300, 2, false, 'Which AI helped, and with what', ''],
   ['author', 40, 1, true, 'Name to show', 'A pen name is enough. No email address.'],
 ];
+const groups = [
+  [vi?'Ý tưởng của bạn':'Your idea',fields.slice(0,2)],
+  [vi?'Cách kiểm tra':'How to test it',fields.slice(2,4)],
+  [vi?'Nguồn tham khảo':'References',fields.slice(4,5)],
+  [vi?'Người đóng góp':'Contributor',fields.slice(5)],
+];
 const words = vi ? {
   sending:'Đang gửi…', sent:'Đã nhận. Hãy lưu địa chỉ này để xem bài đi tới đâu. Ai có địa chỉ cũng xem được trạng thái:',
   fix:'Cần sửa trước khi gửi:', busy:'Biểu mẫu đang đóng vì hàng chờ đã đầy. Hãy thử lại sau.', often:'Bạn đã gửi quá nhiều lần. Hãy thử lại sau một giờ.',
@@ -36,25 +43,42 @@ const words = vi ? {
 };
 ---
 <form id="intake" class="intake" data-url={url} data-words={JSON.stringify(words)}>
-  {fields.map(([name, max, rows, required, label, help]) => <p>
+  <p>{vi?'Chỉ gửi văn bản, không ghi thông tin riêng tư. Bài chỉ công khai sau khi được duyệt.':'Send text only. Leave out private information. Your idea stays private until approved.'}</p>
+  {groups.map(([legend,entries])=><fieldset>
+    <legend>{legend}</legend>
+    {entries.map(([name, max, rows, required, label, help]) => <p>
     <label for={'f-'+name}>{label}{!required && (vi ? ' (không bắt buộc)' : ' (optional)')}</label>
     {help && <small id={'h-'+name}>{help}</small>}
     {rows===1 ? <input id={'f-'+name} {name} maxlength={max} {required} aria-describedby={help ? 'h-'+name : undefined}/> :
       <textarea id={'f-'+name} {name} maxlength={max} {rows} {required} aria-describedby={help ? 'h-'+name : undefined}/>}
+    <small class="field-note"><span role="alert" id={'error-'+name}></span><span class="counter">0 / {max}</span></small>
   </p>)}
+  </fieldset>)}
   <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"/></label></p>
   <input type="hidden" name="language" value={lang}/>
-  <div class="cf-turnstile" data-sitekey={turnstile} data-language={lang}></div>
+  <Verification {lang}/>
   <button>{vi ? 'Gửi vào hàng chờ riêng tư' : 'Send to the private queue'}</button>
   <div id="answer" role="status"></div>
   <p><small>{vi ? 'Một người đọc mọi bài qua được bước kiểm. Bài chỉ công khai khi người đó duyệt.' : 'A person reads everything that passes the machine check. Nothing is public until that person approves it.'}
     {' '}<a href={base+'rules/'}>{vi ? 'Quy tắc' : 'Rules'}</a></small></p>
 </form>
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
-  const form = document.getElementById('intake'), box = document.getElementById('answer');
+  const form = document.querySelector<HTMLFormElement>('#intake')!, box = document.getElementById('answer')!;
   const words = JSON.parse(form.dataset.words), api = form.dataset.url.replace(/\/$/, '')+'/v1/submissions';
   const id = () => /^#[\w-]{22}$/.test(location.hash) ? location.hash.slice(1) : '';
+  const fields=[...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[maxlength]')];
+  for (const field of fields) {
+    const note=field.nextElementSibling!;
+    const update=()=>{
+      note.lastElementChild.textContent=field.value.length+' / '+field.maxLength;
+      field.removeAttribute('aria-invalid');
+      note.firstElementChild.textContent='';
+    };
+    field.setAttribute('aria-describedby',[(field.getAttribute('aria-describedby')||''),note.firstElementChild.id].join(' ').trim());
+    field.addEventListener('input',update);
+    form.addEventListener('reset',()=>queueMicrotask(update));
+    update();
+  }
   let reply = false;
   // Answers come from another server: always text, never HTML.
   function say(text, list = [], link) {
@@ -83,16 +107,20 @@ const words = vi ? {
       const out = await r.json();
       if (r.ok && reply) { reply = false; say(words.done); }
       else if (r.ok) { form.reset(); history.replaceState(null, '', '#'+out.id); say(words.sent, [], location.href); }
-      else say(...({ 422:[words.fix, out], 429:[words.often], 409:[words.open], 403:[words.human], 503:[words.busy] }[r.status] ?? [words.down]));
+      else if (r.status===422 && Array.isArray(out)) {
+        for(const issue of out) {
+          const field=fields.find(f=>issue.startsWith(f.name+' '));
+          if(field) {
+            field.setAttribute('aria-invalid','true');
+            field.nextElementSibling.firstElementChild.textContent=issue;
+          }
+        }
+        say(words.fix,out);
+        form.querySelector('[aria-invalid]')?.focus();
+      }
+      else say(...({ 429:[words.often], 409:[words.open], 403:[words.human], 503:[words.busy] }[r.status] ?? [words.down]));
     } catch { say(words.down); }
     button.disabled = false; window.turnstile?.reset();
   };
   addEventListener('hashchange', status); status();
 </script>
-<style>
-  .intake {display:block;max-width:70ch}
-  .intake label {display:block;font-weight:600}
-  .intake small {display:block}
-  .intake input,.intake textarea {display:block;width:100%;font:inherit;padding:.66rem .85rem;margin-top:.4rem;background:#14192c;color:var(--ink);border:1px solid #777f9d;border-radius:.5rem}
-  .intake [hidden] {display:none}
-</style>

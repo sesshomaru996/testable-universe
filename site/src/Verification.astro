@@ -1,0 +1,31 @@
+---
+import {project} from './data.js';
+const {lang} = Astro.props;
+---
+<div class="verification">
+  <small role="status">{lang==='vi'?'Đang tải bước xác minh…':'Loading verification…'}</small>
+  <div class="cf-turnstile" data-sitekey={project.intake.turnstile} data-language={lang} data-theme="dark"></div>
+</div>
+<script is:inline>
+  // Choose before Turnstile scans the page. Never scale or crop the challenge.
+  {
+    const wrapper = document.currentScript.previousElementSibling;
+    const el = wrapper.querySelector('.cf-turnstile');
+    const note = wrapper.querySelector('small');
+    if (el.clientWidth < 300 || matchMedia('(max-height: 370px) and (pointer:coarse)').matches) el.dataset.size='compact';
+    const timer = setTimeout(() => {
+      note.textContent = el.dataset.language === 'vi'
+        ? 'Chưa tải được xác minh. Kiểm tra kết nối và quyền tải Cloudflare.'
+        : 'Verification has not loaded. Check your connection and allow Cloudflare.';
+    }, 12000);
+    const watcher = new MutationObserver(() => {
+      // Turnstile may render its iframe in a closed shadow root.
+      if (!el.childElementCount) return;
+      clearTimeout(timer);
+      note.hidden = true;
+      watcher.disconnect();
+    });
+    watcher.observe(el, {childList:true, subtree:true});
+  }
+</script>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

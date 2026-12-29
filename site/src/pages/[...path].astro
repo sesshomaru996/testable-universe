@@ -58,6 +58,10 @@ const prose = {
 const text = prose[path]?.[vi ? 1 : 0];
 const blocks = text && article(text.replace(/\{\{fact\.(\w+)\}\}/g,
   (_, id) => facts.find(f => f.id === id).display[lang]));
+if (path==='guide') {
+  const labels=blocks.find(b=>b.title===(vi?'Hiểu đúng các nhãn':'Decode the labels'));
+  if (labels) labels.id='labels';
+}
 const h = ctx.items.find(item => path === 'h/'+item.id);
 const rerun = path==='rerun' && article(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]);
 const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);
@@ -77,8 +81,8 @@ const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.
   {blocks ? <article class="reading prose">
     {vi && !['black-holes', 'faster-than-light', 'origin-of-the-universe', 'more-than-one-time', 'matter-or-mind'].includes(path) && <small>{ctx.ui['translation.unchecked']}</small>}
     <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
+    {path!=='contact' && <Contents headings={blocks.filter(b => b.depth===2)} {vi}/> }
     <Figure name={path} {lang}/>
-    <Contents headings={blocks.filter(b => b.depth===2)} {vi}/>
     <Markdown nodes={blocks.slice(1)} {...ctx}/>
   </article> :
     rerun ? <div class="reading"><Contents headings={rerun.filter(b => b.depth===2)} {vi}/><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :

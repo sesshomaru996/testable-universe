@@ -3,10 +3,20 @@ const { title, lang } = Astro.props;
 const content = await Astro.slots.render('default');
 const srcdoc = `<!doctype html><html lang="${lang}"><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+  body {margin:0;padding:16px;background:#101d2a;color:#f3f0e9;font:16px/1.5 system-ui,sans-serif;color-scheme:dark;overflow-wrap:anywhere}
+  h2 {font:500 23px/1.25 Cambria,Georgia,serif;margin:0 0 12px}
+  input,select,button {max-width:100%;box-sizing:border-box;font:inherit;border:1px solid #617a93;border-radius:5px;padding:8px;accent-color:#8bdfcb}
+  button {font-weight:600;cursor:pointer}
+  button:disabled {opacity:.55;cursor:default}
+  #start {background:#8bdfcb;color:#06231f}
+  :focus-visible {outline:3px solid #edbc88;outline-offset:3px}
+  footer {border-top:1px solid #334458;color:#bdcbd9;font-size:14px;margin-top:10px}
+</style>
 <body>${content}</body></html>`;
 ---
 <iframe sandbox="allow-scripts" {title} {srcdoc}></iframe>
 <style>
-  iframe {display:block;width:100%;height:46rem;border:1px solid var(--line);border-radius:1rem;margin-top:1.5rem}
+  iframe {display:block;width:100%;height:46rem;border:1px solid var(--line);border-radius:.55rem;margin-top:1.5rem}
   @media(max-width:32rem) {iframe {height:56rem}}
 </style>
