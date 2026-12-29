@@ -54,7 +54,7 @@ def export():
                 items=[record(h, items, langs, shared) for h in public.values()])
 
 
-READER_ARTICLES = ('origin-of-the-universe', 'more-than-one-time', 'matter-or-mind')
+READER_ARTICLES = ('origin-of-the-universe', 'more-than-one-time', 'matter-or-mind', 'space-and-time', 'relativity')
 
 
 class LinkCheck(HTMLParser):

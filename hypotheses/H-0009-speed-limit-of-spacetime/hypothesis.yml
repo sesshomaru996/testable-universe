@@ -1,0 +1,34 @@
+id: H-0009
+version: 1.0.0
+rules: 1.1.0
+stage: registered
+registered_on: 2026-12-29
+lock: "1.0.0:eb28023243e6"
+title: Is the speed limit a property of spacetime rather than of light?
+topic: space-time
+level: beginner
+author: {human: "@sesshomaru996", ai: "Claude, proposed the claim and test, wrote the program; Codex, drafted the articles"}
+written_in: vi
+claim:
+  formula: "The speed of light is constant and is the limit because it is not a property of light but of spacetime itself, set when the universe was born. So everything without mass, gravitational waves included, travels at exactly that speed."
+  value: {speed_difference: 0}
+  consequence: "No measurement should find gravitational waves and light travelling at different speeds."
+baseline: {name: "General relativity, which also gives gravitational waves the speed of light", value: {speed_difference: 0}}
+prior_work: ["arXiv:1710.05834v2"]
+links:
+  - {type: cites, to: H-0004@1.0.0, part: claim}
+  - {type: competes_with, to: H-0008@1.0.0, part: claim}
+tests:
+  - id: T1
+    run: "python tests/t1.py"
+    applies_to: {speed_difference: 0}
+    bridge: "The gamma rays left the source between 0 and 10 seconds after the gravitational waves"
+    data: {name: "GW170817 and GRB 170817A, delay and distance", ref: "arXiv:1710.05834v2", licence: "published numbers"}
+    data_known_before: known
+    fitted: {}
+    sanity: {quantity: "upper bound on (v_gw - c)/c in 10^-16", published: 7, error: 1}
+    statistic: "1 if the published interval for the speed difference excludes zero, else 0"
+    refuted_if: ">= 1"
+    compatible_if: "< 1"
+    tolerance: 0
+    not_covered: "why there is a limit at all, whether it was set at birth, neutrinos"

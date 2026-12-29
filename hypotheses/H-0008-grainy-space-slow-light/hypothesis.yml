@@ -1,0 +1,32 @@
+id: H-0008
+version: 1.0.0
+rules: 1.1.0
+stage: registered
+registered_on: 2026-12-29
+lock: "1.0.0:82835e688bf9"
+title: Does grainy spacetime slow down high-energy light?
+topic: space-time
+level: intermediate
+author: {human: "@sesshomaru996", ai: "Claude, proposed the claim and test, wrote the program; Codex, drafted the articles"}
+written_in: vi
+claim:
+  formula: "Spacetime is grainy at the Planck scale, so in a vacuum high-energy light travels slightly slower, with a delay proportional to its energy, at a scale equal to the Planck energy."
+  value: {E_QG1_in_Planck_energies: 1}
+  consequence: "Photons of different energies sent together from a distant source arrive at different times."
+baseline: {name: "Special relativity: light of every energy has the same speed", value: {}}
+prior_work: ["arXiv:2402.06009v3", "arXiv:astro-ph/9712103"]
+links: []
+tests:
+  - id: T1
+    run: "python tests/t1.py"
+    applies_to: {E_QG1_in_Planck_energies: 1}
+    bridge: "The extra delay adds to the usual travel time over cosmic distance, and the source does not happen to cancel it"
+    data: {name: "LHAASO, GRB 221009A, Table I", ref: "arXiv:2402.06009v3", licence: "published numbers"}
+    data_known_before: known
+    fitted: {}
+    sanity: {quantity: "lower limit on E_QG,1 in 10^20 GeV", published: 1.0, error: 0.05}
+    statistic: "published 95% lower limit on E_QG,1 divided by the Planck energy"
+    refuted_if: ">= 1"
+    compatible_if: "< 1"
+    tolerance: 0.05
+    not_covered: "quadratic delays, other particles, other ways space could be grainy; no photon is reanalysed"

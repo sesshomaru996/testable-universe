@@ -1,0 +1,15 @@
+{
+  "test": "T1",
+  "version": "1.0.0",
+  "runner": {
+    "human": "@sesshomaru996",
+    "ai": "Claude"
+  },
+  "independent_of_author": false,
+  "rewritten": false,
+  "code": "python tests/t1.py",
+  "machine": "python 3.14.11, Windows AMD64",
+  "ran_on": "2026-12-29",
+  "value": 0,
+  "sanity": 6.5
+}

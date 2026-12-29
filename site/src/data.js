@@ -3,7 +3,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { toString } from 'mdast-util-to-string';
 
 export const { project, catalogue, languages, translations, facts } = data;
-export const readerPaths = ['black-holes', 'faster-than-light', 'origin-of-the-universe', 'more-than-one-time', 'matter-or-mind'];
+export const readerPaths = ['black-holes', 'faster-than-light', 'origin-of-the-universe', 'more-than-one-time', 'matter-or-mind', 'space-and-time', 'relativity'];
 export const paths = ['', 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', 'about', 'guide', ...readerPaths, 'contact', ...data.items.map(h => 'h/'+h.id)];
 
 export function pageUrl(lang, path = '') {
