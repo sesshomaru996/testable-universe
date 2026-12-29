@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "predev": "node export.mjs",
     "prebuild": "node export.mjs",
-    "test": "node export.mjs --check"
+    "test": "node export.mjs --check && node figures.check.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",

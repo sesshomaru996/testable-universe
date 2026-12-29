@@ -6,6 +6,7 @@ import Facts from './Facts.astro';
 import Discussion from './Discussion.astro';
 import Sprouting from './Sprouting.astro';
 import Expansion from './Expansion.astro';
+import Figure from './Figure.astro';
 const { h, items, ui, base, lang } = Astro.props;
 const vi = lang==='vi';
 const headings = h.blocks.filter(b => b.depth===2);
@@ -53,6 +54,7 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   </p>)}
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   {h.id==='H-0002' && <Sprouting {h} {ui} {lang}/>}
+  <Figure name={h.id} {h} {ui} {lang}/>
   {headings.length>0 && <Contents {headings} {vi}/>}
   {headings.length>0 && <article lang={h.page.lang}>
     <Markdown nodes={h.blocks.slice(split)} {names} {base} {ui}/>

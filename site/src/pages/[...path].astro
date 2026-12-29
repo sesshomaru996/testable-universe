@@ -13,6 +13,7 @@ import Translate from '../Translate.astro';
 import rulesEn from '../../../RULES.md?raw';
 import rulesVi from '../../../RULES.vi.md?raw';
 import Markdown from '../Markdown.astro';
+import Figure from '../Figure.astro';
 import aboutEn from '../text/about.en.md?raw';
 import aboutVi from '../text/about.vi.md?raw';
 import guideEn from '../text/guide.en.md?raw';
@@ -76,6 +77,7 @@ const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.
   {blocks ? <article class="reading prose">
     {vi && !['black-holes', 'faster-than-light', 'origin-of-the-universe', 'more-than-one-time', 'matter-or-mind'].includes(path) && <small>{ctx.ui['translation.unchecked']}</small>}
     <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
+    <Figure name={path} {lang}/>
     <Contents headings={blocks.filter(b => b.depth===2)} {vi}/>
     <Markdown nodes={blocks.slice(1)} {...ctx}/>
   </article> :

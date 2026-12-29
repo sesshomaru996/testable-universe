@@ -9,6 +9,7 @@ A page serves two readers. A scientist wants to check the claim. Everyone else w
 3. **Research.** Open the sources. A number goes into `knowledge/facts.yml` only after someone opened its source and compared it.
 4. **Write the wrong-condition, register, then run.** Rules A1 and B. Skip this step only when nothing can be measured yet, and say so.
 5. **Write the page** from `templates/index.en.md`, English and Vietnamese in the same change.
+   **Add its illustration** in the same change (see "Figures").
 6. **After every new run,** read the page again. Numbers and labels refresh by themselves. The explanation does not.
 
 ## How it should sound
@@ -27,6 +28,15 @@ A page explains. It reads like a patient person telling a curious friend, not li
 **When rewriting a registered page,** leave the "In one sentence" and "What would show this is wrong" paragraphs word for word in both languages: they are what the owner approved.
 
 Before committing, read the page aloud, or imagine doing so. Rewrite any sentence you would not say to a person.
+
+## Figures
+
+Every hypothesis page and every reader article has an interactive model or simulation that helps the reader picture the idea and follow the explanation. A new page is not finished without one.
+
+- One file per page, `site/src/figures/<article-slug or H-id>.js`, English and Vietnamese. Copy the shape of `faster-than-light.js`; `site/src/Figure.astro` supplies the frame, the Start, Stop and Reset buttons and the sandbox. H-0001 and H-0002 have their own components.
+- Show the page's main idea, with the page's own examples and numbers. Give the reader something to change.
+- Say under "what is real" and "what is a toy" which parts follow physics or a measurement and which were put in by hand. A figure is never evidence, and it states no result or verdict.
+- `check()` asserts something real about the model. `npm test` in `site/` fails if a page has no figure or a figure breaks.
 
 ## What a page holds
 

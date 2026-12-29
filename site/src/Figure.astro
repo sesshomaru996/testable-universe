@@ -1,0 +1,94 @@
+---
+import Sandbox from './Sandbox.astro';
+// One illustration per page. The format of figures/<key>.js is in docs/PAGES.md, "Figures".
+const figures = import.meta.glob('./figures/*.js', { eager: true });
+const sources = import.meta.glob('./figures/*.js', { eager: true, query: '?raw', import: 'default' });
+const { name, lang, ui, h } = Astro.props;
+const path = `./figures/${name}.js`;
+const figure = figures[path]?.default;
+const l = lang === 'vi' ? 'vi' : 'en';
+const word = l === 'vi'
+  ? { start: 'Chạy', stop: 'Dừng', reset: 'Làm lại', real: 'Phần nào thật', toy: 'Phần nào là đồ chơi', note: 'Hình minh họa để dễ hình dung. Đây không phải phép thử và không cho kết luận nào.' }
+  : { start: 'Start', stop: 'Stop', reset: 'Reset', real: 'What is real here', toy: 'What is a toy', note: 'An illustration to help you picture the idea. It is not a test and gives no verdict.' };
+const script = figure && sources[path].replace('export default', 'const figure =') + `
+(() => {
+  const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const out = document.getElementById('out'), start = document.getElementById('start'), stop = document.getElementById('stop');
+  const inputs = [...document.querySelectorAll('[data-id]')];
+  const dpr = window.devicePixelRatio || 1, lang = document.documentElement.lang;
+  canvas.width = 360 * dpr; canvas.height = 280 * dpr; ctx.scale(dpr, dpr);
+  let state, frame, t = 0;
+  const params = () => Object.fromEntries(inputs.map(i => [i.dataset.id,
+    i.type === 'checkbox' ? i.checked : i.type === 'range' ? Number(i.value) : i.value]));
+  function paint() {
+    ctx.clearRect(0, 0, 360, 280);
+    const text = figure.draw(ctx, state, t, lang);
+    if (out.textContent !== text) out.textContent = text;
+  }
+  function halt() { cancelAnimationFrame(frame); frame = 0; stop.disabled = true; start.disabled = t >= figure.seconds; }
+  function reset() {
+    t = 0; state = figure.init(params()); paint(); halt();
+    inputs.forEach(i => { const o = document.getElementById('v-' + i.dataset.id); if (o) o.textContent = i.value; });
+  }
+  start.onclick = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { t = figure.seconds; paint(); halt(); return; }
+    start.disabled = true; stop.disabled = false;
+    let last = performance.now();
+    const tick = now => {
+      t = Math.min(figure.seconds, t + Math.min(.1, (now - last) / 1000)); last = now;
+      paint();
+      if (t < figure.seconds) frame = requestAnimationFrame(tick); else halt();
+    };
+    frame = requestAnimationFrame(tick);
+  };
+  stop.onclick = halt;
+  document.getElementById('reset').onclick = reset;
+  inputs.forEach(i => i.oninput = reset);
+  reset();
+  new ResizeObserver(() => parent.postMessage({ figureHeight: document.body.offsetHeight }, '*')).observe(document.body);
+})();`;
+---
+{figure && <Sandbox title={figure.title[l]} {lang}>
+  <style is:inline>
+    body {margin:0;padding:16px;background:#131728;color:#f3f4ff;font:15px/1.45 system-ui;color-scheme:dark}
+    h2 {font-size:19px;margin:0 0 8px} h3 {font-size:15px;margin:12px 0 4px}
+    p {margin:8px 0} ul {margin:0;padding-left:20px}
+    .row,label {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    label {margin:6px 0}
+    input,select,button {font:inherit;border:1px solid #9199b8;border-radius:8px;padding:8px;accent-color:#85e4d4}
+    input[type=range] {flex:1;min-width:120px;border:0}
+    input[type=checkbox] {width:20px;height:20px}
+    button {font-weight:600;cursor:pointer}
+    button:disabled {opacity:.5;cursor:default}
+    #start {background:#bdacff;color:#19132c}
+    :focus-visible {outline:3px solid #85e4d4;outline-offset:3px}
+    canvas {display:block;width:min(100%,540px);aspect-ratio:36/28;margin:8px auto;background:#0a0d19;border-radius:8px}
+    #out {color:#85e4d4;min-height:3em}
+    footer {border-top:1px solid #444961;color:#cbd1e4;font-size:14px;margin-top:10px}
+  </style>
+  <h2>{figure.title[l]}</h2>
+  <p>{figure.intro[l]}</p>
+  {(figure.controls ?? []).map(c => c.type === 'checkbox'
+    ? <label><input type="checkbox" data-id={c.id} checked={c.value}/> {c.label[l]}</label>
+    : c.type === 'select'
+      ? <label>{c.label[l]} <select data-id={c.id}>{c.options.map(o => <option value={o.value} selected={o.value === c.value}>{o[l]}</option>)}</select></label>
+      : <label>{c.label[l]} <output id={'v-' + c.id}>{c.value}</output> <input type="range" data-id={c.id} min={c.min} max={c.max} step={c.step} value={c.value}/></label>)}
+  <div class="row"><button id="start">{word.start}</button><button id="stop" disabled>{word.stop}</button><button id="reset">{word.reset}</button></div>
+  <canvas role="img" aria-label={figure.title[l]} aria-describedby="out"></canvas>
+  <p id="out" aria-live="polite"></p>
+  <h3>{word.real}</h3><ul>{figure.real[l].map(s => <li>{s}</li>)}</ul>
+  <h3>{word.toy}</h3><ul>{figure.toy[l].map(s => <li>{s}</li>)}</ul>
+  <footer>
+    <p>{word.note}</p>
+    {h && <><p>{ui['model.caption']}</p><strong>{h.id} · {ui.model}: {h.modelText}</strong>{h.tests.map(t => <><br/>{t.id}: {t.label}</>)}</>}
+  </footer>
+  <script is:inline set:html={script}></script>
+</Sandbox>}
+<script>
+  // The sandboxed figure can only report its height; size its frame to match, so nothing hides behind a scrollbar.
+  addEventListener('message', e => {
+    const height = e.data?.figureHeight;
+    const frame = [...document.querySelectorAll('iframe')].find(f => f.contentWindow === e.source);
+    if (frame && height > 0 && height < 3000) frame.style.height = Math.ceil(height) + 2 + 'px';
+  });
+</script>
