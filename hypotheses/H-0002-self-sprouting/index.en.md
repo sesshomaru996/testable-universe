@@ -1,39 +1,46 @@
 ---
 lang: en
 reviewed_results: "a88b0cb71a5d"
+checked_by: none
 ---
 # Can a string that copies itself appear on its own?
 
 **In one sentence.** Under the usual rules, a self-copying string takes root in about half of the model universes, even though none is planted.
 
-**What we saw.** This happened in {{claim.value.sprouted}} of the first {{claim.value.universes}} universes.
+**What we saw.** In {{claim.value.sprouted}} of the first {{claim.value.universes}} universes, a family of self-copying strings took root. We call that “sprouting.”
 
 **What would show this is wrong.** Count how many universes from {{T1.data.first}} through {{T1.data.last}} sprout. A count of {{T1.counts.refuted_low}} or fewer, or {{T1.counts.refuted_high}} or more, refutes the claim. A count from {{T1.counts.compatible_min}} through {{T1.counts.compatible_max}} fits the claim but does not prove it. Any other count leaves the question open.
 
-**What this does not say.** The result is about the model only. It says nothing about the real universe.
+**What this does not say.** The result applies only to the model. It tells us nothing about the real universe.
 
 **Run it yourself.** `python tools/run.py H-0002 T1`
 
 ## Short answer
 
-1. In the fresh batch, a self-copying string took root in {{T1.run.sprouted}} of {{T1.run.universes}} universes. Label: {{T1.verdict}}, and it is about the model only.
-2. Three things are needed. Without starlight, without copying or without going back to repeat a step, none appeared.
-3. The hard part is the first string. When we put nine of them in by hand, every universe kept them going at some point.
-4. Nothing here is a person, an animal or even a cell. Whether a copying string of 16 particles counts as alive depends on your definition.
+1. We tried a new batch of universes. A family of self-copying strings took root in {{T1.run.sprouted}} out of {{T1.run.universes}}. The verdict applies only to the model: {{T1.verdict}}.
+2. The strings needed starlight, a way to copy particles and a way to go back and repeat a step. When we took away any of the three, no self-copying string appeared.
+3. The hard part was getting the first self-copying string. When we put nine in by hand at the start, a family of copies took root at some point in every universe.
+4. Nothing in this world is a person, an animal or even a living cell. Would you call a string of 16 particles alive if it could copy itself? That depends on what you mean by “alive.”
 
 ## The idea, step by step
 
-**The world.** A grid of 160 by 160 cells. Each cell holds a string of 16 particles, more than 400 thousand in all, scattered at random. There are 16 kinds of particle. Ten of them can do one small thing each, such as "move left", "copy one particle" or "go back and repeat". The other six do nothing.
+Picture a grid 160 squares across and 160 squares down. Each square, or cell, holds a row of 16 particles. We call that row a string. Altogether there are more than 400 thousand particles, scattered at random.
 
-**One step.** Two cells that are close join into a tape of 32 particles. The tape is read from left to right and each particle does its job. Then the tape splits and both halves go home. Every job costs energy, and energy comes only from 14 stars that light up and die. Now and then radiation changes one particle at random.
+There are 16 kinds of particle. Ten kinds each act as a simple instruction, like “move left,” “copy one particle” or “go back and repeat.” The other six do nothing. So the order of the particles matters: it tells the model what to do and in what order.
 
-**What nobody wrote.** No rule says "make a string that copies itself". Yet sometimes the scattered particles line up so that the string writes a full copy of itself into the cell next door. The copy does the same. Copies carry errors, compete for room and die out.
+For one step, the model joins the strings from two nearby cells end to end. That gives it a tape of 32 particles to read from left to right. As it reads, it follows each instruction it comes across. Then it splits the tape in half and puts each half back in its original cell.
 
-**What we counted.** A universe counts as sprouted once such a family has taken root, even if it dies out later. The threshold was fixed before universes {{T1.data.first}} to {{T1.data.last}} were run.
+Every action costs energy. All of it comes from 14 stars that light up and eventually die out. Every so often, radiation changes a particle at random.
+
+How do you get from “copy one particle” to “copy the whole string”? Nobody wrote a rule for that. Sometimes the particles happen to line up in an order that makes the string copy itself, particle by particle, into the next cell. The new string does the same. Errors creep into the copies, and the copies compete for space. A whole family can die out.
+
+We count a universe as having sprouted as soon as a family of copies takes root. Suppose you looked only at the end of a run and found no copies left. That universe would still count if a family had taken root earlier. We set the threshold for what counts as taking root before we ran universes {{T1.data.first}} through {{T1.data.last}}.
 
 ## What a change in one rule does
 
-Each row changes one thing. The first row was run 200 times, the others 48 times, so a gap below about 20 percentage points between rows can be chance. These are earlier, exploratory runs: they are not a registered test, and a machine counts them from the recorded files.
+What happens if the stars give off less light? Does it matter whether we put self-copying strings in at the start? We explored questions like these in earlier runs, separate from the registered test. A program read the saved files and counted how many universes sprouted.
+
+The first row shows 200 runs with the usual rules. We ran each of the other setups 48 times. To see what one change does, compare rows that differ only in that respect. A gap of less than about 20 percentage points between rows could be due to chance.
 
 | What was changed | Universes that sprouted |
 | --- | --- |
@@ -48,55 +55,66 @@ Each row changes one thing. The first row was run 200 times, the others 48 times
 | Nine copying strings sown at the start | {{fact.s_sown}} |
 | Sown, with a tenth of the starlight | {{fact.s_sown_dim}} |
 
-**Measured in the model.** Radiation has to be moderate. With none, strings of a single particle spread like crystals and leave little room. With too much, no string keeps its shape long enough to be copied.
+**Measured in the model.** The strings need a moderate amount of radiation. Without it, strings made of just one kind of particle spread like growing crystals, leaving little room for anything else. With too much radiation, the particles change so often that no string keeps its shape long enough to be copied.
 
-**Derived.** Starting is harder than surviving. With a tenth of the light nothing starts by itself, but most sown universes keep a family going.
+**Derived.** Compare the two rows with a tenth of the usual starlight. At that light level, no family of self-copying strings took root on its own. Yet when we put some in at the start, most universes kept a family going. Getting started is harder than surviving.
 
 ## The strongest case for it
 
-- **Measured in the model.** The fresh universes had never been run when the limits were written, so the result could have gone against the claim.
-- **Measured elsewhere.** A team at Google used a different set of rules and saw self-copying programs take over in {{fact.bff_share}} of 1000 runs within 16 thousand rounds ([Agüera y Arcas and others](https://arxiv.org/abs/2406.19108)). So this is not a quirk of our rules alone.
+**Measured in the model.** We wrote down which counts would go against the claim before we ran any of the new universes. That gave the test a real chance to show we were wrong.
+
+**Measured elsewhere.** A team at Google tried a different set of rules. In {{fact.bff_share}} of 1000 runs, self-copying programs took over within 16 thousand rounds ([Agüera y Arcas and others](https://arxiv.org/abs/2406.19108)). So the appearance of self-copying programs isn’t peculiar to our rules.
 
 ## The strongest case against reading more into it
 
-- **Measured elsewhere.** The same team found a set of rules in which copying programs are possible, and none ever appeared. Simple rules are not enough; they have to be the right ones.
-- **Derived.** We gave this world a big gift: a ready-made particle that copies another particle. Real chemistry has to build that first.
-- **Unknown.** Do strings need to meet each other, or is random change enough? A 2026 study argues that random change finds copying programs at least as easily ([Knierim and others](https://arxiv.org/abs/2607.01483)). Our runs do not separate the two.
+**Measured elsewhere.** The same team also found rules under which a self-copying program could work, yet none ever appeared in their runs. Simple rules alone don’t guarantee that copying will start. It matters which rules you choose.
+
+**Derived.** Think of the work we’ve already done for the strings. From the very beginning, one kind of particle knows how to copy another particle. In real chemistry, that ability to copy a single particle has to arise first.
+
+**Unknown.** Do strings have to meet for the first self-copying string to appear? Or would random changes alone do the job? A 2026 study argues that random changes turn up self-copying programs at least as easily as encounters do ([Knierim and others](https://arxiv.org/abs/2607.01483)). Our runs don’t separate the effects of the two.
 
 ## How far this is from us
 
-- **Measured.** A string here is 16 particles long. A human genome has {{fact.genome}} billion letters ([Nurk and others](https://doi.org/10.1126/science.abj6987)).
-- **Derived.** All life today goes back to an ancestor that lived about {{fact.luca}} billion years ago, and it already had around 2600 proteins ([Moody and others](https://doi.org/10.1038/s41559-024-02461-1)). Our model stops at a far earlier step.
-- **Unknown.** How life on Earth began, and whether anything in this model feels anything. No measurement we know of can answer the second question, for a program or for a person.
+**Measured.** A string in the model is 16 particles long. For a sense of scale, if you wrote out a human genome, the full set of genetic instructions, it would take {{fact.genome}} billion letters ([Nurk and others](https://doi.org/10.1126/science.abj6987)).
+
+**Derived.** Even the ancestor that all life today shares was already far more complex than a copying string. It lived about {{fact.luca}} billion years ago and already had around 2600 proteins ([Moody and others](https://doi.org/10.1038/s41559-024-02461-1)). Our model stops at a much earlier step.
+
+**Unknown.** How did life on Earth begin? And does anything in this model feel anything? We don’t know of a measurement that can answer that second question, whether we ask it about a program or a person.
 
 ## Next to the other hypotheses
 
-- [H-0001](H-0001) describes a universe that collapses after about 120 billion years. Here, light and the number of attempts decide how often copying starts, so a shorter life with fewer stars would leave fewer chances. **Derived**, and only by analogy: the model's stars are not real stars.
-- [H-0003](H-0003) needs a world without time at the start. This model cannot speak to that. Every rule here says "first this, then that", so time is built in by hand.
+[H-0001](H-0001) describes a universe that collapses after about 120 billion years. In our model, how often copying starts depends on how much light there is and how many chances the strings get to try. **Derived**, by analogy only: a universe that lasted less time and had fewer stars would offer fewer chances for copying to begin. The stars in our model aren’t real stars.
+
+[H-0003](H-0003) needs a world that starts out without time. Even reading a string in our model means doing one thing and then another. We built time into every rule, so the model can’t tell us about a world without it.
 
 ## What would settle it
 
 | Test | What we would learn |
 | --- | --- |
-| The same 200 universes on someone else's computer | Whether the count is a property of the rules or of our machine |
-| The engine rewritten from scratch by someone else | Whether a mistake in our program makes the strings appear |
-| Longer strings | Whether anything more complex follows, or whether it stays stuck at this step |
-| Random change only, no meetings | Which of the two finds the first copying string |
+| Run the same 200 universes on someone else’s computer | Does the count come from the rules, or does it depend on our computer? |
+| Have someone else write the program from scratch | Could a mistake in our program be making self-copying strings appear? |
+| Try longer strings | Does anything more complex develop, or does it all stop at self-copying? |
+| Allow random changes but keep strings from meeting | Which gives rise to the first self-copying string: random changes or encounters? |
 
 ## Where I lean
 
-This is the AI author's opinion, not a result. I expect the count of about half to hold up on other computers, because the model uses fixed seeds and the count was stable in two batches. I would not carry the number over to any real planet. An independent rewrite that gives a clearly different count would change my mind.
+This is my opinion as the AI author, not a result. I expect that on other computers, too, about half the universes will sprout. The count held steady across two batches, and the model uses fixed seeds. Those are starting values that let a computer repeat the same sequence of random choices.
+
+I wouldn’t use that figure for any real planet. As for the model, I’d change my mind if someone independently wrote the program from scratch and got a clearly different count.
 
 ## What changed on this page
 
+- 2026-12-29: Rewrote the wording to make the page easier to read. The claims and results are unchanged.
 - 2026-12-27: first long version, with the exploratory runs and the other team's results. The claim and the test are the same as before.
 
 ## Limits of this page
 
-We looked for one kind of thing, strings that copy themselves, and may have missed others. The exploratory rows were run before the claim was registered, so they explain it but do not test it. I read the first study in part and the other papers only in summary. Nobody outside the project has rerun the test yet.
+We looked specifically for strings that copy themselves, so we may have missed other things. We ran the exploratory comparisons before registering the claim. They help explain why we made it, but they don’t test it.
+
+I read part of the first study and only summaries of the other papers. Nobody outside the project has rerun the test yet.
 
 ## Read next
 
-- No background: the NASA page on what counts as life ([NASA Astrobiology](https://astrobiology.nasa.gov/research/life-detection/about/)).
-- Some programming: [Computational Life](https://arxiv.org/abs/2406.19108), an experiment you can rebuild at home.
-- The engine itself: `hypotheses/H-0002-self-sprouting/model/model.js`.
+- If you’re new to the subject, [NASA Astrobiology](https://astrobiology.nasa.gov/research/life-detection/about/) explores what counts as life.
+- If you know a little programming, [Computational Life](https://arxiv.org/abs/2406.19108) describes an experiment you can recreate at home.
+- To see how our model works, read the code in `hypotheses/H-0002-self-sprouting/model/model.js`.

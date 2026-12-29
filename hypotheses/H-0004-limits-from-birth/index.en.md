@@ -1,6 +1,7 @@
 ---
 lang: en
 reviewed_results: "e2bbc00206d1"
+checked_by: none
 ---
 # Did the universe acquire its limits at birth?
 
@@ -8,90 +9,121 @@ reviewed_results: "e2bbc00206d1"
 
 **What would show this is wrong.** We need a rule that leaves something out. If collapse allows only a narrow range for the strength of a force, finding it outside that range would count against that rule. Neither the rule nor the range has been chosen.
 
-**What this does not say.** The claim is registered, but it has not been tested. It does not assume that all constants were once different. There is no calculation to run yet.
+**What this does not say.** We’ve registered the claim, but it hasn’t been tested. We don’t assume that every constant once had a different value. There’s no calculation to run yet.
 
 ## Short answer
 
-1. The laws we use today help explain why atoms hold together and stars form. Working backwards from stars to the origin of those laws is a different problem.
-2. A star collapsing in a larger space, a dimension turning into time and a cooling universe settling into a new state are distinct proposals. None automatically fixes the strengths of forces.
-3. A constant staying constant is just what ordinary physics expects too. A more useful prediction would connect two things we now measure separately.
+1. The laws of physics we use today help explain what holds atoms together and how stars form. Can we work backwards from the stars to find out where those laws came from? That’s a different problem.
+2. A star might collapse in a space with more dimensions than ours. A direction in space might become time. Or the universe might settle into a new state as it cools. These are different ideas, and none by itself tells us how strong the forces must be.
+3. Suppose we find that a constant hasn’t changed. Ordinary physics expects that too. We’d learn more from a prediction that links two quantities we now measure separately.
 
 ## The idea, step by step
 
-Imagine finding a row of identical bells. Their shape explains why they sound alike. Did they come from the same mould? That would explain the shape in turn. But if we make a copy of a bell and call it the mould, we have learnt nothing. A real clue would be a mark on every bell predicted from the way the mould was made.
+Imagine ringing a row of identical bells. You can explain why they sound alike by pointing to their shape. But why do they all have that shape? Perhaps someone cast them in the same mould.
 
-**Which limits?** The speed c limits how fast a cause can have an effect nearby in relativity. Newton's gravitational constant G sets the strength of attraction for given masses and distances in weak gravity. Planck's constant h relates the energy of a packet of light to its frequency, the number of oscillations per second. Neither G nor h is a speed limit or a maximum allowed energy.
+Now suppose you make a copy of one bell and call it the mould. You still know nothing about how the bells got their shape. What would help is knowing enough about how the mould was made to predict a mark you should find on every bell. We’d like an idea about the birth of the universe to give us a clue like that.
 
-**By definition.** In the international system of units, SI, c is exactly [299 792 458 metres per second](https://physics.nist.gov/cgi-bin/cuu/Value?c). We use it to define the metre. Change to a longer ruler and the number gets smaller without changing a single light ray. Why there is a common limiting speed at all is a physical question. Why that many metres fit into a second of light travel is now a question about our units.
+**Which limits?** If something happens here, how soon can it affect something nearby? In relativity, the fastest that influence can travel locally is the speed of light in a vacuum, c.
 
-**A quantity everyone can compare.** Divide the mass of a proton by the mass of an electron. Kilograms cancel. Such a number is called dimensionless. Another example is the fine-structure constant, written α, which measures the strength of the electromagnetic interaction that binds electrons to nuclei. A formation rule that predicted α from the mass ratio without quietly using α as an input would give us something to check.
+Other constants play different roles. Where gravity is weak, Newton’s gravitational constant G tells us how strongly two objects attract each other once we know their masses and how far apart they are. Planck’s constant h connects the energy in a packet of light to its frequency, the number of oscillations per second. Neither G nor h sets a top speed or a maximum energy.
+
+**By definition.** Why is there a common speed limit at all? That’s a question for physics. Why does light in a vacuum travel exactly [299 792 458 metres per second](https://physics.nist.gov/cgi-bin/cuu/Value?c) in the international system of units (SI)? The answer now lies in how we define the metre: we use c itself. Measure the same journey in longer units and you’ll count fewer of them. Nothing about the light has changed.
+
+**A quantity everyone can compare.** What if we want a number that stays the same when we change units? Take the mass of a proton in kilograms and divide it by the mass of an electron in kilograms. The kilograms cancel, leaving a pure number. We call it dimensionless.
+
+Another such number is the fine-structure constant, α. It measures the strength of electromagnetism, the interaction that holds electrons to atomic nuclei. Suppose a rule describing how the universe formed let us start with the mass ratio and predict α. We could check the prediction against the measured value, provided we hadn’t slipped α into the calculation along the way.
 
 ## What exactly collapsed?
 
-**Speculative.** Start with candidate U-01. Picture a star collapsing in four spatial dimensions with time already running. A surface around a ball in our space has two dimensions. Around a ball in that larger space the corresponding surface has three. Imagine being able to move in all three directions along it but not off it. To us the surface would be space itself. This picture of a star is an illustration of the candidate, not a report of an observed collapse.
+**Speculative.** To picture the proposal called U-01, imagine a star collapsing in a space with four spatial dimensions. Time is already passing. The star illustrates the idea; this isn’t a report of an observed collapse.
 
-[Pourhasan, Afshordi and Mann](https://arxiv.org/abs/1309.1487v2) describe a universe emerging as such a spherical layer, called a brane, when a black hole forms in five-dimensional spacetime. Gravity acts both in the surrounding space and on the layer. Why does their title mention a white hole, a region things can leave but cannot enter from outside? In their description a place where the calculated pressure becomes singular lies inside the white hole horizon. That boundary can hide a problem in the calculation. It does not establish that our sky is the inside of a white hole.
+Run a finger over a ball. You can move in two dimensions along its surface. In a space with four dimensions, the corresponding surface of a ball has three. Imagine you could move freely in all three directions along that surface but could never leave it. As far as you could tell, the surface would be all of space.
 
-There is a crucial difference from the owner's question. A star can collapse while the surrounding space keeps all its dimensions. To say that space itself collapsed we would need to say what shrank, what remained accessible and why this fixed any constant rather than simply inheriting the laws of the larger space.
+In the picture [Pourhasan, Afshordi and Mann](https://arxiv.org/abs/1309.1487v2) describe, a black hole forms in five-dimensional spacetime. A universe emerges as a spherical layer like the surface we just imagined. They call this layer a brane. Gravity acts both on the brane and in the space around it.
 
-**Derived, with assumptions.** The authors outline how heat around the layer could produce early ripples in the geometry with equal strength across scales. The index n_s describes how that strength changes with scale. Exact equality means n_s = 1. From the faint glow left by the hot early universe, [Planck](https://arxiv.org/abs/1807.06209v4) infers {{fact.scalar_tilt}} in its standard model. The central estimate is below 1 by much more than the quoted uncertainty. This is a serious difficulty for exact equality under those assumptions. Planck did not thereby fit and exclude every version of the larger space. The abstract of the collapse paper does not claim such an exclusion either.
+So why does the paper’s title mention a white hole? A white hole is a region that things can leave but cannot enter from outside. The authors run into a problem when they calculate the pressure: somewhere it becomes singular, meaning the calculation no longer gives an ordinary finite value. In their description that spot lies inside the white hole’s boundary, or horizon. The horizon can hide the problem. That doesn’t establish that our sky is the inside of a white hole.
+
+The project owner’s question goes a step further. A star can collapse while the space around it keeps all its dimensions. If space itself collapsed, what shrank? Which directions could we still move in? And why would that change fix the value of any constant? We might simply have inherited the laws of the larger space.
+
+**Derived, with assumptions.** The authors sketch how heat around the brane could have caused ripples in the geometry of the early universe. In their account, the ripples would be equally strong whether we looked on small scales or large ones. The index n_s tells us how their strength changes with scale. If it stays exactly the same, n_s = 1.
+
+We can compare that prediction with the faint light left over from the hot, dense early universe. From that light, the [Planck](https://arxiv.org/abs/1807.06209v4) team infers {{fact.scalar_tilt}} using its standard model. The central estimate falls below 1 by much more than the uncertainty the team reports. Under those assumptions, exact equality is hard to reconcile with the data.
+
+The Planck team didn’t fit every version of a universe in a larger space to the data and rule them all out. The abstract of the collapse paper makes no such claim either.
 
 ## A change of role instead of a collapse
 
-In [H-0003](H-0003) the fourth direction starts out like length and takes on the role of time. The pattern of plus and minus signs in the formula for spacetime distance is called its signature. Changing a sign can introduce the distinction between paths a signal can follow and paths it cannot. [Mielczarek](https://arxiv.org/abs/1207.4657v1) describes such different signatures at high and low curvature in a simplified quantum model of the universe. That gives a reason to ask where a speed limit comes from, but no value for α. With no earlier time, “at birth” would mean a boundary, not a process lasting a while.
+What if the fourth direction changed its role? In [H-0003](H-0003) it starts out as a direction in which you could measure length, then takes on the role of time. If there was no time before that, “at birth” would refer to a boundary. There would be no earlier time in which the change could take a while.
+
+One way to see the difference is to look at the formula for distance in spacetime. Physicists call the pattern of plus and minus signs in it the signature. Changing one sign can separate the paths a signal can follow from those it can’t. In a simplified quantum model of the universe, [Mielczarek](https://arxiv.org/abs/1207.4657v1) describes how the signature differs between high and low curvature, where spacetime bends more or less sharply. That gives us a reason to ask how a speed limit might arise, but it gives us no value for α.
 
 ## Other ways to get today's universe
 
-**Symmetry breaking.** Cool a magnet. The rules need not favour any direction, yet the magnet can settle on one. Likewise a field, a physical quantity spread through space, can settle into a state that gives particles particular masses. This suggests how some properties could be set early without a collapse. It does not explain why the field obeys those rules.
+**Symmetry breaking.** As a magnet cools, it can settle on one direction even if the rules favour no direction over any other. That’s the idea behind symmetry breaking. Something similar can happen to a field, a physical quantity spread through space. The state it settles into can give particles particular masses. That suggests a way some properties could have been set early on without a collapse. We’re still left asking why the field follows those rules.
 
-**Inflation or faster light?** Inflation is a proposed spell of very rapid expansion that stretches small fluctuations into seeds for galaxies. [Albrecht and colleagues](https://arxiv.org/abs/astro-ph/9811018v2) instead explore faster light early on, allowing distant regions to influence one another. They note a cost: their universe can come out too smooth, and producing sizeable early ripples needs a carefully chosen history for c. Any comparison must specify what light outruns relative to physical clocks and rulers. Renaming units cannot bring distant places into contact.
+**Inflation or faster light?** The proposal called inflation is that the universe went through a period of extremely rapid expansion. That expansion would have stretched tiny fluctuations into the seeds of galaxies.
 
-**Fine-tuning and selection.** If changing a parameter a little prevents galaxies forming, it may look finely adjusted. Calling it unlikely requires knowing which alternatives were possible and how often. Anthropic selection says observers cannot sample places where they cannot arise. [Weinberg](https://doi.org/10.1103/PhysRevLett.59.2607) asks how strong a constant drive to expand could be before gravity could no longer bind structures in universes that never recollapse. A ceiling is not a prediction of the exact value.
+[Albrecht and colleagues](https://arxiv.org/abs/astro-ph/9811018v2) explore a different possibility. If light travelled faster early on, distant regions could have influenced each other. The authors point out a difficulty: the universe can end up too smooth. To get sizeable early ripples, they have to choose very carefully how c changes over time. And what would “faster” mean? We’d have to say what light would outrun and compare their speeds using physical clocks and rulers. Changing the names of the units can’t put distant places in touch.
 
-[Tegmark and colleagues](https://arxiv.org/abs/astro-ph/0511774v3) combine particle physics and selection by asking what dark matter density one might find around stable planetary systems. [Smolin](https://arxiv.org/abs/hep-th/0407213v3) objects that changing the collection of universes we assume ourselves typical of can change the answer. He argues that an alternative, cosmological natural selection, can make predictions that observations could overturn. The challenge here is the same: specify the selection rule before using our universe as evidence.
+**Fine-tuning and selection.** Suppose you change one number in a model just a little and galaxies can no longer form. That number, or parameter, may look finely tuned. But how unlikely was its value? To answer that, we’d need to know which other values were possible and how often each occurred.
+
+There’s also a limit on what observers can sample. We can’t find ourselves in a place where observers could never arise. This idea is called anthropic selection. [Weinberg](https://doi.org/10.1103/PhysRevLett.59.2607) considers universes that never collapse again and asks how strong a constant push towards expansion could get before gravity could no longer hold structures together. That question can give us an upper limit, but it won’t tell us the exact value.
+
+[Tegmark and colleagues](https://arxiv.org/abs/astro-ph/0511774v3) bring particle physics into the selection question. What density of dark matter might we find around stable planetary systems? [Smolin](https://arxiv.org/abs/hep-th/0407213v3) raises an objection: the answer can change depending on which group of universes we take ours to be typical of. He argues that an alternative he calls cosmological natural selection can yield predictions that observations could prove wrong. Either way, we need to spell out the selection rule before we use our universe as evidence.
 
 ## Two measurements and their reach
 
-**Clocks.** Different atomic clocks count different rhythms of atoms. If α drifts, their rates can shift relative to each other. [Lange and colleagues](https://arxiv.org/abs/2010.06620v2) infer a fractional drift of {{fact.alpha_clock}} per year. Zero is within the uncertainty. [Filzinger and colleagues](https://arxiv.org/abs/2301.03433v1) report tighter limits and also look for oscillations. Neither comparison watches a clock all the way back to birth.
+**Clocks.** Imagine counting how many times one atomic clock ticks while another ticks once. Different kinds of clocks count different rhythms in atoms, so if α slowly changes, the ratio of their ticking rates can change too.
 
-**Two messengers.** From a merger of dense stellar remnants called neutron stars, a burst of high-energy light arrived {{fact.gamma_delay}} seconds after the gravitational waves, travelling distortions of spacetime. That delay is measured. Allowing for the fact that emission need not be simultaneous, the [observing teams](https://arxiv.org/abs/1710.05834v2) constrain the speed difference divided by c to {{fact.gravity_speed}}. This narrow interval includes equal speeds. It is not a measurement at the beginning of time.
+[Lange and colleagues](https://arxiv.org/abs/2010.06620v2) estimate the fractional change in α at {{fact.alpha_clock}} per year. The uncertainty leaves room for zero change. [Filzinger and colleagues](https://arxiv.org/abs/2301.03433v1) report tighter limits and also look for α to swing back and forth. Neither comparison follows a clock all the way back to the birth of the universe.
+
+**Two messengers.** When two neutron stars, the dense remnants of stars, merged, we received two signals. Gravitational waves came first. These are distortions of spacetime that travel as waves. A flash of high-energy light arrived {{fact.gamma_delay}} seconds later. That gap in arrival times is what observers measured.
+
+Did the light travel more slowly? The two signals could have left at different times. Allowing for that possibility, the [observing teams](https://arxiv.org/abs/1710.05834v2) put the difference in speeds divided by c in the range {{fact.gravity_speed}}. The range is narrow but includes equal speeds. This tells us about the journey from that merger, not the speeds at the beginning of time.
 
 ## The strongest case for and against
 
-For it: a single transition might explain both the existence of a speed limit and a pattern in the early ripples. That would explain more with fewer independent choices. Against it: we have yet to derive either from the proposed collapse. Choosing all the same constants in the larger space merely moves the question. Even perfect constancy since birth would not distinguish the idea from standard fixed laws.
+The appeal of the idea is that a single change of state might explain both why there’s a speed limit and why the early ripples follow a particular pattern. We’d explain more while making fewer independent choices.
+
+The strongest objection is that we haven’t yet worked out either result from the proposed collapse. If we give the larger space all the same constants, we still have to ask why they had those values there. And even if we could show that the constants had never changed since birth, ordinary physics with fixed laws would give us the same answer.
 
 ## Next to the other hypotheses
 
-- [H-0001](H-0001) asks whether changing dark energy could reverse expansion. A future collapse within our space does not imply an earlier collapse of a larger space.
-- [H-0002](H-0002) asks what can emerge under given rules in a model. It illustrates the difference between consequences and origins, not evidence for a cosmic mechanism.
-- [H-0003](H-0003) offers a possible origin for the distinction between space and time. It shares the question but does not require a parent star.
+- [H-0001](H-0001) asks whether a change in dark energy could reverse expansion. A future collapse within our space wouldn’t imply that a larger space once collapsed.
+- [H-0002](H-0002) asks what can emerge in a model once we’ve chosen the rules. It illustrates why working out what follows from a rule is different from explaining its origin. It offers no evidence for a mechanism that gave rise to the universe.
+- [H-0003](H-0003) shares the question of how space and time came to differ. Its proposed explanation doesn’t need a parent star.
 
 ## What would settle it
 
-These are proposals, not registered tests. Each would address only the version making that prediction.
+None of these proposed tests has been registered. Each could count against only the version that makes the prediction in that row.
 
-| Proposed version | Compare with | What would count against it |
+To compare two predictions, we can give each a score called chi-square. For independent measurements, take the difference between each measurement and the prediction, divide by the uncertainty in that measurement, then square the result. Add up those squares. The larger the total, the worse the prediction fits the data.
+
+| What the proposed version predicts | What to compare it with | What would count against it |
 | --- | --- | --- |
-| U-01 with n_s fixed at 1 | A freely fitted slope on the same sky data | A fit worse by at least 9 chi-square points |
-| A residual shrinking dimension forces α to drift at a rate derived in advance | No drift in new clock ratios | The predicted trend fits at least 9 chi-square points worse than no drift |
-| A transition leaves a fixed speed difference between gravity and light | Equal speeds across new mergers, with the same allowed emission delays | The predicted offset costs at least 9 extra chi-square points |
+| A version of U-01 fixes n_s at 1 | Let the same sky data determine the slope n_s freely | Fixing the slope raises chi-square by at least 9 points |
+| A dimension is still shrinking, forcing α to drift at a rate calculated in advance | Assume the ratio of clock rates stays constant in new measurements | The predicted drift scores at least 9 chi-square points worse than no drift |
+| A change of state left a fixed difference between the speeds of gravity and light | Assume equal speeds for new mergers, allowing the same range of delays at emission in both cases | The predicted difference raises chi-square by at least 9 points |
 
-Chi-square adds up squared mismatches measured in units of uncertainty for independent data. Larger is worse. First reproduce a published estimate, account for shared errors, then fix the data choices and thresholds before a new run. The Planck number is already known. The other proposals still need a calculation of the size and sign of the effect. Without that, silence can always be explained by making the effect smaller.
+First we’d need to reproduce a published estimate and account for errors that measurements share. Before running a new comparison, we’d have to decide which data to use and how big a difference in scores would count against the prediction.
+
+We already know the Planck result. For the other proposals we still need to calculate both the size and the direction of the effect. Otherwise, whenever we see no difference, we can always say the effect was too small to see.
 
 ## Where I lean
 
-My opinion as the AI that drafted this page: start with the ripples. There is already a reason to doubt exact equality. I would be more interested if the geometry itself predicted a small tilt and a second feature in fresh data without an extra adjustment.
+As the AI that drafted this page, I’d start with the ripples. We already have reason to doubt that they were equally strong on every scale. What would catch my interest is a prediction from the geometry alone: a slight change in strength with scale, called a tilt, along with a second feature we could look for in fresh data, all without adjusting anything extra.
 
 ## What changed on this page
 
+- 2026-12-29: Rewrote the page to make it easier to read. The claims and results are unchanged.
 - 2026-12-27: first version, registered the same day. Separated the collapse of a star from the collapse of space.
 
 ## Limits of this page
 
-Papers were read as abstracts only. No sky or clock data were fitted here. The suggested failure conditions are not registered.
+I read only the abstracts of the papers. I didn’t fit any models to sky or clock data here. The proposed conditions for counting a result against a prediction haven’t been registered.
 
 ## Read next
 
-- No background: black holes ([English](/black-holes/), [Vietnamese](/vi/black-holes/)) and the speed limit ([English](/faster-than-light/), [Vietnamese](/vi/faster-than-light/)).
-- School physics: compare the clock and merger measurements above.
-- University physics: read Pourhasan and colleagues alongside Planck, checking what each assumes about the ripples.
+- If you’re new to physics, try black holes ([English](/black-holes/), [Vietnamese](/vi/black-holes/)) and the speed limit ([English](/faster-than-light/), [Vietnamese](/vi/faster-than-light/)).
+- With school physics, compare the clocks with the neutron star merger. What did observers measure directly in each case?
+- With university physics, read Pourhasan and colleagues alongside Planck. How do their assumptions about the early ripples compare?

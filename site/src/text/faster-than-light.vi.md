@@ -1,62 +1,84 @@
-Bạn bấm gửi. Thư trả lời hiện lên trước lúc bạn bấm nút hơn ba giây, tính theo cùng chiếc đồng hồ trên bàn. Như vậy mới là gửi tin về chính quá khứ của bạn. Chuyện này khác xa việc một người đang chuyển động xếp hai sự kiện ở xa nhau theo thứ tự ngược lại.
+Bạn sắp bấm nút Gửi thì đã thấy có thư trả lời. Bạn vẫn bấm gửi. Theo chiếc đồng hồ trên bàn, thư trả lời đến **trước** lúc bạn gửi thư hơn ba giây. Bạn còn chưa hỏi thì ai đã trả lời được?
 
-**Đi nhanh hơn ánh sáng không tự động có nghĩa là quay về quá khứ.** Rắc rối nảy sinh nếu bạn chọn được nội dung gửi, một người chuyển động so với bạn có thể trả lời theo cùng quy tắc truyền tin vượt ánh sáng, và tốc độ lẫn hướng đi đều thích hợp. Thử dựng cuộc trao đổi trên giấy để xem ta phải giả định thêm những gì.
+Một người đang chuyển động so với bạn có thể xếp hai sự kiện ở xa nhau theo thứ tự ngược với bạn. Nhưng ở đây, cả hai việc đều diễn ra ngay tại bàn bạn, và cùng một chiếc đồng hồ ghi lại giờ của cả hai. Khẳng định này đi xa hơn nhiều: bạn đã nhận được tin gửi về chính quá khứ của mình.
+
+**Đi nhanh hơn ánh sáng không tự động có nghĩa là quay về quá khứ.** Vòng lặp như trên có thể xảy ra nếu bạn chọn được nội dung tin gửi đi và một người đang chuyển động so với bạn có thể trả lời theo cùng quy tắc truyền tin nhanh hơn ánh sáng. Ngay cả khi ấy, tốc độ và hướng truyền còn phải phù hợp.
 
 ## Vì sao lấy ánh sáng làm mốc
 
-Chữ c chỉ tốc độ ánh sáng trong chân không, đúng bằng [299 792 458 mét mỗi giây](https://physics.nist.gov/cgi-bin/cuu/Value?c) trong hệ đơn vị ta dùng. Mét được định nghĩa dựa vào c. Điều này giải thích vì sao con số ấy chính xác tuyệt đối, chứ không giải thích vì sao những người lướt qua nhau đều đo được cùng tốc độ cho một tia sáng ngay cạnh mình.
+Khi một tia sáng đi ngang qua bạn trong chân không, bạn đo được tốc độ bao nhiêu? Đúng [299 792 458 mét mỗi giây](https://physics.nist.gov/cgi-bin/cuu/Value?c). Ta gọi tốc độ ấy là c. Con số này chính xác tuyệt đối vì ta dùng c để định nghĩa mét. Nhưng định nghĩa ấy không giải thích được vì sao một người đang lướt qua bạn cũng đo được đúng tốc độ đó khi tia sáng đi ngang qua họ.
 
-Hình dung một đèn đặt giữa hai gương trên tàu đang chạy. Hành khách thấy xung sáng đi thẳng lên rồi xuống. Nhìn từ sân ga, hai gương dịch ngang trong lúc ánh sáng truyền đi nên đường đi là đường chéo dài hơn. Nếu hai bên đo cùng tốc độ ánh sáng thì theo người ở sân ga, mỗi nhịp của đồng hồ ánh sáng này phải kéo dài hơn. Ngay cả đồng hồ làm bằng ánh sáng cũng không đếm một thời gian chung cho mọi người.
+Hãy hình dung trên một đoàn tàu đang chạy có một bóng đèn đặt giữa hai tấm gương, một ở trên, một ở dưới. Cứ mỗi lần một xung sáng đi lên rồi trở xuống, ta tính một nhịp. Hành khách thấy ánh sáng đi thẳng lên rồi thẳng xuống. Còn nếu đứng trên sân ga, bạn sẽ thấy trong lúc ánh sáng đi lên, tấm gương trên đã dịch sang ngang. Ánh sáng phải đi theo đường chéo mới tới được gương. Lượt xuống cũng vậy.
 
-**Suy luận.** Trong thuyết tương đối hẹp, tức các quy luật chuyển động khi bỏ qua hấp dẫn, chính hình học ấy cũng xuất hiện trong năng lượng của vật khối lượng m đi với tốc độ v: `E = mc² / √(1 − v²/c²)`. Khi v từ dưới tiến sát c, mẫu số tiến về không. Dù cấp bao nhiêu năng lượng hữu hạn cũng không đẩy được con tàu có khối lượng lên tới c. Ánh sáng trong thủy tinh có thể chậm hơn; vượt nó ở đó không có nghĩa là vượt giới hạn trong chân không.
+Từ sân ga, bạn thấy ánh sáng đi một quãng đường dài hơn so với quãng đường hành khách thấy. Hai bên đo được cùng một tốc độ, nên theo bạn, mỗi nhịp phải kéo dài hơn. Ngay với chiếc đồng hồ đơn giản như vậy, mọi người cũng không thống nhất được một nhịp dài bao lâu.
+
+**Suy luận.** Thuyết tương đối hẹp mô tả chuyển động khi ta có thể bỏ qua lực hấp dẫn. Cũng từ hình học dùng để giải thích nhịp của chiếc đồng hồ ánh sáng, ta tính được năng lượng E của một vật có khối lượng m chuyển động với tốc độ v: `E = mc² / √(1 − v²/c²)`. Giả sử bạn cứ tiếp thêm năng lượng cho một con tàu ban đầu bay chậm hơn ánh sáng. Khi v càng gần c, mẫu số càng gần không, nên năng lượng cần cho con tàu cứ tăng mãi. Dù cấp bao nhiêu năng lượng, miễn là lượng ấy hữu hạn, bạn cũng không thể đẩy một con tàu có khối lượng lên tới c. Trong thủy tinh, ánh sáng có thể truyền chậm hơn, nên ta có thể vượt ánh sáng ở đó mà vẫn chưa vượt giới hạn trong chân không.
 
 ## Đồng hồ nào bảo việc gì xảy ra trước?
 
-Một **hệ quy chiếu** ở đây là cả một dãy thước và đồng hồ cùng chuyển động thẳng đều. Ta đồng bộ đồng hồ bằng cách trao đổi xung sáng và chia đều thời gian cho lượt đi và lượt về giữa hai đồng hồ đứng yên so với nhau. Một dãy khác lướt qua cũng làm như vậy. Mỗi bên đều thấy các đồng hồ ở xa nhau của bên kia chạy lệch giờ nhau. Ta so giờ ghi ngay tại nơi mỗi sự kiện diễn ra, không phải lúc ai đó nhìn thấy qua kính.
+Giả sử bạn muốn biết một tin nhắn mất bao lâu để đi từ nơi này đến một nơi khác ở rất xa. Có đồng hồ ở cả hai đầu, bạn sẽ ghi được giờ gửi và giờ nhận ngay tại nơi mỗi việc diễn ra. Nếu nhìn qua kính thiên văn, bạn còn phải tính cả thời gian ánh sáng truyền đến mắt mình.
 
-Xét hai sự kiện. Nếu ngay cả ánh sáng cũng không kịp đi từ sự kiện này đến sự kiện kia trong khoảng thời gian giữa chúng, ta gọi khoảng cách không thời gian ấy là **kiểu không gian**. Các hệ quy chiếu có thể bất đồng về thứ tự. Nếu ánh sáng hoặc vật chậm hơn có thể nối hai sự kiện, mọi hệ quán tính đều thống nhất về thứ tự. Nhờ vậy nguyên nhân vẫn đi trước kết quả chừng nào tin tức không vượt tầm ánh sáng.
+Hãy hình dung cả một dãy đồng hồ và thước cùng chuyển động thẳng đều. Ở đây ta gọi dãy ấy là một **hệ quy chiếu**. Để chỉnh giờ cho hai đồng hồ cạnh nhau và luôn cách nhau một khoảng cố định, ta cho một xung sáng đi từ chiếc này đến chiếc kia rồi quay lại. Ta chia đều tổng thời gian cho lượt đi và lượt về.
+
+Bây giờ có một dãy khác lướt qua, các đồng hồ cũng được chỉnh theo cách ấy. Bạn hãy chọn một thời điểm theo đồng hồ bên mình rồi so xem vào lúc ấy các đồng hồ bên kia chỉ mấy giờ. Bên nào cũng thấy các đồng hồ ở xa nhau của bên kia chỉ giờ lệch nhau, dù hai bên làm theo cùng một cách.
+
+Hai sự kiện phải cách nhau bao xa thì hai bên mới có thể bất đồng về chuyện nào xảy ra trước? Phải xa đến mức trong khoảng thời gian giữa hai sự kiện, ngay cả ánh sáng cũng không kịp đi từ nơi xảy ra sự kiện này đến nơi xảy ra sự kiện kia. Trong vật lý, ta gọi đó là khoảng cách trong không-thời gian thuộc **kiểu không gian**.
+
+Nếu ánh sáng hoặc một vật đi chậm hơn có thể đi từ sự kiện này đến sự kiện kia kịp lúc, mọi hệ quy chiếu như trên đều thống nhất về thứ tự. Vì vậy, nếu tốc độ truyền tin không vượt quá tốc độ ánh sáng, ai cũng đồng ý rằng việc gửi tin xảy ra trước việc nhận tin. Nguyên nhân đi trước kết quả.
 
 ## Lời đáp đến sớm hơn ba giây
 
-Đây là những số tự chọn để tính thử, không phải số đo. Dùng giây để đo thời gian và giây ánh sáng để đo độ dài. Một giây ánh sáng là quãng đường ánh sáng đi trong một giây, nên bây giờ c bằng 1. Chiều dương hướng sang phải. An ngồi tại bàn ở x = 0. Bình đi sang phải với tốc độ bằng 0,6 lần c. Hai người không cần gặp nhau: chỉnh chiếc đồng hồ trong dãy của Bình đi ngang An đúng lúc gửi tin về số không như đồng hồ của An.
+Ta cho An và Bình mỗi người một dãy đồng hồ rồi thử tính với vài con số tự chọn. Đây không phải là số đo.
 
-1. An gửi lúc 0. Giả sử máy của An gửi được với tốc độ gấp 4 lần c trong hệ của An. Chọn vị trí ban đầu của Bình sao cho anh nhận tin tại x = 20. Theo dãy đồng hồ của An, tin đi mất 20 chia 4, tức 5 giây.
-2. Đổi sang tọa độ của Bình, ký hiệu bằng dấu phẩy trên. Quy tắc đổi số chỉ đồng hồ và thước, gọi là phép biến đổi Lorentz, cho `t′ = 1.25(t − 0.6x)` và `x′ = 1.25(x − 0.6t)`. Hệ số là `1 / √(1 − 0.6²) = 1.25`. Trong công thức tính giờ, số hạng chứa khoảng cách thể hiện hai bên không thống nhất về những thời điểm nào ở xa nhau là đồng thời.
-3. Thay 5 và 20 vào. Bình nhận lúc `t′ = 1.25(5 − 12) = −8.75`, tại `x′ = 1.25(20 − 3) = 21.25`. Theo Bình, lúc nhận còn trước lúc An gửi là giờ không. Đến đây vẫn chưa có gì quay về chỗ An.
-4. Bây giờ cho Bình một máy gửi sang trái với tốc độ gấp 4 lần c **trong chính hệ của anh**. Bình trả lời ngay. Trong hệ này An đi sang trái theo `x′ = −0.6t′`, nên lúc Bình nhận tin, An ở vị trí 5,25. Khoảng cách là 16. Mỗi giây lời đáp rút ngắn được 4 trừ 0,6, tức 3,4 giây ánh sáng. Nó đuổi kịp An sau `16 / 3.4 = 80/17` giây.
-5. Vậy giờ đến trong hệ của Bình là `−8.75 + 80/17 = −275/68`. Tại bàn An, x luôn bằng không nên chia cho 1,25 để ra giờ trên đồng hồ của An: `−55/17` giây. Tức là **sớm hơn ba giây**. Ngay cả khi Bình chờ một chút rồi mới đáp vẫn có thể tạo thành vòng lặp.
+Ta đo thời gian bằng giây và đo khoảng cách bằng giây ánh sáng. Một giây ánh sáng là quãng đường ánh sáng đi trong một giây, nên với cách chọn đơn vị này, c bằng 1. Bàn của An ở x = 0. Càng sang phải thì x càng lớn. An ngồi tại bàn, còn Bình đi sang phải với tốc độ bằng 0,6 lần c.
 
-Dặn Bình cứ nhận được yêu cầu là trả lời “hủy”. Dặn An chỉ gửi nếu chưa nhận được lệnh hủy. Gửi thì An sẽ hủy, mà hủy thì vì đâu Bình trả lời? Đó là nghịch lý của [điện thoại gửi tin về quá khứ](https://doi.org/10.1103/PhysRevD.2.263). Không cần đồng hồ đeo tay của ai chạy ngược.
+Lúc An gửi tin, đồng hồ của cô chỉ số không. Trong dãy của Bình, chiếc đồng hồ đi ngang bàn An đúng lúc ấy cũng được chỉnh về số không. Bản thân Bình có thể ở rất xa. Đồng hồ anh mang theo không cần đi ngang đồng hồ của An.
 
-Chỉ đổi một quy tắc. Buộc mọi tín hiệu phải đi về tương lai trong hệ của An, bất kể người gửi chuyển động thế nào. Nếu lời đáp cũng đi nhanh gấp 4 lần c trong hệ đó thì mất thêm 5 giây và đến lúc 10. Chọn một hệ ưu tiên như vậy là bỏ tính bình đẳng giữa các hệ đối với loại tin này, nhưng ví dụ cho thấy chỉ xét tốc độ thì chưa đủ.
+1. An gửi tin lúc 0. Giả sử trong hệ của An, máy của cô truyền tin nhanh gấp 4 lần c. Ta chọn vị trí ban đầu của Bình sao cho anh nhận tin tại x = 20. Theo dãy đồng hồ của An, tin đi mất 20 chia 4, tức 5 giây.
+2. Theo đồng hồ và thước của Bình, những sự kiện ấy xảy ra lúc nào và ở đâu? Ta dùng t và x để chỉ thời gian và vị trí trong hệ của An, rồi thêm dấu phẩy trên (′) để chỉ các đại lượng tương ứng trong hệ của Bình. Quy tắc đổi từ hệ này sang hệ kia gọi là phép biến đổi Lorentz: `t′ = 1.25(t − 0.6x)` và `x′ = 1.25(x − 0.6t)`. Hệ số chung là `1 / √(1 − 0.6²) = 1.25`. Để tính thời điểm một sự kiện xảy ra trong hệ của Bình, ta cần biết cả vị trí của sự kiện đó trong hệ của An. Số hạng chứa vị trí phản ánh sự khác biệt giữa hai hệ khi xác định xem hai sự kiện ở xa nhau có xảy ra cùng lúc hay không.
+3. Thay 5 và 20 vào công thức. Bình nhận tin lúc `t′ = 1.25(5 − 12) = −8.75`, tại `x′ = 1.25(20 − 3) = 21.25`. Dấu trừ cho biết theo dãy đồng hồ của Bình, anh nhận tin trước khi An gửi tin vào thời điểm không. Đến đây ta mới chỉ tính lượt đi.
+4. Ta cho Bình một máy có thể gửi tin sang trái với tốc độ gấp 4 lần c **trong chính hệ của anh**. Bình trả lời ngay. Theo dãy đồng hồ của Bình, An đi sang trái theo `x′ = −0.6t′`, nên lúc anh nhận tin, cô ở vị trí 5,25. Lời đáp phải vượt qua khoảng cách là 16 để tới chỗ An, mà An cũng đang đi ra xa. Vì thế mỗi giây, lời đáp rút ngắn khoảng cách được 4 trừ 0,6, tức 3,4 giây ánh sáng. Sau `16 / 3.4 = 80/17` giây thì lời đáp đuổi kịp An.
+5. Ta cộng thời gian truyền tin vào thời điểm Bình gửi lời đáp. Theo dãy đồng hồ của Bình, lời đáp đến chỗ An lúc `−8.75 + 80/17 = −275/68`. Ta muốn biết lúc ấy đồng hồ trên bàn An chỉ mấy giờ. Vì tại bàn An, x luôn bằng không nên phần phụ thuộc vào vị trí trong công thức tính giờ cũng bằng không. Chia cho 1,25, ta được số chỉ trên đồng hồ của An là `−55/17` giây. Lời đáp đến **trước lúc An gửi tin hơn ba giây**. Ngay cả khi Bình chờ một chút rồi mới trả lời, vòng lặp vẫn có thể hình thành.
+
+Giả sử cứ nhận được yêu cầu là Bình trả lời “hủy”. An chỉ gửi yêu cầu nếu chưa nhận được lệnh hủy. Nếu An gửi, lời đáp của Bình sẽ đến kịp để ngăn cô gửi. Nhưng nếu An chẳng gửi gì thì vì sao Bình lại trả lời? Đó là nghịch lý của [điện thoại gửi tin về quá khứ](https://doi.org/10.1103/PhysRevD.2.263). Đồng hồ của cả hai người vẫn chạy xuôi.
+
+Nếu ta chỉ đổi một quy tắc thì sao? Bất kể người gửi chuyển động thế nào, mọi tín hiệu đều phải đến sau lúc gửi theo dãy đồng hồ của An. Với tốc độ gấp 4 lần c trong hệ của An, lời đáp đi mất thêm 5 giây và đến lúc 10. Khi ưu tiên hệ của An như vậy, ta không còn coi các hệ quy chiếu là bình đẳng đối với loại tín hiệu này nữa. Tốc độ vẫn cao như cũ mà giờ đây lời đáp lại đến sau khi An gửi yêu cầu.
 
 ## Thứ gì thực sự mang được tin?
 
-**Suy đoán.** Tachyon là hạt giả định vốn đã ở phía nhanh hơn giới hạn, không phải tên lửa tăng tốc vượt qua giới hạn. [Feinberg](https://doi.org/10.1103/PhysRev.159.1089) mô tả lý thuyết về các hạt như vậy khi không có tương tác. Vẫn còn một khoảng trống: làm sao khiến hạt mang lựa chọn “gửi” hay “hủy” của bạn và làm cho máy thu phản ứng?
+**Suy đoán.** Tachyon là hạt giả định vốn đã chuyển động nhanh hơn ánh sáng. Khác với tên lửa xuất phát ở tốc độ dưới c, nó không cần tăng tốc để vượt qua giới hạn ấy. [Feinberg](https://doi.org/10.1103/PhysRev.159.1089) mô tả một lý thuyết về tachyon trong trường hợp không có tương tác. Vậy trong thực tế, làm sao để hạt mang nội dung “gửi” hay “hủy” theo ý bạn và khiến máy thu phản ứng?
 
-**Suy luận.** Sự giãn nở có thể làm khoảng cách giữa các thiên hà xa nhau tăng nhanh hơn c. Khoảng cách đó ghép nhiều đoạn không gian tại cùng một thời điểm theo đồng hồ vũ trụ. Không thiên hà nào cần vượt tia sáng ngay bên cạnh. [Davis và cộng sự](https://arxiv.org/abs/astro-ph/0310808v2) giải thích vì sao ta còn thấy được những thiên hà luôn lùi xa nhanh hơn c. Khoảng cách tăng không phải là máy phát tin.
+**Suy luận.** Khi vũ trụ giãn nở, khoảng cách giữa các thiên hà ở xa nhau có thể tăng nhanh hơn c. Để tính khoảng cách ấy, ta cộng nhiều đoạn không gian ngắn tại cùng một thời điểm theo đồng hồ vũ trụ. Tổng độ dài có thể tăng nhanh đến thế mà chẳng thiên hà nào cần vượt một tia sáng ngay bên cạnh mình. [Davis và cộng sự](https://arxiv.org/abs/astro-ph/0310808v2) giải thích vì sao ta còn thấy được cả những thiên hà lúc nào cũng lùi xa nhanh hơn c. Chỉ dựa vào việc khoảng cách tăng lên thì An vẫn chưa có cách nào gửi tin.
 
-Rối lượng tử nghĩa là kết quả đo trên hai thành phần đã tách xa nhau có thể liên hệ với nhau rất chặt. Nhưng An đổi cách đo cũng không làm thay đổi phân bố kết quả mà riêng Bình thấy. Bình cần bản ghi của An để chia danh sách của mình thành từng nhóm mới nhận ra quy luật. Bản ghi ấy vẫn phải được chuyển đi. Xem thêm [Peres và cộng sự](https://arxiv.org/abs/quant-ph/0212023v2).
+Giả sử An và Bình mỗi người đo một hạt trong một cặp hạt. Dù hai người ở xa nhau, kết quả đo của họ vẫn có thể liên hệ rất chặt chẽ với nhau. Mối liên hệ như vậy có thể xuất hiện khi hai hạt ở trạng thái **rối lượng tử**. Nhưng nếu chỉ xem danh sách kết quả của mình thì Bình biết được gì?
+
+An có thể chọn cách đo, nhưng lựa chọn ấy không làm thay đổi xác suất để Bình thu được từng kết quả khi chỉ xét phép đo của anh. Anh cần bản ghi của An để chia kết quả của mình thành từng nhóm thì mới nhận ra quy luật. Bản ghi ấy vẫn phải đi từ An đến Bình. [Peres và cộng sự](https://arxiv.org/abs/quant-ph/0212023v2) bàn rộng hơn về câu hỏi này.
 
 ## Có thể rút ngắn đường đi không?
 
-[Động cơ bẻ cong không gian của Alcubierre](https://arxiv.org/abs/gr-qc/0009013v1) làm không gian giãn phía sau tàu và co phía trước. Còn lỗ sâu đi xuyên được nối hai nơi xa nhau bằng một cổ họng ngắn. Cả hai tận dụng khả năng thay đổi hình học mà không cần vượt ánh sáng ngay tại chỗ. Nhưng viết ra hình học chỉ giúp tính xem cần gì để duy trì nó, không cung cấp vật liệu ấy.
+Liệu tàu có thể đến sớm hơn nhờ đi đường ngắn hơn không? Với [động cơ bẻ cong không gian của Alcubierre](https://arxiv.org/abs/gr-qc/0009013v1), không gian giãn ra phía sau tàu và co lại phía trước. Còn lỗ sâu mà tàu đi xuyên qua được sẽ nối hai nơi xa nhau bằng một đoạn đường ngắn gọi là họng lỗ sâu. Cả hai ý tưởng đều thay đổi hình học của đường đi để con tàu không cần vượt ánh sáng ngay bên cạnh mình.
 
-Những thiết kế quen thuộc đòi hỏi điều kiện khác thường: nói nôm na là có người quan sát đo được mật độ năng lượng âm, chứ không chỉ là khoảng không trống rỗng. Với lỗ sâu, phải giữ cổ họng mở trong khi hấp dẫn thường làm các tia sáng hội tụ. Với bong bóng bao quanh tàu, [Pfenning và cộng sự](https://arxiv.org/abs/gr-qc/9702026v3) áp dụng các giới hạn lượng tử về lượng năng lượng âm có thể tồn tại trong một vùng và thấy yêu cầu năng lượng là bất khả thi theo giả định của họ.
+Khi đã mô tả được hình học ấy bằng toán học, ta có thể tính xem cần gì để duy trì nó. Còn vật liệu thì ta vẫn phải tìm. Với những thiết kế quen thuộc, chỉ có khoảng không trống rỗng thôi chưa đủ. Nói nôm na, một số người quan sát phải đo được mật độ năng lượng âm, tức là năng lượng trên mỗi đơn vị thể tích nhỏ hơn không.
 
-[Morris và cộng sự](https://doi.org/10.1103/PhysRevLett.61.1446) lập luận rằng nếu tạo ra và duy trì được lỗ sâu đi xuyên được thì có thể biến nó thành máy thời gian. [Phỏng đoán bảo vệ trình tự thời gian của Hawking](https://doi.org/10.1103/PhysRevD.46.603) gợi ý một cơ chế ngăn chặn. Khi đường đi sắp khép vòng về quá khứ, năng lượng lượng tử có thể tăng đến mức chính hấp dẫn của nó phá vỡ cấu hình ấy. Lập luận này xét những điều kiện cụ thể, không bao trùm mọi vũ trụ có thể có.
+Với lỗ sâu, cái khó là giữ cho họng lỗ sâu mở trong khi lực hấp dẫn thường làm các tia sáng hội tụ. Còn với bong bóng không gian quanh tàu, [Pfenning và cộng sự](https://arxiv.org/abs/gr-qc/9702026v3) xét xem theo vật lý lượng tử, bao nhiêu năng lượng âm có thể tồn tại lâu trong một vùng. Với những giả định đã dùng, họ thấy rằng các quy luật vật lý không cho phép đạt tới mức năng lượng mà thiết kế này đòi hỏi.
+
+[Morris và cộng sự](https://doi.org/10.1103/PhysRevLett.61.1446) lập luận rằng nếu tạo được một lỗ sâu có thể đi xuyên qua và giữ cho nó mở, ta có thể biến nó thành máy thời gian. Điều gì có thể ngăn chuyện ấy xảy ra?
+
+[Phỏng đoán bảo vệ trình tự thời gian của Hawking](https://doi.org/10.1103/PhysRevD.46.603) gợi ra một khả năng. Khi đường đi của một người sắp khép thành vòng đưa họ về quá khứ của chính mình, năng lượng lượng tử có thể tăng đến mức lực hấp dẫn do chính nó gây ra phá vỡ cấu hình ấy. Lập luận này chỉ xét những điều kiện cụ thể, không bao quát mọi vũ trụ có thể có.
 
 ## Thí nghiệm cho biết gì
 
-**Đo được.** [OPERA](https://arxiv.org/abs/1109.4897v4) đo thời gian bay của neutrino, loại hạt dễ xuyên qua vật chất, trên quãng đường khoảng 730 kilômét. Độ lệch thời gian so với ánh sáng là 6,5 nano giây, còn nhỏ hơn riêng phần bất định thống kê 7,4 nano giây do số quan sát hữu hạn. Một nano giây là một phần tỷ giây. Độ lệch bằng không nằm gọn trong khoảng bất định ấy. Đây không phải bằng chứng cho một kênh truyền nhanh hơn.
+**Đo được.** Nhóm [OPERA](https://arxiv.org/abs/1109.4897v4) đo thời gian bay của neutrino trên quãng đường khoảng 730 kilômét. Neutrino là loại hạt dễ xuyên qua vật chất. Theo kết quả nhóm công bố, thời gian đi hết quãng đường ấy của neutrino và của ánh sáng chênh nhau 6,5 nano giây. Một nano giây là một phần tỷ giây. Nhóm đo được độ chênh ấy chính xác đến đâu? Chỉ riêng việc số lần quan sát có hạn đã khiến phép đo có độ bất định thống kê là 7,4 nano giây, lớn hơn cả độ chênh mà nhóm công bố. Độ chênh bằng không nằm gọn trong khoảng bất định ấy, nên kết quả này không cho ta bằng chứng về một cách truyền tin nhanh hơn ánh sáng.
 
 ## Điều gì vẫn chưa biết
 
-Một lý thuyết hấp dẫn lượng tử đầy đủ có ngăn được mọi vòng lặp nhân quả không? Có đường tắt nào vừa ổn định vừa điều khiển được không? Muốn thuyết phục, cần truyền được nội dung tùy chọn, dùng đồng hồ độc lập và kiểm tra các đường truyền thông thường, chứ không chỉ làm đỉnh một xung quen thuộc đến sớm hơn.
+Liệu một lý thuyết hấp dẫn lượng tử đầy đủ có loại trừ mọi vòng lặp trong đó kết quả có thể tác động ngược lại nguyên nhân của chính nó không? Có đường tắt nào vừa ổn định vừa có thể điều khiển được không?
+
+Giả sử bạn thấy đỉnh của một xung quen thuộc đến sớm. Chỉ thế thôi thì chưa đủ để kết luận. Muốn chứng minh một cách thuyết phục, người gửi phải được tự chọn nội dung tin và truyền được tin ấy đến người nhận. Người làm thí nghiệm cần dùng các đồng hồ độc lập và kiểm tra xem tin có thể đã đi theo đường truyền thông thường hay không.
 
 ## Giới hạn của trang này
 
-Các bài báo chỉ được đọc ở phần tóm tắt. Ví dụ đồng hồ giả định không thời gian phẳng và máy phát lý tưởng. Đây là phép tính hệ quả, không phải bản thiết kế hay phép đo.
+Chúng tôi chỉ đọc phần tóm tắt của các bài báo dẫn ở đây. Ví dụ về An và Bình giả định không-thời gian phẳng và máy phát lý tưởng. Phép tính cho biết điều gì sẽ xảy ra nếu các giả định ấy đúng. Nó không cho ta bản thiết kế máy phát hay kết quả đo.
 
 ## Đọc tiếp
 

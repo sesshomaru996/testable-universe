@@ -1,6 +1,6 @@
 # How a hypothesis page is written
 
-A page serves two readers. A scientist wants to check the claim. Everyone else wants to understand something they did not know yesterday. So a page is an article, not a form: it answers in plain words first and shows every number behind the answer.
+A page serves two readers. A scientist wants to check the claim. Everyone else wants to understand something they did not know yesterday. So a page is an article, not a form: it explains in plain words first and shows every number behind the answer. The same holds for the reader articles in `site/src/text/`.
 
 ## Order of the work
 
@@ -10,6 +10,23 @@ A page serves two readers. A scientist wants to check the claim. Everyone else w
 4. **Write the wrong-condition, register, then run.** Rules A1 and B. Skip this step only when nothing can be measured yet, and say so.
 5. **Write the page** from `templates/index.en.md`, English and Vietnamese in the same change.
 6. **After every new run,** read the page again. Numbers and labels refresh by themselves. The explanation does not.
+
+## How it should sound
+
+A page explains. It reads like a patient person telling a curious friend, not like a report or a filled-in form. Explaining better never means saying less: detail stays.
+
+- **Start from something the reader can picture** or a question they might ask, then name the thing. A term is explained in plain words where it first appears.
+- **Say why, not only what.** Each step follows from the one before: because, so, which means. After a result or a number, say what it means for the question.
+- **Prose first.** Use a list or a table only for things that really are a list or a comparison. A numbered "Short answer" is fine, with each point a full thought.
+- **One idea to a paragraph.** Sentences of ordinary length, mixed. Active voice, a named actor, concrete verbs.
+- **Use an example or an analogy** where an idea is abstract, and say where the analogy stops holding.
+- **No machine habits:** no slogans, no "it is not X, it is Y" for effect, no run of same-shaped sentences or paragraph endings, no announcing what comes next, no stacked hedges. Each doubt is said once, where it belongs.
+- **Vietnamese is written as Vietnamese,** not translated word by word: natural word order, everyday words, a subject in the sentence ("ta", "bạn", "người ta"), the English term in brackets once if it helps.
+- **Plain is not loose.** The strength of a statement, its label (Measured, Derived, Speculative, Unknown), its source and its numbers stay exactly as strong as before. An analogy is never evidence.
+
+**When rewriting a registered page,** leave the "In one sentence" and "What would show this is wrong" paragraphs word for word in both languages: they are what the owner approved.
+
+Before committing, read the page aloud, or imagine doing so. Rewrite any sentence you would not say to a person.
 
 ## What a page holds
 

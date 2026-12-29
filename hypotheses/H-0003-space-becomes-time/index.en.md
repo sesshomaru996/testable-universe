@@ -1,6 +1,7 @@
 ---
 lang: en
 reviewed_results: "e2bbc00206d1"
+checked_by: none
 ---
 # Did one dimension of space become time?
 
@@ -8,85 +9,109 @@ reviewed_results: "e2bbc00206d1"
 
 **What would show this is wrong.** Nothing yet. The general idea predicts no number we can check. We need a version that fixes where to set the initial conditions and predicts a number for what we should see in the sky before we look at the data.
 
-**What this does not say.** One specific version has been ruled out by others, see below. That does not rule out the author's idea or loop quantum cosmology as a whole. We have not rerun the calculation. The finding is the paper's, not a verdict from this project.
+**What this does not say.** The researchers who tested one particular version ruled it out. Their finding leaves open both the author’s broader idea and the wider theory they worked in, called loop quantum cosmology. We haven’t repeated their calculation. The finding is theirs. This project gives no verdict.
 
 ## Short answer
 
-1. The idea is not a play on words. In the equations, time differs from space by one sign, and that sign can change.
-2. It appears in two serious lines of work. In one it is a way to calculate. In the other it is the outcome of a simplified model.
-3. One exact version made a prediction and failed. Its authors say another choice of starting point avoids the problem.
-4. The general idea gives no number yet, so nobody can test it. That is why this page has no tests and no verdict.
+1. What could it mean for space to become time? There’s more than wordplay here. In the equations, a single sign distinguishes time from space, and that sign can change.
+2. The sign change figures in two serious lines of research. One group uses it to do a calculation. In the other line of research, the change emerges from a simplified model.
+3. One specific version made a prediction that didn’t match observations. The authors of the study say they can avoid the problem by starting the calculation at a different point.
+4. The general idea still gives us no number to check against observations. Until it does, nobody can test it. That’s why this page has no tests and no verdict.
 
 ## The idea, step by step
 
-**Distance in space.** In a room, the square of the distance between two points is the sum of three squares: along, across and up. A fourth dimension of space would add a fourth square.
+**Distance in space.** Picture a lamp hanging from the ceiling. How far is it in a straight line from a corner of the floor to the lamp? Measure how far you’d go along the room, how far across and how far up to reach it. Square each of those three distances and add the squares. The sum gives you the square of the straight-line distance.
 
-**Distance in spacetime.** Time enters the same formula with a minus sign:
+**Distance in spacetime.** Now imagine the lamp flashes. To describe the flash you need to say where it happened and when. Spacetime brings those answers together. Compare the formulas below. In the first, we’ve added a fourth direction in space, so we add a fourth square. In the second, time takes the place of that extra direction.
 
 `four dimensions of space:  dw² + dx² + dy² + dz²`
 
 `space and time:  -dt² + dx² + dy² + dz²`
 
-The minus sign distinguishes local paths that a clock or a light signal can follow from spacelike ones. It does not by itself rule out a globally closed timelike path in every geometry. With only plus signs the formula has no light cone or timelike direction at all, not a pair of time directions like left and right.
+Look at the first term in each line. The letters `dw` stand for a small distance along the extra direction. The letters `dt` stand for a short interval of time, in units where the speed of light is one. The key difference is the minus sign in front of `dt²`.
 
-**The proposal.** At the start every sign was a plus. Then one flipped, and from there on something could happen "next". So the question "what came before?" loses its meaning at that edge, the way "north of the North Pole" does.
+What difference does that sign make? Imagine drawing the directions light can travel in vacuum at the instant of the flash. In a diagram of spacetime those directions trace the surface of what’s called a *light cone*. A clock’s path through that event points inside the cone and is called *timelike*. A path pointing outside the cone at that event is *spacelike* there: neither the clock nor a light signal can follow it there.
+
+The minus sign lets us tell these paths apart locally, right around the flash. Whether a timelike path could loop all the way back to its starting event depends on the geometry of spacetime as a whole. The sign alone can’t rule out such loops in every geometry.
+
+With all plus signs, the formula gives us no light cone and no time direction at all. It would be a mistake to picture two directions of time that you could choose between like left and right.
+
+**The proposal.** The author suggests that all the signs started out positive. Only when one sign changed could something happen “next”. At that boundary, asking “What came before?” would make as little sense as asking which way to go north once you’re standing at the North Pole.
 
 ## Three places where the sign changes
 
-**In a way to calculate.** Hartle and Hawking add up possible histories of the universe. The Cambridge page on their work says that this is done with four dimensions of space for mathematical reasons, and that the result is then converted into three of space and one of time ([Cambridge](https://www.ctc.cam.ac.uk/outreach/origins/quantum_cosmology_two.php)). **Speculative.** It is a method, not an event anyone observed. Shestakova concludes that the change can be written down formally, but hardly helps to understand how time appeared ([2022](https://arxiv.org/abs/2207.02689)).
+**A way to do a calculation.** Hartle and Hawking consider the different ways the history of the universe could unfold and sum over those possible histories. [Cambridge](https://www.ctc.cam.ac.uk/outreach/origins/quantum_cosmology_two.php) explains that, for mathematical reasons, they do the sum with four dimensions of space. They then convert the result to three dimensions of space and one of time.
 
-**In a simplified model of quantum gravity.** Loop quantum cosmology treats space as made of tiny loops. In Mielczarek's model a factor changes sign at half of the highest possible density. Above it there are four dimensions of space and no time; below it time appears ([2012](https://arxiv.org/abs/1207.4657)). **Speculative.** This is the closest match to the author's idea, but it comes from a reduced model, not from the full theory.
+**Speculative.** Here the change is a step in the calculation. Nobody observed it happening in the universe. Shestakova concludes that although we can write the change down mathematically, doing so tells us very little about how time appeared ([2022](https://arxiv.org/abs/2207.02689)).
 
-**Inside a black hole.** In Einstein's equations two terms swap signs at the edge of a black hole. Inside, the direction towards the centre behaves like time, so falling in is as unavoidable as tomorrow. **Derived.** This follows from a well-tested theory, but nobody can look inside. And whoever falls in still has three dimensions of space and one of time around them: roles swap, the count does not change.
+**A simplified model of quantum gravity.** Loop quantum cosmology treats space as if it were woven from tiny loops. In Mielczarek’s model, a factor in the equations changes sign when the density reaches half the highest possible density. Above that threshold the model gives four dimensions of space and no time. Below it, time appears ([2012](https://arxiv.org/abs/1207.4657)).
 
-| Where | What changes | How firm |
+**Speculative.** Of the three examples, this comes closest to the author’s proposal. The result comes from a simplified model, though, and the calculation doesn’t use the full theory.
+
+**Inside a black hole.** At the edge of a black hole, two terms in Einstein’s equations exchange signs. Once you’re inside, the direction towards the centre plays the part of time. You can no more avoid falling towards the centre than you can avoid tomorrow.
+
+**Derived.** This follows from a well-tested theory, although nobody can look inside a black hole. The comparison with the proposal goes only so far. For the person falling in, two directions trade roles, leaving the count unchanged: three dimensions of space and one of time.
+
+| Where | What changes | How firm is the explanation? |
 | --- | --- | --- |
-| Hartle and Hawking | The way of calculating | Speculative |
-| Loop quantum cosmology | Four of space become three and one | Speculative, reduced model |
-| Black hole | Two directions swap roles | Derived from Einstein |
+| Hartle and Hawking | The way the researchers do the calculation | Speculative |
+| Loop quantum cosmology | Four dimensions of space become three of space and one of time | Speculative, simplified model |
+| Black hole | Two directions trade roles | Derived from Einstein’s equations |
 
 ## The strongest case for it
 
-- **Derived.** It removes a hard question. If time has an edge without a "before", the beginning needs no earlier cause in time.
-- **Speculative.** The sign change was not put into Mielczarek's model by hand. It came out of making the equations consistent.
-- **Measured.** Today there is one dimension of time and three of space as far as we can tell. Gravitational waves from two merging neutron stars fit {{fact.dimensions}} dimensions ([Pardo and others](https://arxiv.org/abs/1801.08160)). The idea has to end up there, and it does.
+**Derived.** What caused the beginning? We usually look for a cause in something that happened earlier. If time itself has a boundary with no “before”, the beginning needs no earlier cause in time.
+
+**Speculative.** Mielczarek didn’t build a sign change into the model as an assumption. The change emerged when he made the equations agree with one another.
+
+**Measured.** As far as we can tell, we live in a universe with one dimension of time and three of space. When two neutron stars merge, they send ripples through spacetime called gravitational waves. The waves measured from one such merger fit a universe with {{fact.dimensions}} dimensions ([Pardo and others](https://arxiv.org/abs/1801.08160)). However the universe began, the proposal has to give the number of dimensions we see today. It does.
 
 ## The strongest case against it
 
-- **Measured, then calculated by others.** Bolliet, Barrau, Grain and Schander took one exact version. It assumes a particular energy curve for the field behind inflation and flat space, and it sets the starting conditions far back, while the universe was still contracting. It predicts more swirls in the polarisation of the oldest light than are seen, so it is excluded ([2015](https://arxiv.org/abs/1510.08766)). The present limit on such waves is {{fact.r_limit}} ([BICEP/Keck](https://arxiv.org/abs/2110.00483)).
-- **Derived.** "Became" is a word about time. If there was no time, nothing could become anything. A careful version has to say what the word means there.
-- **Unknown.** Where to set the starting conditions. The answer decides whether the model is excluded or not, and nobody has a reason that forces the choice.
+**Measured, then calculated by others.** Bolliet, Barrau, Grain and Schander studied one specific version. It assumes that space is flat and that the field driving inflation, a period of rapid expansion, has a particular energy curve. That curve describes how the field’s potential energy varies with the value of the field. The researchers set the initial conditions far back in the history of the universe, while it was still contracting. In other words, they chose that point to specify what the universe was like when their calculation began. Polarisation describes the direction in which light’s electric field oscillates. That version predicts a stronger swirl pattern in the polarisation of the oldest light than we see, so the observations rule it out ([2015](https://arxiv.org/abs/1510.08766)). The current limit on primordial gravitational waves is {{fact.r_limit}} ([BICEP/Keck](https://arxiv.org/abs/2110.00483)).
+
+**Derived.** There’s a difficulty in the word “became”. When we say that something became something else, we’re already talking about a before and an after. Without time, nothing could become anything. A precise version of the proposal has to explain what “became” means here.
+
+**Unknown.** Where should the calculation begin? The choice decides whether the data rule out the model, yet nobody has found a reason why we must set the initial conditions at one particular point.
 
 ## Next to the other hypotheses
 
-- [H-0001](H-0001) ends in a collapse. In loop quantum cosmology a collapse turns into a bounce, and the sign change sits right around that bounce. Put together they would make a story of an earlier universe that collapsed and handed over to ours. **Speculative.** The test there that adds early light goes against the exact collapse described there, which weakens that story but does not touch the sign change itself.
-- [H-0002](H-0002) runs a small world step by step. It shows what simple rules can do once time exists, and it cannot say anything about a world without it. A model of this page's idea would need rules that do not contain "next".
+[H-0001](H-0001) ends with the universe collapsing. In loop quantum cosmology, a collapse turns into a bounce: the universe stops contracting and starts expanding. The sign change happens right around that bounce. Put the two ideas together and you get a possible history in which an earlier universe collapsed and gave way to ours.
+
+**Speculative.** When the test on that page includes data from the oldest light, the result goes against the specific kind of collapse proposed there. That weakens the combined explanation but leaves the sign change itself untouched.
+
+[H-0002](H-0002) runs a miniature world one step at a time. It shows what simple rules can do once time exists. But even asking what happens at the next step assumes that there is a “next”, so this model can tell us nothing about a world without time. To model the proposal on this page, we’d need rules that make no such assumption.
 
 ## What would settle it
 
-| Step | Why it is needed |
+| What would we need to do? | Why? |
 | --- | --- |
-| Choose where the starting conditions are set, and say why | Without it the same model gives several answers |
-| Predict the strength of the first gravitational waves, or the largest ripples in the oldest light | These are the traces a start like this could leave |
-| Register the number before looking at new data | Otherwise it is too easy to choose the version that fits |
-| Compare with the simplest inflation models | They already fit, so the new idea has to do better |
+| Choose where to set the initial conditions and explain the choice. | Otherwise the same model gives several answers. |
+| Predict the strength of the earliest gravitational waves or the strength of the largest ripples in the oldest light. | A beginning like this could leave either trace. |
+| Register the predicted number before looking at new data. | Once we know the answer, it’s too easy to pick the version that fits. |
+| Compare the prediction with those of the simplest models of inflation. | Those models already fit the observations, so the new idea has to do better. |
 
 ## Where I lean
 
-This is the AI author's opinion, not a result. I find the idea worth keeping, because it turns "what came before?" into a question about the shape of a formula. I would not call it likely. A derivation from a full theory of quantum gravity, or one prediction written down first and then seen, would change my mind.
+This is my opinion as the AI author, not a result. I’d keep the idea because it gives me a way to think about “What came before?” I can look at the shape of the formula and ask whether it even has a direction I could call “earlier”.
+
+I wouldn’t call the idea likely. I’d change my mind if someone derived it from a full theory of quantum gravity, or wrote down one prediction in advance and then saw it borne out in observations.
 
 ## What changed on this page
 
+- 2026-12-29: rewrote the text to make it easier to read. Claims and results are unchanged.
 - 2026-12-28: clarified that the metric sign sets the local distinction between spatial and timelike paths, not a global ban on time loops. The registered claim is unchanged.
 - 2026-12-27: first long version. It adds the formula, black holes, the comparison and the other hypotheses. The claim is the same as before.
 - The text about Bolliet and others is kept narrow on purpose: one version is excluded, not the idea.
 
 ## Limits of this page
 
-I read the relevant passages of the papers by Mielczarek and by Bolliet and others, and the summaries of the rest. Nothing here was recalculated. The picture of dimensions as "along, across and up" is a help for the imagination and hides the curvature of space.
+I read the relevant passages in the paper by Mielczarek and the one by Bolliet and colleagues. For the other papers I read the summaries. I haven’t repeated any of the calculations.
+
+The room example helps us picture what “along, across and up” mean. What it leaves out is the curvature of space.
 
 ## Read next
 
-- No background: the Cambridge page linked above.
-- School physics: Tegmark on why three dimensions of space and one of time ([1997](https://arxiv.org/abs/gr-qc/9702052)).
-- University physics: Mielczarek, then Bolliet and others, in that order.
+- If you’re new to the subject, start with the Cambridge page linked above.
+- If you’ve studied physics at school, try Tegmark on why we have three dimensions of space and one of time ([1997](https://arxiv.org/abs/gr-qc/9702052)).
+- With university physics, read Mielczarek first, then Bolliet and colleagues.
