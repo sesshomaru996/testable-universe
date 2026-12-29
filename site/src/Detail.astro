@@ -69,7 +69,7 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
     {h.baseline.name && <p><strong>{ui.baseline}:</strong> <Field {lang} text={h.baseline.name}/> {values(h.baseline.value)}</p>}
   </section>
   {h.tests.map(t => <section id={t.id}>
-    <h2>{t.id} <span class="badge">{t.label}</span></h2>
+    <h2><span class="test-id">{t.id}</span> <span class="badge">{t.label}</span></h2>
     {t.about==='model' && <aside>{ui['model.caption']}</aside>}
     <p><strong>{ui.data}:</strong> <Field {lang} text={t.data.name}/></p>
     <p><code>{t.statistic}</code></p>

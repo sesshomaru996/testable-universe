@@ -88,7 +88,7 @@ main:has(.hero) h1 {max-width:55%;font-size:clamp(2.5rem,5vw,4.3rem);letter-spac
 .intake :is(input,textarea):focus,#filters select:focus {border-color:var(--mint);box-shadow:0 0 16px #85e4d433}
 .intake button {margin-top:1rem}
 @media(scripting:none) {
-  #filters,.command button,#intake,iframe[sandbox] {display:none}
+  main #filters,.command button,#intake,iframe[sandbox] {display:none}
 }
 button:disabled {cursor:wait;background:var(--soft)}
 .doorhead svg {filter:drop-shadow(0 0 8px currentColor)}
@@ -98,13 +98,30 @@ button:disabled {cursor:wait;background:var(--soft)}
 .doorhead {margin-bottom:1.25rem;color:var(--violet)}
 .door:nth-child(2) .doorhead {color:var(--mint)}
 .door:nth-child(3) .doorhead {color:#f6bf94}
+.section-head,.featured>span,.test-meta {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.section-head,.featured>span {justify-content:space-between}
+.section-head {margin-bottom:1.1rem}
+.section-head h2 {margin:0}
+.section-head a {font-weight:650}
+.featured {display:flex;flex-direction:column}
+.featured .doorhead {font-size:.84rem;text-align:right;gap:.5rem}
+@media(44rem < width <= 68rem) {
+  .featured .doorhead {min-height:3.2em}
+}
+.featured .doorhead b {color:inherit;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.featured h3 {margin-top:0;text-wrap:pretty}
+.featured>span {margin-top:auto;padding-top:1rem;font-size:.87rem}
+.featured strong {font-size:1.3rem;color:var(--violet)}
+.featured:hover h3 {color:var(--mint)}
 small,time,.meta,output {font-size:.87rem;color:var(--soft)}
 a.door:hover,.card:focus-within,.card:hover {border-color:var(--violet);box-shadow:0 8px 28px #7962ff22}
 .latest,.run {padding:1.1rem 0;border-top:1px solid var(--line)}
-.latest {display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1.4rem}
+.latest {display:grid;grid-template-columns:auto 1fr minmax(0,21rem) auto;align-items:center;gap:1.4rem}
+.latest .badge {justify-self:start}
 .latest:hover {background:#8585ff12}
 .latest:hover strong {color:var(--mint)}
 .latest b,.meta b,.labels b {color:var(--violet);font:600 .91rem ui-monospace,Consolas,monospace}
+.latest b,.meta b,.labels b,.test-id,.command button {white-space:nowrap;flex:none}
 .badge {display:inline-block;background:#112e32;color:var(--mint);border:1px solid #245051;padding:.25rem .7rem;font:550 .86rem/1.45 system-ui;border-radius:.5rem;letter-spacing:normal}
 #filters {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:1rem;align-items:end}
 #filters a {padding:.65rem}
@@ -113,12 +130,17 @@ select,button {font:inherit;padding:.66rem .85rem;border:0}
 select {display:block;width:100%;background:#14192c;color:var(--ink);border:1px solid #777f9d;border-radius:.5rem;margin-top:.4rem;text-overflow:ellipsis}
 output {display:block;padding-top:.85rem}
 .empty {padding-bottom:1rem;border-bottom:1px solid var(--line)}
-.card {display:grid;grid-template-columns:1.9fr 1fr;gap:2rem}
-.card h3 {font-size:1.35rem}
+.card {display:grid;grid-template-columns:1.65fr 1fr;gap:2rem}
+.card h3 {font-size:1.35rem;text-wrap:pretty}
+.available {display:inline-block}
+.available::before {content:"· "}
 .labels {display:grid;align-content:center;justify-items:start;gap:.8rem}
+.labels a {gap:.6rem;max-width:100%}
+.labels .badge {text-wrap:pretty}
 .labels a:hover span {border-color:var(--mint)}
 .command,aside,.conditions {background:#0b1020;border-radius:.6rem;padding:1rem;margin-top:1rem}
 .command code {user-select:all}
+.command+[role=status] {margin-top:.8rem}
 button {font-size:.9rem;font-weight:600}
 .reading {font-size:1.07rem;line-height:1.75}
 /* Text keeps a readable line length; tables, models and panels may use the whole column. */
@@ -169,6 +191,8 @@ code,pre {font:.95rem/1.55 ui-monospace,Consolas,monospace;color:var(--mint);whi
   time {grid-area:1/2}
   .latest .badge {grid-column:1/-1;justify-self:start}
   .card {grid-template-columns:1fr;gap:1rem}
+  #filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #filters a {grid-column:1/-1;justify-self:end;padding:.5rem}
   .planet {top:-5rem}
   .door.panel {padding:1rem}
 }
@@ -176,7 +200,7 @@ code,pre {font:.95rem/1.55 ui-monospace,Consolas,monospace;color:var(--mint);whi
   .brand {font-size:1rem}
   .bar {font-size:clamp(.74rem,3.6vw,.94rem)}
   nav {gap:.2rem}
-  nav a {text-align:center;line-height:1.3;padding:.35rem .1rem;min-height:2.6rem;text-wrap:balance}
+  nav a {text-align:center;line-height:1.3;padding:.35rem .1rem;min-height:2.6rem;text-wrap:balance;overflow-wrap:normal}
   .actions {gap:.8rem}
   .action {padding:.8rem 1rem}
   .doors {grid-template-columns:1fr}
@@ -185,8 +209,9 @@ code,pre {font:.95rem/1.55 ui-monospace,Consolas,monospace;color:var(--mint);whi
   .hero {display:flex;flex-direction:column;padding-bottom:1.3rem}
   .hero p {max-width:none;font-size:1.07rem}
   .planet {position:static;order:3;width:min(100%,22rem);margin:1rem auto 0}
-  #filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
-  #filters a {padding:0}
+  #filters {gap:.65rem}
+  .available {display:block}
+  .available::before {content:none}
   .panel,#filters,.contents {padding:1rem}
   .intake {padding-inline:.35rem}
   .command,.run {flex-wrap:wrap}
@@ -206,8 +231,13 @@ main footer strong {margin-bottom:.3rem}
 @media(max-width:44rem) {main footer {grid-template-columns:1fr 1fr}}
 main .sl-container>footer {margin-top:3rem}
 main footer [aria-current] {color:var(--ink)}
+.articles {border-top:1px solid var(--line);padding-top:2rem}
 .articles>p {margin-bottom:1.1rem}
-.articles ul {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:1rem}
+.articles ul {list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+@media(44rem < width <= 68rem) {
+  .articles ul {display:flex;flex-wrap:wrap}
+  .articles li {flex:1 1 30%}
+}
 .articles li {margin:0;display:grid}
 .articles a {--hue:var(--violet);display:flex;flex-direction:column;overflow:hidden;padding:0;color:var(--soft);font-weight:400}
 .articles li:nth-child(4n+2) a {--hue:var(--mint)}
@@ -217,7 +247,7 @@ main footer [aria-current] {color:var(--ink)}
   background:url('/stars.svg'),radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--hue) 30%,transparent),transparent 72%),#0b1020}
 .articles svg .core {fill:#05070f}
 .articles svg .dot {fill:var(--hue)}
-.articles h3 {margin:1rem 1.1rem 0}
+.articles h3 {margin:1rem 1.1rem 0;text-wrap:pretty}
 .articles a>p {margin:.6rem 1.1rem 0;font-size:.93rem;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .articles a>span {margin:auto 1.1rem 0;padding:.9rem 0 1.1rem;color:var(--hue);font-weight:700;font-size:.9rem}
 .articles a:hover {border-color:var(--hue);box-shadow:0 8px 28px color-mix(in srgb,var(--hue) 22%,transparent)}

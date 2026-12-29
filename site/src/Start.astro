@@ -3,6 +3,7 @@ import { project, catalogue } from './data.js';
 import Planet from './Planet.astro';
 import ReaderLinks from './ReaderLinks.astro';
 const { items, ui, lang, base } = Astro.props;
+const featured = items.filter((h,i) => items.findIndex(other => other.topic === h.topic) === i).slice(0,3);
 const latest = items.flatMap(h => h.tests.filter(t => t.latest).map(t => ({h,t})))
   .sort((a,b) => b.t.latest.localeCompare(a.t.latest)).slice(0,6);
 const icons = {
@@ -35,6 +36,20 @@ const icons = {
     </Tag>;
   })}
 </div>
+{featured.length > 0 && <section>
+  <div class="section-head">
+    <h2>{ui['nav.catalogue']}</h2>
+    <a href={base+'hypotheses/'}>{lang==='vi' ? 'Xem tất cả' : 'View all'} →</a>
+  </div>
+  <div class="doors">
+    {featured.map(h => <a class="panel door featured" href={h.href}>
+      <div class="doorhead"><b>{h.id}</b>{catalogue.topics.find(t => t.id===h.topic)[lang]}</div>
+      <h3 lang={h.page.lang}>{h.page.title}</h3>
+      <p lang={h.page.lang}>{h.summary}</p>
+      <span>{h.levelText} <strong aria-hidden="true">→</strong></span>
+    </a>)}
+  </div>
+</section>}
 <ReaderLinks {base} {ui} {lang}/>
 <section>
   <h2>{ui.latest}</h2>

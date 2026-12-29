@@ -4,7 +4,7 @@ const { h, ui } = Astro.props;
 ---
 <article class="panel card" data-topic={h.topic} data-level={h.level} data-result={h.results.join(' ')} data-language={h.available.join(' ')}>
   <div>
-    <div class="meta"><b>{h.id}</b> · {h.levelText} · {h.available.map(c => languages[c]).join(' / ')}</div>
+    <div class="meta"><b>{h.id}</b> · {h.levelText} <span class="available">{h.available.map(c => languages[c]).join(' / ')}</span></div>
     <h3 lang={h.page.lang}><a href={h.href}>{h.page.title} →</a></h3>
     <p lang={h.page.lang}>{h.summary}</p>
     {h.page.state==='missing' && <small>{ui['translation.missing']}</small>}

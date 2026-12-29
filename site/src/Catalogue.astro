@@ -11,7 +11,6 @@ const filters = [
   ['language',ui['filter.language'],Object.entries(languages)],
 ];
 ---
-<ReaderLinks {base} {ui} {lang}/>
 <form id="filters">
   {filters.map(([name,label,values]) => <label>{label}
     <select name={name}><option value="">{ui.all}</option>
@@ -21,15 +20,16 @@ const filters = [
   <a href={base+'hypotheses/'}>{ui.clear}</a>
 </form>
 <output aria-live="polite" data-count={ui['count.hypotheses']} data-single={ui.single}></output>
+<p class="empty" id="no-match" hidden>{ui.noMatch} · <a href={base+'hypotheses/'}>{ui.clear}</a></p>
 {catalogue.topics.map(topic => {
   const group = items.filter(h => h.topic === topic.id);
   return <section data-group={topic.id}>
     <h2>{topic[lang]}</h2>
     {group.map(h => <Card {h} {ui} />)}
-    <p class="empty" hidden={group.length>0}>{group.length ? ui.noMatch : ui.empty} ·
-      {group.length ? <a href={base+'hypotheses/'}>{ui.clear}</a> : <a href={base+'translate/'}>{ui.contribute} →</a>}</p>
+    {!group.length && <p class="empty">{ui.empty} · <a href={base+'translate/'}>{ui.contribute} →</a></p>}
   </section>;
 })}
+<ReaderLinks {base} {ui} {lang}/>
 <script>
   const form = document.querySelector<HTMLFormElement>('#filters')!;
   const selects = [...form.querySelectorAll('select')];
@@ -44,10 +44,11 @@ const filters = [
       card.hidden = selects.some(f => f.value && !card.dataset[f.name]?.split(' ').includes(f.value));
       if (!card.hidden) count++;
     }
+    const filtering = selects.some(f => f.value);
     for (const section of document.querySelectorAll<HTMLElement>('[data-group]')) {
-      section.hidden = !!selects[0].value && section.dataset.group !== selects[0].value;
-      section.querySelector<HTMLElement>('.empty')!.hidden = !!section.querySelector('.card:not([hidden])');
+      section.hidden = filtering && !section.querySelector('.card:not([hidden])');
     }
+    document.getElementById('no-match')!.hidden = !filtering || count > 0;
     const status = document.querySelector('output')!;
     status.textContent = count === 1 && status.dataset.single
       ? status.dataset.single : status.dataset.count!.replace('{n}', String(count));
