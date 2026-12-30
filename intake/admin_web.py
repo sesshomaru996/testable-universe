@@ -126,11 +126,13 @@ def link(value):
     return safe
 
 def page(title, body):
-    nav = ''.join(f'<a href="{path}">{label}</a>' for path,label in NAV.items())
+    current = ' aria-current="page"'
+    nav = ''.join(f'<a href="{path}"{current if label==title else ""}>{label}</a>' for path,label in NAV.items())
     return f'''<!doctype html><html lang="vi"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Quản trị</title><link rel="stylesheet" href="/style.css">
-<nav>{nav}</nav><main><h1>{title}</h1>{body}</main></html>'''
+<header><strong>Testable Universe</strong> · Quản trị<nav>{nav}</nav></header>
+<main><h1>{title}</h1>{body}</main></html>'''
 
 def select(name, choices, current):
     options = ''.join(f'<option value="{k}"{" selected" if k==current else ""}>{v}</option>' for k,v in choices.items())
@@ -142,7 +144,9 @@ def title(r):
 
 def info(r):
     stamp = datetime.fromtimestamp(r['created']).strftime('%d/%m/%Y %H:%M') if r['created'] else 'Chưa rõ ngày'
-    return f"{KINDS[r['kind']]} · {(OPEN|CLOSED)[r['state']]} · {stamp}"
+    return (f'<span class="meta"><span>{esc(KINDS[r["kind"]])}</span>'
+            f'<span class="{esc(r["state"])}">{esc((OPEN|CLOSED)[r["state"]])}</span>'
+            f'<span>{esc(stamp)}</span></span>')
 
 def inbox(db, path, fields):
     states = OPEN if path=='/' else CLOSED
@@ -152,9 +156,9 @@ def inbox(db, path, fields):
     rows = db.execute("""SELECT id,kind,state,created,body FROM items WHERE (state IN ('public','declined'))=?
                          AND (?='' OR kind=?) AND (?='' OR state=?) ORDER BY rowid DESC""",
                       (path=='/history',kind,kind,state,state))
-    items = ''.join(f'<article>{info(r)}<br><a href="/item/{esc(r["id"])}">{esc(title(r))}</a></article>'
+    items = ''.join(f'<a class="card" href="/item/{esc(r["id"])}"><h2>{esc(title(r))}</h2>{info(r)}</a>'
                     for r in rows)
-    return filters+(items or '<p>Không có bài.</p>')
+    return filters+(items or '<p class="empty">Không có bài.</p>')
 
 def version(r):
     fields = [r[k] for k in ('body','state','note','report','private_note','replied')]
@@ -164,7 +168,11 @@ LABELS = dict(title='Tiêu đề', idea='Ý tưởng', wrong_if='Sai nếu', aut
               goes_to='Chuyển tới', found='Phát hiện', questions='Câu hỏi')
 
 def fields(obj):
-    return ''.join(f'<dt>{esc(LABELS.get(k,k))}</dt><dd>{link(v)}</dd>' for k,v in obj.items())
+    out = ''
+    for k,v in obj.items():
+        if isinstance(v,list): v = '\n'.join(map(str,v)) or 'Không có'
+        out += f'<dt>{esc(LABELS.get(k,k))}</dt><dd data-field="{esc(k)}">{link(v)}</dd>'
+    return out
 
 def detail(db, r):
     body = json.loads(r['body'])
@@ -172,17 +180,18 @@ def detail(db, r):
     if r['kind']=='result': out += '<h2>So sánh lần chạy</h2>'+esc(admin.compare(body))
     if r['report']:
         when = ' trước khi tác giả trả lời' if r['replied'] else ''
-        out += f'<h2>Nhận xét AI{when}</h2><dl>'+fields(json.loads(r['report']))+'</dl>'
+        out += f'<section class="report"><h2>Nhận xét AI{when}</h2><dl>'+fields(json.loads(r['report']))+'</dl></section>'
     if r['note']: out += '<h2>Lời nhắn cho tác giả</h2>'+esc(r['note'])
     if r['state']=='approved': out += f'<p><a href="/item/{esc(r["id"])}/json">Tải JSON</a></p>'
     inputs = dict(note='<label>Ghi chú riêng<textarea name="text">'+esc(r['private_note'] or '')+'</textarea></label>',
                   ask='<label>Câu hỏi cho tác giả<textarea name="text" required></textarea></label>',
                   decline='<label>Lý do từ chối<textarea name="text" required></textarea></label>')
     stamp = version(r)
+    out += '<h2>Thao tác</h2><div class="actions">'
     for cmd in ['note', *admin.act(db,None,r['id'],''), 'idea']:
         out += (f'<form method="post"><input type="hidden" name="version" value="{stamp}">{inputs.get(cmd,"")}'
                 f'<button name="cmd" value="{cmd}">{ACTIONS[cmd]}</button></form>')
-    return out
+    return out+'</div>'
 
 def ideas(db):
     out = ('<form method="post"><label>Tiêu đề<input name="title" required></label>'
@@ -190,7 +199,7 @@ def ideas(db):
            '<label>Trạng thái '+select('status',STATUS,'new')+'</label><button name="cmd" value="create">Thêm</button></form>')
     for r in db.execute('SELECT * FROM ideas ORDER BY id DESC'):
         out += f'''<article><h2>{esc(r['title'])}</h2><p class="text">{esc(r['text'])}</p>{link(r['link'])}
-<form method="post"><input type="hidden" name="id" value="{r['id']}">
+<form method="post"><input type="hidden" name="id" value="{esc(r['id'])}">
 <label>Trạng thái {select('status',STATUS,r['status'])}</label><button name="cmd" value="status">Lưu</button></form></article>'''
     return out
 
@@ -206,8 +215,8 @@ def comments():
                 pairs = [(e.findtext('{*}title'), e.find('{*}link').get('href'))
                          for e in ET.fromstring(data).findall('{*}entry')]
             else: pairs = [(i['title'], i['html_url']) for i in json.loads(data)]
-            out += ''.join(f'<p><a href="{esc(u)}" rel="noreferrer">{esc(t)}</a></p>'
-                           for t,u in pairs if u.startswith('https://github.com/')) or 'Chưa có mục nào.'
+            out += ''.join(f'<a class="card" href="{esc(u)}" rel="noreferrer">{esc(t)}</a>'
+                           for t,u in pairs if u.startswith('https://github.com/')) or '<p class="empty">Chưa có mục nào.</p>'
         except Exception: out += '<p>Không tải được từ GitHub. Hãy thử lại sau.</p>'
     return out
 
@@ -310,7 +319,7 @@ class Handler(BaseHTTPRequestHandler):
         data = unique(parse_qsl(query, keep_blank_values=True, errors='strict', max_num_fields=10))
         if path=='/style.css': return 200, Path(__file__).with_name('style.css').read_text('utf-8'), {}, 'text/css'
         if path=='/comments': return 200,page(NAV[path],self.server.feed())
-        if path=='/subscribers': return 200,page(NAV[path],'Sẽ có sau.')
+        if path=='/subscribers': return 200,page(NAV[path],'<p class="empty">Sẽ có sau.</p>')
         with review(post) as db:
             if path in ('/','/history'): return 200,page(NAV[path],inbox(db,path,data))
             if path=='/ideas':

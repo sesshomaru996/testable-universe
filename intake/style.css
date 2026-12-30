@@ -1,24 +1,84 @@
-html { color-scheme: light dark; --accent: #00624e; --line: #bacac9; }
-body { margin: auto; padding: 1rem; max-width: 44rem; font: 1rem/1.55 system-ui,sans-serif; color: #11293a; background: #fffdf7; overflow-wrap: anywhere; }
-@media (prefers-color-scheme: dark) {
-  html { --accent: #8ae7ca; --line: #405464; }
-  body { color: #fff7e6; background: #0c1d2b; }
+:root {
+  color-scheme: dark;
+  --paper: #0b131e; --surface: #101d2a; --ink: #f3f0e9; --soft: #bdcbd9; --line: #334458;
+  --mint: #8bdfcb; --gold: #edbc88; --coral: #ffa591; --violet: #c5b7fa; --blue: #a1d2ff;
+  --serif: Cambria, Georgia, serif;
+  --mono: ui-monospace, Consolas, monospace;
+  background:
+    radial-gradient(circle at 17px 31px, #a1d2ff40 1px, transparent 1.5px) 0 0 / 139px 173px,
+    radial-gradient(circle at 71px 13px, #f3f0e930 1px, transparent 1.5px) 0 0 / 97px 113px,
+    radial-gradient(ellipse 36rem 22rem at 100% 0, #7361bc24, transparent),
+    radial-gradient(ellipse 32rem 25rem at 0 12rem, #3088881c, transparent), var(--paper);
 }
-nav, form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
-nav { gap: 0 1rem; border-bottom: 2px solid var(--accent); }
-a { color: var(--accent); text-underline-offset: .2em; }
-nav a { padding: .65rem 0; }
-h1, h2 { font: bold 2rem/1.2 system-ui,sans-serif; }
-h2 { font-size: 1.4rem; }
-form, article { border-top: 1px solid var(--line); padding: 1rem 0; }
-label { flex: 1 1 12rem; min-width: 0; }
-label:has(textarea) { flex-basis: 100%; }
-input, textarea, select, button { box-sizing: border-box; font: inherit; padding: .6rem; border: 1px solid var(--line); border-radius: .35rem; }
-input, textarea, select { display: block; width: 100%; margin-top: .4rem; }
-textarea { min-height: 6rem; }
-button { cursor: pointer; color: #fff; background: #00624e; padding-inline: 1rem; }
-button[value=decline] { background: #983629; }
-:focus-visible { outline: 3px solid #d48b11; outline-offset: 2px; }
-dt { font-weight: bold; }
-dd { margin: .25rem 0 1rem; white-space: pre-wrap; }
-.text { white-space: pre-wrap; }
+* { box-sizing: border-box; }
+body {
+  margin: auto; padding: 1.25rem 1rem 4rem; max-width: 46rem;
+  color: var(--soft); font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere;
+}
+a { color: var(--mint); text-decoration: none; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+header { font-size: .9rem; border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+header strong { font: bold 1.15rem var(--serif); color: var(--ink); }
+nav, .meta, form { display: flex; flex-wrap: wrap; gap: .5rem; }
+nav { margin-top: .85rem; }
+nav a {
+  display: grid; place-items: center; min-height: 44px; padding: .4rem .8rem;
+  border: 1px solid var(--line); border-radius: 2rem; color: var(--soft); font-weight: 600;
+}
+h1, h2, .card { color: var(--ink); font: bold 1.4rem/1.3 var(--serif); }
+h1 { font-size: clamp(2rem, 6vw, 2.65rem); margin: 1.5rem 0 1rem; }
+h2 { margin: 2rem 0 .75rem; }
+
+.card, article, dl, .actions, main > form[method], .empty, table {
+  margin: .85rem 0; padding: clamp(1rem, 4vw, 1.4rem);
+  background: var(--surface); border: 1px solid var(--line); border-radius: .9rem;
+}
+.card { display: block; position: relative; padding-right: 2.6rem; }
+.card::after { content: "›"; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); color: var(--mint); }
+.card:hover, nav a:hover { border-color: var(--mint); }
+.card h2, article h2 { margin: 0; }
+.meta { gap: .4rem; font: 600 .8rem/1.5 system-ui, sans-serif; color: var(--gold); }
+.card .meta { margin-top: .8rem; }
+.meta span { padding: .2rem .55rem; border-radius: 1rem; background: #edbc8814; }
+.meta span:first-child { color: var(--blue); background: #a1d2ff14; }
+.meta .approved, .meta .public { color: var(--mint); background: #8bdfcb14; }
+.meta .declined { color: var(--coral); background: #ffa59114; }
+.meta span:last-child { color: var(--soft); background: var(--paper); font: .8rem/1.5 var(--mono); }
+.empty { text-align: center; padding-block: 3rem; border-style: dashed; }
+.empty::before { content: "✧"; display: block; font-size: 2rem; color: var(--blue); }
+
+dt, label, th { font-size: .9rem; font-weight: 600; color: var(--ink); }
+dd, .text { white-space: pre-wrap; }
+dd { margin: .25rem 0 0; }
+dd + dt, .actions form + form, article form {
+  border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem;
+}
+.report h2, .report dt { color: var(--violet); }
+.report dl { border-left: 3px solid var(--violet); }
+main :is(p, dd, article) a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+
+form { align-items: end; gap: 1rem; }
+form:not([method]) { display: grid; grid-template-columns: 1fr 1.25fr auto; gap: .5rem; margin-bottom: 1.5rem; }
+label { flex: 1 1 10rem; min-width: 0; }
+label:has(textarea), label:has([name=title]) { flex-basis: 100%; }
+input, textarea, select, button {
+  min-height: 44px; padding: .55rem .75rem; border: 1px solid var(--line);
+  border-radius: .55rem; font: 1rem/1.45 system-ui, sans-serif;
+}
+input, textarea, select { display: block; width: 100%; margin-top: .4rem; background: var(--paper); color: var(--ink); }
+select { padding-inline: .35rem; }
+textarea { min-height: 6rem; resize: vertical; }
+nav a[aria-current], button { background: var(--mint); border-color: var(--mint); color: var(--paper); }
+button { cursor: pointer; font-weight: 650; }
+button:hover { filter: brightness(1.12); }
+.actions button { width: 100%; }
+button:is([value=note], [value=ask], [value=idea]) { background: transparent; color: var(--mint); }
+button[value=decline] { color: var(--coral); border-color: var(--coral); background: #ffa59110; }
+@media (max-width: 22rem) {
+  form:not([method]) { grid-template-columns: 1fr 1.25fr; }
+  form:not([method]) button { grid-column: 1 / -1; }
+}
+
+table { display: block; overflow-x: auto; border-spacing: 0; padding: 0; text-align: left; }
+th, td { padding: .75rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+dd[data-field=id], dd[data-field=hypothesis], dd[data-field=test], code, time { font-family: var(--mono); }
