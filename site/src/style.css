@@ -375,3 +375,10 @@ main .contents li a[aria-current],main .contents li a:hover {color:var(--mint);t
 @media(scripting:none) {
   .filter-box,.command button,.independent,#intake,#send,.tests-intro .send-jump,iframe[sandbox] {display:none}
 }
+
+/* Header: atmosphere edge */
+header.header {border-bottom:1px solid transparent;
+  border-image:linear-gradient(90deg,var(--line),var(--blue),var(--mint),var(--line)) 1;
+  box-shadow:0 2px 12px color-mix(in srgb,var(--blue) 12%,transparent)}
+.bar nav a {border-bottom:0}
+.bar nav [aria-current] {text-shadow:0 0 12px color-mix(in srgb,var(--mint) 55%,transparent)}
