@@ -55,9 +55,11 @@ def notify(key, kind):
     def run(action, extra=''): return command.replace('{action}', action).replace('{id}', key + extra)
     mail = EmailMessage()
     mail['Subject'], mail['From'], mail['To'] = f'Testable Universe: a {kind} is waiting', user, to or user
+    url = os.getenv('ADMIN_URL')
     mail.set_content('\n'.join([f'Một bài đang chờ bạn xét. A {kind} is waiting.', '',
         'Đọc / read:', run('show'), '', 'Duyệt / approve:', run('approve'), '',
-        'Từ chối (thay LY-DO) / decline:', run('decline', " 'LY-DO'")]))
+        'Từ chối (thay LY-DO) / decline:', run('decline', " 'LY-DO'")] +
+        (['', url.rstrip('/')+'/item/'+key] if url else [])))
     def send():
         try:
             with smtplib.SMTP_SSL(os.getenv('SMTP_HOST') or 'smtp.gmail.com', int(os.getenv('SMTP_PORT') or 465), timeout=20) as smtp:
@@ -67,16 +69,31 @@ def notify(key, kind):
             print('notify failed:', type(e).__name__, flush=True)
     threading.Thread(target=send, daemon=True).start()
 
-class Intake(ThreadingHTTPServer):
+class Bounded(ThreadingHTTPServer):
     server_bind = TCPServer.server_bind  # no reverse DNS lookup on startup
 
+    def __init__(self, address, handler):
+        self.slots = threading.BoundedSemaphore(12)
+        super().__init__(address, handler)
+
+    def process_request(self, request, client_address):
+        request.settimeout(10)
+        if self.slots.acquire(False): super().process_request(request, client_address)
+        else: self.shutdown_request(request)
+
+    def process_request_thread(self, *args):
+        try: super().process_request_thread(*args)
+        finally: self.slots.release()
+
+    def handle_error(self, *args): pass  # default prints the peer and traceback
+
+class Intake(Bounded):
     def __init__(self, address, ai=None):
         self.path = location()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.H = hypotheses()
         self.ai = ai or (ask if os.getenv('SCREEN_URL') else None)
         self.salt = secrets.token_bytes(32)
-        self.slots = threading.BoundedSemaphore(12)
         self.jobs = queue.Queue()
         with database(self.path) as db:
             db.executescript("""
@@ -95,6 +112,8 @@ class Intake(ThreadingHTTPServer):
                 CREATE INDEX IF NOT EXISTS expiry ON hits(stamp);
                 CREATE INDEX IF NOT EXISTS by_address ON hits(address);
             """)
+            if 'created' not in {r['name'] for r in db.execute('PRAGMA table_info(items)')}:
+                db.execute('ALTER TABLE items ADD COLUMN created REAL')
             cleanup(db)
             for row in db.execute("SELECT id FROM items WHERE state='received' ORDER BY rowid"):
                 self.jobs.put(row['id'])
@@ -112,17 +131,6 @@ class Intake(ThreadingHTTPServer):
         super().server_close()
         self.jobs.put(None)
         self.worker.join(timeout=2)
-
-    def process_request(self, request, client_address):
-        request.settimeout(10)
-        if self.slots.acquire(False): super().process_request(request, client_address)
-        else: self.shutdown_request(request)
-
-    def process_request_thread(self, *args):
-        try: super().process_request_thread(*args)
-        finally: self.slots.release()
-
-    def handle_error(self, *args): pass  # default prints the peer and traceback
 
     def work(self):
         while (key := self.jobs.get()) is not None:
@@ -240,8 +248,8 @@ class Handler(BaseHTTPRequestHandler):
         with database(self.server.path, True) as db:
             if waiting(db, 'result') > 8: return 503, 'closed'
             try:
-                db.execute("INSERT INTO items(id,kind,body,state,author) VALUES (?,'result',?,'waiting',?)",
-                           (key, json.dumps(data), author))
+                db.execute("INSERT INTO items(id,kind,body,state,author,created) VALUES (?,'result',?,'waiting',?,?)",
+                           (key, json.dumps(data), author, time.time()))
             except sqlite3.IntegrityError: return 409, 'open result for this test'
         notify(key, 'result')
         return 202, {'id': key}
@@ -261,8 +269,8 @@ class Handler(BaseHTTPRequestHandler):
             if waiting(db) > 8: return 503, 'closed'
             key = secrets.token_urlsafe(16)
             try:
-                db.execute("INSERT INTO items(id,kind,body,state,author) VALUES (?,'submission',?,'received',?)",
-                           (key, json.dumps(s), author))
+                db.execute("INSERT INTO items(id,kind,body,state,author,created) VALUES (?,'submission',?,'received',?,?)",
+                           (key, json.dumps(s), author, time.time()))
             except sqlite3.IntegrityError: return 409, 'author already has an open item'
         self.job = key
         return 202, {'id': key}
@@ -279,8 +287,8 @@ class Handler(BaseHTTPRequestHandler):
         if bad: return 422, bad
         key = secrets.token_urlsafe(16)
         with database(self.server.path) as db:
-            db.execute("INSERT INTO items(id,kind,body,state) VALUES (?,'translation',?,'waiting')",
-                       (key, json.dumps(data)))
+            db.execute("INSERT INTO items(id,kind,body,state,created) VALUES (?,'translation',?,'waiting',?)",
+                       (key, json.dumps(data), time.time()))
         notify(key, 'translation')
         return 202, 'accepted for review'
 

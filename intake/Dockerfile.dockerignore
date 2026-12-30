@@ -7,6 +7,8 @@
 !project.yml
 !intake/server.py
 !intake/admin.py
+!intake/admin_web.py
+!intake/style.css
 **/__pycache__
 **/.env
 **/.env.*
