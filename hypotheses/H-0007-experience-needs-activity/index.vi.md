@@ -1,7 +1,7 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "4f3d4b224f7e"
+source_hash: "1e62d5941ed3"
 translated_by: {human: "@sesshomaru996", ai: "Claude and Codex"}
 checked_by: none
 ---
@@ -76,7 +76,7 @@ Trong [AWARE-II](https://doi.org/10.1016/j.resuscitation.2023.109903), các nhà
 
 ## Giới hạn của trang này
 
-Ngày 2026-12-28, chúng tôi chỉ đọc phần tóm tắt của các bài nghiên cứu, chưa đọc toàn văn. Chúng tôi chưa phân tích bản ghi nào hay khớp mô hình với dữ liệu. Chưa ai kiểm tra nội dung bài viết. Trước khi có thể tiến hành phép thử, chúng tôi vẫn cần xác định cụ thể cách ghi, ngưỡng và các biện pháp kiểm soát.
+Ngày 2026-12-28, chúng tôi chỉ đọc phần tóm tắt của các bài nghiên cứu, chưa đọc toàn văn. Chúng tôi chưa phân tích bản ghi nào hay khớp mô hình với dữ liệu. Trước khi có thể tiến hành phép thử, chúng tôi vẫn cần xác định cụ thể cách ghi, ngưỡng và các biện pháp kiểm soát.
 
 ## Đọc tiếp
 

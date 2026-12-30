@@ -26,6 +26,7 @@ Tệp này đứng trên mọi tài liệu khác khi có chỗ khác nhau. Mỗi
 | N100 ra internet | 27/12/2026: dùng Cloudflare Tunnel |
 | Trang giả thuyết | 27/12/2026: luôn chi tiết như một bài phân tích, vừa cho người muốn kiểm chứng vừa cung cấp kiến thức cho người đọc. Kết quả chạy khác nhau thì sửa và bổ sung trang. Khi viết phải xét các giả thuyết đã có. Cách làm ở docs/PAGES.md |
 | Đợt 2 và 3 | 27/12/2026: cho làm toàn bộ. Phần nào chưa làm được thì báo lại |
+| Dòng "chưa ai kiểm" | 30/12/2026: không hiện trên bài viết và giả thuyết, cả hai ngôn ngữ, dù chưa có ai đối chiếu. Đây là ngoại lệ với mục F4 của RULES.md. `checked_by` vẫn là `none`, không coi là đã kiểm |
 
 ## Đang chờ chủ dự án
 

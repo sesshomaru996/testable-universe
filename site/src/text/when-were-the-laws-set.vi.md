@@ -90,7 +90,7 @@ Muốn biết thay đổi xảy ra lúc nào, ta cần bản ghi cả trước l
 
 ## Giới hạn của trang này
 
-Chưa có người nào kiểm tra bài này. Bài được soạn từ hồ sơ của dự án. Ngày 30/12/2026, một AI đã đối chiếu các giới hạn đồng hồ cùng hai hệ số 38 và 34 với bản trên arXiv; bài tổng quan của Uzan mới đọc phần tóm tắt. Chưa ai kiểm tra độc lập các phép tính. Sơ đồ phân biệt những liên kết đã đăng ký với những chỗ tôi tự đối chiếu.
+Bài được soạn từ hồ sơ của dự án. Ngày 30/12/2026, một AI đã đối chiếu các giới hạn đồng hồ cùng hai hệ số 38 và 34 với bản trên arXiv; bài tổng quan của Uzan mới đọc phần tóm tắt. Chưa ai kiểm tra độc lập các phép tính. Sơ đồ phân biệt những liên kết đã đăng ký với những chỗ tôi tự đối chiếu.
 
 ## Đọc tiếp
 

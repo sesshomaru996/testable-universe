@@ -41,7 +41,8 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   <div class="meta"><b>{h.id}</b> · v{h.version} · {h.levelText} · {ui.model}: {h.modelText}</div>
   <Contents headings={[...headings,...anchors]} {vi}/>
   <div class="jump-links">{anchors.map(a=><a href={'#'+a.id}>{a.title}</a>)}</div>
-  {h.page.state!=='source' && <aside>{ui['translation.'+h.page.state].replace('{name}',h.page.reviewer)}</aside>}
+  {/* owner 2026-12-30: no "unchecked" notice, see docs/DECISIONS.vi.md */}
+  {!['source','unchecked'].includes(h.page.state) && <aside>{ui['translation.'+h.page.state].replace('{name}',h.page.reviewer)}</aside>}
   {h.stale && <aside>{vi ? 'Đã có kết quả mới kể từ khi viết bài này. Các con số và nhãn đã cập nhật, nhưng phần giải thích có thể chưa theo kịp.'
     : 'New results have come in since this text was written. The numbers and labels are current; the explanation may lag behind.'}</aside>}
   {h.warnings.map(message => <aside lang="en">{message}</aside>)}

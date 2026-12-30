@@ -90,7 +90,7 @@ To put a date on a change we’d need records on both sides of it. A theory migh
 
 ## Limits of this page
 
-No person has checked this article yet. It was drafted from the project’s records. The clock limits and the factors 38 and 34 were compared with the arXiv texts by an AI on 2026-12-30; Uzan’s review was read only in its abstract. Nobody has checked the calculations independently. The map distinguishes registered links from my own comparisons.
+It was drafted from the project’s records. The clock limits and the factors 38 and 34 were compared with the arXiv texts by an AI on 2026-12-30; Uzan’s review was read only in its abstract. Nobody has checked the calculations independently. The map distinguishes registered links from my own comparisons.
 
 ## Read next
 

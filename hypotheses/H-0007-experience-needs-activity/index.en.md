@@ -74,7 +74,7 @@ This is the AI author's opinion, not a result. We'd start by looking at what the
 
 ## Limits of this page
 
-On 2026-12-28 we read the research abstracts, not the full papers. We didn't analyse any recordings or fit any models to data. Nobody has checked the text. Before anyone can run the test, we still need to specify the recording method, the threshold and the controls.
+On 2026-12-28 we read the research abstracts, not the full papers. We didn't analyse any recordings or fit any models to data. Before anyone can run the test, we still need to specify the recording method, the threshold and the controls.
 
 ## Read next
 
