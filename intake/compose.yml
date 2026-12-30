@@ -7,6 +7,14 @@ x-service: &service
   pids_limit: 48
   cpus: 1.0
   restart: unless-stopped
+x-mail: &mail
+  ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:?set the form origin}
+  MAIL_HOST: ${MAIL_HOST:-}
+  MAIL_PORT: ${MAIL_PORT:-}
+  MAIL_USER: ${MAIL_USER:-}
+  MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+  MAIL_FROM: ${MAIL_FROM:-}
+  API_URL: ${API_URL:-}
 services:
   intake:
     <<: *service
@@ -16,7 +24,7 @@ services:
       dockerfile: intake/Dockerfile
     environment:
       TRUST_CF: "1"
-      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:?set the form origin}
+      <<: *mail
       TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
       SCREEN_URL: ${SCREEN_URL:-}
       SCREEN_MODEL: ${SCREEN_MODEL:-}
@@ -39,6 +47,7 @@ services:
     depends_on: [intake]
     command: python intake/admin_web.py
     environment:
+      <<: *mail
       ADMIN_DIR: /admin
       DATA_DIR: /data
       ADMIN_URL: ${ADMIN_URL:-}

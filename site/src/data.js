@@ -10,7 +10,7 @@ export const articleDates = {
   'faster-than-light': '2026-12-27', 'black-holes': '2026-12-27',
 };
 export const readerPaths = Object.keys(articleDates);
-export const paths = ['', 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', 'about', 'guide', ...readerPaths, 'contact', ...data.items.map(h => 'h/'+h.id)];
+export const paths = ['', 'hypotheses', 'tests', 'rerun', 'submit', 'subscribe', 'rules', 'translate', 'facts', 'about', 'guide', ...readerPaths, 'contact', ...data.items.map(h => 'h/'+h.id)];
 
 export function pageUrl(lang, path = '') {
   const base = lang === 'en' ? '/' : `/${lang}/`;
@@ -119,7 +119,8 @@ export function article(body) {
 }
 
 export function interfaceText(lang) {
-  return { ...extra[lang], ...data.ui[lang], 'nav.submit': lang === 'vi' ? 'Đóng góp' : 'Contribute' };
+  return { ...extra[lang], ...data.ui[lang], 'nav.subscribe': lang === 'vi' ? 'Nhận bài qua email' : 'Email updates',
+    'nav.submit': lang === 'vi' ? 'Đóng góp' : 'Contribute' };
 }
 
 export function localize(lang) {

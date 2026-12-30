@@ -31,7 +31,10 @@ const icons = {
   </div>
 </div>
 <section>
-  <h2>{ui.latest}</h2>
+  <div class="section-head">
+    <h2>{ui.latest}</h2>
+    <a href={base+'subscribe/'}>{ui['nav.subscribe']} →</a>
+  </div>
   {latest.map(item => <a class="latest" href={item.href}>
     <b>{item.kind}</b><strong lang={item.lang}>{item.title}</strong>
     <span>{item.tests.map(t => <Verdict {t}/>)}</span><time datetime={item.date}>{item.date}</time>
