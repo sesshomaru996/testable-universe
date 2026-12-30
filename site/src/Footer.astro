@@ -1,25 +1,61 @@
 ---
 // The only footer. The header is Header.astro. astro.config.mjs puts both on every page.
 import { interfaceText, pageUrl } from './data.js';
+import data from '../generated.json';
 const { lang, id } = Astro.locals.starlightRoute;
 const fallback = id === '404' ? interfaceText('vi') : null;
 const vi = lang === 'vi';
 const ui = interfaceText(lang);
+const repo = 'https://github.com/sesshomaru996/testable-universe';
+const total = data.items.length;
+const refuted = data.items.filter(h => h.tests.some(t => t.verdict.startsWith('refuted'))).length;
+const signature = 'Phải thấy điều gì thì bạn mới đổi ý?';
+const counts = `${total} giả thuyết · ${refuted} có ít nhất một phép thử với kết luận “${interfaceText('vi')['label.refuted']}”`;
+const licences = [
+  ['LICENSE', 'Code: MIT', 'Mã nguồn: MIT'],
+  ['LICENSE-CONTENT', 'Text and images: CC BY 4.0', 'Bài viết và hình ảnh: CC BY 4.0'],
+  ['LICENSE-RESULTS', 'Run results: CC0 1.0', 'Kết quả chạy: CC0 1.0'],
+];
 const groups = [
   ['Explore', 'Khám phá', ['hypotheses','facts','tests']],
-  ['Participate', 'Tham gia', ['rerun','submit','translate','subscribe']],
+  ['Participate', 'Tham gia', ['rerun','submit','translate']],
   ['Project', 'Dự án', ['about','guide','rules','contact']],
 ];
 ---
 <footer>
-  <a class="footer-logo" href={pageUrl(lang)}><img src="/orbit.svg" width="38" height="38" alt=""/>Testable Universe</a>
-  {groups.map(([name,translation,keys]) => <div>
-    <strong data-vi={fallback && translation}>{vi ? translation : name}</strong>
-    {keys.map(key => <a href={pageUrl(lang, key)} data-vi={fallback && fallback['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
-      aria-current={pageUrl(lang, key)===Astro.url.pathname?'page':undefined}>
-      {ui['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
-    </a>)}
-    {keys.includes('subscribe') && <a href={pageUrl(lang)+'feed.xml'}>RSS</a>}
-  </div>)}
-  <a href="#_top" data-vi={fallback && 'Đầu trang ↑'}>{vi ? 'Đầu trang' : 'Back to top'} ↑</a>
+  <div class="horizon" aria-hidden="true"></div>
+  <a class="launch" href="#_top">
+    <svg aria-hidden="true" width="32" height="44" viewBox="0 0 32 44" fill="currentColor">
+      <path d="M11 18 4 27l-1 8 10-6h6l10 6-1-8-7-9Z" fill="var(--blue)"/>
+      <path d="M16 1Q6 11 11 30h10Q26 11 16 1Z"/>
+      <circle cx="16" cy="15" r="3.5" fill="var(--paper)"/>
+      <path d="M13 32q0 6 3 11 3-5 3-11Z" fill="var(--gold)"/>
+    </svg>
+    <span data-vi={fallback && 'Đầu trang'}>{vi ? 'Đầu trang' : 'Back to top'}</span>
+  </a>
+  <div class="landing">
+    <p data-vi={fallback && signature}>{vi ? signature : 'What would you have to see to change your mind?'}</p>
+    <a href={pageUrl(lang,'hypotheses')} data-vi={fallback && counts}>
+      {vi ? counts : `${total} ${total === 1 ? 'hypothesis' : 'hypotheses'} · ${refuted} with a refuted test`}
+    </a>
+  </div>
+  <div class="footer-links">
+    <div>
+      <a class="footer-logo" href={pageUrl(lang)}><img src="/orbit.svg" width="38" height="38" alt=""/>Testable Universe</a>
+      <a class="action" href={pageUrl(lang,'subscribe')} data-vi={fallback && fallback['nav.subscribe']}
+        aria-current={pageUrl(lang,'subscribe') === Astro.url.pathname ? 'page' : undefined}>{ui['nav.subscribe']}</a>
+    </div>
+    {groups.map(([name,translation,keys]) => <div>
+      <strong data-vi={fallback && translation}>{vi ? translation : name}</strong>
+      {keys.map(key => <a href={pageUrl(lang, key)} data-vi={fallback && fallback['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
+        aria-current={pageUrl(lang, key)===Astro.url.pathname?'page':undefined}>
+        {ui['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
+      </a>)}
+      {name === 'Participate' && <a href={pageUrl(lang)+'feed.xml'}>RSS</a>}
+    </div>)}
+  </div>
+  <div class="licences">
+    <a href={repo}>GitHub</a>
+    {licences.map(([file,en,vn]) => <a href={`${repo}/blob/main/${file}`} data-vi={fallback && vn}>{vi ? vn : en}</a>)}
+  </div>
 </footer>
