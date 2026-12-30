@@ -12,6 +12,8 @@ How do we know something is there if light cannot escape? Start with [black hole
 
 Go back to [the origin of the universe](/origin-of-the-universe/) to see how far observations let us rewind, then ask [whether time could have more than one dimension](/more-than-one-time/). After that, ask [whether matter or mind comes first](/matter-or-mind/). To follow how the ideas of [space and time](/space-and-time/) changed, start there, then read how [relativity](/relativity/) works.
 
+Compare all nine hypotheses in [When were the laws of the universe set?](/when-were-the-laws-set/) and see what two atomic clocks can tell us about change today.
+
 ## Find your way around
 
 Remember a word but not the page it was on? Open the search box at the top of the page, or press Ctrl K (⌘ K on a Mac), and type it. To see what changed recently, look at **What’s new** on the [home page](/).
