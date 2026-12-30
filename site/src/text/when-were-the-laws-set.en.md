@@ -7,7 +7,7 @@ You’d probably turn the notebook over to see whether the clockmaker had writte
 ## Short answer
 
 1. The universe can look very different at different ages under the same laws. Even a number we now treat as a constant could turn out to change according to a deeper rule.
-2. Of our nine hypotheses, five give us no number to check yet. The other four have five tests between them. None of those tests dates the origin of a law.
+2. Of our ten hypotheses, five give us no number to check yet. The other five have six tests between them. None of those tests dates the origin of a law.
 3. One promising idea from physics links changes in two numbers. If we could measure one change, we could use it to predict the other. So far the clock comparisons discussed here can’t distinguish either change from zero.
 
 ## What would go on the first page?
@@ -22,9 +22,9 @@ The calculation already uses rules for how matter and light behave. If it works,
 
 ## What we managed to test
 
-I counted the tests in our nine entries. The bigger the idea, the harder we found it to say what number would show us we were wrong. That’s a pattern in this small collection of ours. It would be a stretch to make it a law about science.
+I counted the tests in our ten entries. The bigger the idea, the harder we found it to say what number would show us we were wrong. That’s a pattern in this small collection of ours. It would be a stretch to make it a law about science.
 
-The five entries from [H-0003](H-0003) through [H-0007](H-0007) suggest things to look for, but none gives a numerical prediction we can check yet. In the other four, notice how much narrower the question gets once we have a test.
+The five entries from [H-0003](H-0003) through [H-0007](H-0007) suggest things to look for, but none gives a numerical prediction we can check yet. In the other five, notice how much narrower the question gets once we have a test.
 
 | Hypothesis | What the test actually checks | Verdict |
 | --- | --- | --- |
@@ -33,6 +33,7 @@ The five entries from [H-0003](H-0003) through [H-0007](H-0007) suggest things t
 | [H-0002](H-0002) T1 | How often does a family of copying strings take root in a fresh batch of model worlds? | {{H-0002.T1.verdict}} |
 | [H-0008](H-0008) T1 | Does a published limit allow the proposed delay of high-energy light? | {{H-0008.T1.verdict}} |
 | [H-0009](H-0009) T1 | Does the range of speeds inferred from a merger allow light and gravitational waves to travel equally fast? | {{H-0009.T1.verdict}} |
+| [H-0010](H-0010) T1 | How much worse is the fit to clock data if μ must drift in the same direction as α and 38 times as fast? | {{H-0010.T1.verdict}} |
 
 Take the first two rows. Dark energy is the name we give to whatever makes expansion speed up. H-0001 says that each time distances grow by a factor of two with the expansion, the dark energy per unit volume falls by half of **today’s** amount. The density changes. The instruction to subtract the same amount each time stays put.
 
@@ -60,7 +61,7 @@ H-0007 asks what physical activity experience requires. Like the strings, it inv
 
 Take the mass of a proton and divide it by the mass of an electron. The kilograms cancel. Call the answer μ. Another pure number, the fine-structure constant α, tells us the strength of electromagnetism, the interaction that holds electrons to atomic nuclei. Changing units won’t change either answer.
 
-**Speculative.** Here’s an existing idea in physics, not a registered hypothesis on this site. Suppose several forces are different faces of one interaction at very high energies. The number that sets its strength is called the common coupling. If it slowly changes, the strengths we infer at lower energies could change together. The strong interaction accounts for much of the proton’s mass, so even a small change in α could go along with a much larger fractional change in μ.
+**Speculative.** This idea isn’t new. We registered one version as [H-0010](H-0010), with the factor fixed at 38. Suppose several forces are different faces of one interaction at very high energies. The number that sets its strength is called the common coupling. If it slowly changes, the strengths we infer at lower energies could change together. The strong interaction accounts for much of the proton’s mass, so even a small change in α could go along with a much larger fractional change in μ.
 
 **Derived, under assumptions.** Divide each change by the starting value of the quantity that changed. In a simple version, over the same short interval, `Δμ/μ ≈ R × Δα/α`. Each Δ stands for a change. If α rises by one part in some large number, μ should rise by R parts in that same number.
 
@@ -68,7 +69,7 @@ Take the mass of a proton and divide it by the mass of an electron. The kilogram
 
 **Measured.** Atomic clocks count rhythms associated with changes of energy in atoms. Different rhythms respond differently to the constants. That’s why researchers compare how many ticks of one kind go by during a tick of another, just like the entries in the notebook.
 
-**Derived.** From clock comparisons, [Lange and colleagues](https://arxiv.org/abs/2010.06620) infer yearly fractional drifts of {{fact.alpha_clock}} for α and (−8 ± 36) × 10⁻¹⁸ for μ. Both uncertainties leave room for zero. Multiply the uncertainty for α by 38 and it’s already about as large as the uncertainty for μ. Even the opposite signs of the central estimates tell us little. These measurements barely test the proposed tie. They cover drift today, not what happened at the birth of the universe.
+**Derived.** From clock comparisons, [Lange and colleagues](https://arxiv.org/abs/2010.06620v2) infer yearly fractional drifts of {{fact.alpha_clock}} for α and {{fact.mu_clock}} for μ. Both uncertainties leave room for zero. Multiply the uncertainty for α by 38 and it’s already about as large as the uncertainty for μ. Even the opposite signs of the central estimates tell us little. These measurements barely test the proposed tie. They cover drift today, not what happened at the birth of the universe.
 
 ## What would settle it?
 
@@ -84,11 +85,12 @@ To put a date on a change we’d need records on both sides of it. A theory migh
 
 ## What changed on this page
 
-- 2026-12-30: First version. Compared the nine entries and separated the clock prediction from the registered tests.
+- 2026-12-30: Added H-0010 and its clock test to the table and updated the map.
+- 2026-12-30: First version. Compared the original nine entries before the clock test was registered.
 
 ## Limits of this page
 
-No person has checked this article yet. It was drafted from the project’s records. The clock limits and the factors 38 and 34 were compared with the arXiv texts by an AI on 30 December 2026; Uzan’s review was read only in its abstract. Nobody has checked the calculations independently. The map distinguishes registered links from my own comparisons.
+No person has checked this article yet. It was drafted from the project’s records. The clock limits and the factors 38 and 34 were compared with the arXiv texts by an AI on 2026-12-30; Uzan’s review was read only in its abstract. Nobody has checked the calculations independently. The map distinguishes registered links from my own comparisons.
 
 ## Read next
 

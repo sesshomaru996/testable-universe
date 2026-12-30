@@ -15,6 +15,13 @@
   kind: derived
   source: {name: "Lange et al., abstract", url: "https://arxiv.org/abs/2010.06620v2"}
   read: 2026-12-27
+- id: mu_clock
+  value: "(−8 ± 36) × 10⁻¹⁸"
+  unit: {en: "per year", vi: "mỗi năm"}
+  what: {en: "Fractional drift of the proton-to-electron mass ratio from clock comparisons", vi: "Mức trôi tương đối của tỉ số khối lượng proton trên electron suy từ so sánh đồng hồ"}
+  kind: derived
+  source: {name: "Lange et al., abstract", url: "https://arxiv.org/abs/2010.06620v2"}
+  read: 2026-12-30
 - id: lhaaso_eqg1
   value: "1.0 × 10²⁰"
   unit: {en: "GeV", vi: "GeV"}

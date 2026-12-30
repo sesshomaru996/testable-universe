@@ -7,7 +7,7 @@ Có lẽ bạn sẽ lật bìa sổ xem người thợ có đề ngày tháng kh
 ## Trả lời ngắn gọn
 
 1. Cùng những quy luật ấy mà ở mỗi thời, vũ trụ có thể trông rất khác. Ngay cả một con số ta vẫn coi là hằng số biết đâu cũng biến đổi theo một quy luật sâu hơn.
-2. Trong chín giả thuyết của dự án, năm giả thuyết chưa đưa ra được con số để kiểm tra. Bốn giả thuyết còn lại có cả thảy năm phép thử. Chưa phép thử nào cho biết một quy luật ra đời lúc nào.
+2. Trong mười giả thuyết của dự án, năm giả thuyết chưa đưa ra được con số để kiểm tra. Năm giả thuyết còn lại có cả thảy sáu phép thử. Chưa phép thử nào cho biết một quy luật ra đời lúc nào.
 3. Có một ý tưởng đáng thử trong vật lý: nếu hai đại lượng biến đổi có liên hệ với nhau, ta có thể đo mức thay đổi của đại lượng này rồi dự đoán mức thay đổi của đại lượng kia. Đến nay, với các đồng hồ được so sánh trong bài, ta chưa phân biệt được mức thay đổi nào với số không.
 
 ## Trang đầu cuốn sổ ghi gì?
@@ -22,9 +22,9 @@ Ngay từ lúc tính, ta đã phải dùng các quy luật chi phối vật ch�
 
 ## Ta đã thử được những gì?
 
-Tôi đếm lại các phép thử của chín giả thuyết trên trang này. Ý tưởng càng lớn, chúng tôi càng khó nói rõ con số nào sẽ cho thấy mình sai. Đó là điều tôi nhận ra trong nhóm nhỏ này thôi. Từ đấy mà rút ra một quy luật chung cho khoa học thì đi xa quá.
+Tôi đếm lại các phép thử của mười giả thuyết trên trang này. Ý tưởng càng lớn, chúng tôi càng khó nói rõ con số nào sẽ cho thấy mình sai. Đó là điều tôi nhận ra trong nhóm nhỏ này thôi. Từ đấy mà rút ra một quy luật chung cho khoa học thì đi xa quá.
 
-Năm giả thuyết từ [H-0003](H-0003) đến [H-0007](H-0007) đều gợi ý nên tìm gì, nhưng chưa giả thuyết nào dự đoán được một con số cụ thể để ta kiểm tra. Với bốn giả thuyết còn lại, bạn thử xem đến lúc làm được phép thử thì câu hỏi đã thu hẹp lại đến đâu.
+Năm giả thuyết từ [H-0003](H-0003) đến [H-0007](H-0007) đều gợi ý nên tìm gì, nhưng chưa giả thuyết nào dự đoán được một con số cụ thể để ta kiểm tra. Với năm giả thuyết còn lại, bạn thử xem đến lúc làm được phép thử thì câu hỏi đã thu hẹp lại đến đâu.
 
 | Giả thuyết | Phép thử thật sự kiểm tra điều gì? | Kết luận |
 | --- | --- | --- |
@@ -33,6 +33,7 @@ Năm giả thuyết từ [H-0003](H-0003) đến [H-0007](H-0007) đều gợi �
 | [H-0002](H-0002) T1 | Trong một loạt thế giới mô phỏng mới, bao nhiêu thế giới có một dòng chuỗi tự chép bén rễ? | {{H-0002.T1.verdict}} |
 | [H-0008](H-0008) T1 | Giới hạn đã công bố có cho phép ánh sáng năng lượng cao đến trễ như dự đoán không? | {{H-0008.T1.verdict}} |
 | [H-0009](H-0009) T1 | Trong khoảng tốc độ suy ra từ một vụ hợp nhất, liệu ánh sáng và sóng hấp dẫn có thể truyền nhanh bằng nhau không? | {{H-0009.T1.verdict}} |
+| [H-0010](H-0010) T1 | Nếu buộc μ trôi cùng chiều và nhanh gấp 38 lần α thì kết quả khớp với số liệu đồng hồ kém đi bao nhiêu? | {{H-0010.T1.verdict}} |
 
 Thử nhìn hai dòng đầu. Ta gọi thứ khiến vũ trụ giãn nở ngày càng nhanh là năng lượng tối. Theo H-0001, cứ mỗi lần vũ trụ giãn ra khiến các khoảng cách tăng gấp đôi, năng lượng tối trong mỗi đơn vị thể tích lại giảm đi một lượng bằng nửa lượng **ngày nay**. Mật độ thay đổi, còn quy tắc mỗi lần trừ đi chừng ấy thì vẫn thế.
 
@@ -60,7 +61,7 @@ H-0007 hỏi muốn có trải nghiệm thì cần hoạt động vật lý nào
 
 Lấy khối lượng proton chia cho khối lượng electron, đơn vị kilôgam ở tử và mẫu triệt tiêu nhau. Ta gọi tỉ số ấy là μ. Một con số khác cũng không có đơn vị là hằng số cấu trúc tinh tế α. Nó cho biết độ mạnh của tương tác điện từ, thứ giữ electron quanh hạt nhân nguyên tử. Đổi đơn vị đo cũng không làm hai con số ấy thay đổi.
 
-**Suy đoán.** Đây là một ý tưởng đã có trong vật lý, chưa được đăng ký làm giả thuyết trên trang này. Giả sử ở năng lượng rất cao, nhiều lực chỉ là những biểu hiện khác nhau của cùng một tương tác. Ta gọi con số cho biết độ mạnh của tương tác ấy là hằng số liên kết chung. Nếu nó trôi dần, độ mạnh của các lực mà ta suy ra ở năng lượng thấp hơn có thể cùng thay đổi. Phần lớn khối lượng proton có được là nhờ tương tác mạnh. Vì thế α chỉ cần nhích một chút mà μ có thể thay đổi nhiều hơn hẳn nếu tính theo tỉ lệ.
+**Suy đoán.** Ý tưởng này không mới. Dự án đã đăng ký một phiên bản với hệ số cố định bằng 38 dưới mã [H-0010](H-0010). Giả sử ở năng lượng rất cao, nhiều lực chỉ là những biểu hiện khác nhau của cùng một tương tác. Ta gọi con số cho biết độ mạnh của tương tác ấy là hằng số liên kết chung. Nếu nó trôi dần, độ mạnh của các lực mà ta suy ra ở năng lượng thấp hơn có thể cùng thay đổi. Phần lớn khối lượng proton có được là nhờ tương tác mạnh. Vì thế α chỉ cần nhích một chút mà μ có thể thay đổi nhiều hơn hẳn nếu tính theo tỉ lệ.
 
 **Suy luận, có điều kiện.** Với mỗi đại lượng, lấy phần thay đổi chia cho giá trị lúc đầu của chính nó. Trong một phiên bản đơn giản, xét cùng một khoảng thời gian ngắn, ta có `Δμ/μ ≈ R × Δα/α`. Mỗi dấu Δ chỉ phần thay đổi. Hãy chia α và μ thành cùng một số rất lớn các phần bằng nhau, mỗi đại lượng chia riêng. Nếu α tăng một phần của nó thì μ tăng R phần của μ.
 
@@ -68,7 +69,7 @@ Theo các giả định của mình, [Calmet và Fritzsch](https://arxiv.org/abs
 
 **Đo được.** Đồng hồ nguyên tử đếm những nhịp gắn với việc nguyên tử chuyển từ mức năng lượng này sang mức khác. Các hằng số không ảnh hưởng đến mọi nhịp như nhau. Vì thế người ta đếm xem trong một nhịp của đồng hồ loại này, đồng hồ loại kia chạy được bao nhiêu nhịp, hệt như cách ghi trong cuốn sổ.
 
-**Suy luận.** Từ việc so đồng hồ, [Lange và cộng sự](https://arxiv.org/abs/2010.06620) suy ra mức trôi tương đối mỗi năm của α là {{fact.alpha_clock}}, còn của μ là (−8 ± 36) × 10⁻¹⁸. Với độ bất định của từng con số, cả hai đều có thể bằng không. Chỉ cần nhân độ bất định của mức trôi α với 38 thì đã xấp xỉ độ bất định của mức trôi μ. Ngay cả việc hai ước lượng trung tâm trái dấu nhau cũng chưa nói lên được mấy. Những phép đo này hầu như chưa thử được mối liên hệ vừa nêu. Chúng chỉ cho biết mức trôi ngày nay, không cho biết chuyện gì đã xảy ra lúc vũ trụ ra đời.
+**Suy luận.** Từ việc so đồng hồ, [Lange và cộng sự](https://arxiv.org/abs/2010.06620v2) suy ra mức trôi tương đối mỗi năm của α là {{fact.alpha_clock}}, còn của μ là {{fact.mu_clock}}. Với độ bất định của từng con số, cả hai đều có thể bằng không. Chỉ cần nhân độ bất định của mức trôi α với 38 thì đã xấp xỉ độ bất định của mức trôi μ. Ngay cả việc hai ước lượng trung tâm trái dấu nhau cũng chưa nói lên được mấy. Những phép đo này hầu như chưa thử được mối liên hệ vừa nêu. Chúng chỉ cho biết mức trôi ngày nay, không cho biết chuyện gì đã xảy ra lúc vũ trụ ra đời.
 
 ## Làm sao phân định được?
 
@@ -84,7 +85,8 @@ Muốn biết thay đổi xảy ra lúc nào, ta cần bản ghi cả trước l
 
 ## Bài này đã thay đổi những gì?
 
-- 2026-12-30: Bản đầu tiên. Đặt chín giả thuyết cạnh nhau và phân biệt dự đoán về đồng hồ với các phép thử đã đăng ký.
+- 2026-12-30: Thêm H-0010 cùng phép thử bằng đồng hồ vào bảng và cập nhật sơ đồ.
+- 2026-12-30: Bản đầu tiên. Đặt chín giả thuyết ban đầu cạnh nhau trước khi đăng ký phép thử bằng đồng hồ.
 
 ## Giới hạn của trang này
 

@@ -1,0 +1,33 @@
+id: H-0010
+version: 1.0.0
+rules: 1.1.0
+stage: registered
+registered_on: 2026-12-30
+lock: "1.0.0:e53c803ab959"
+title: Do two constants of nature drift together?
+topic: space-time
+level: intermediate
+author: {human: "@sesshomaru996", ai: "Claude, proposed the claim and test from published work, wrote the program; Codex, drafted the articles"}
+written_in: vi
+claim:
+  formula: "The strengths of the forces come from one common value, set when the universe was born. If that value drifts, the proton-to-electron mass ratio drifts in the same direction, 38 times as fast as the fine-structure constant."
+  value: {R: 38}
+  consequence: "A drift seen in the fine-structure constant must come with a much larger drift in the proton-to-electron mass ratio."
+baseline: {name: "Two drifts that are free of each other", value: {}}
+prior_work: ["arXiv:hep-ph/0112110", "arXiv:hep-ph/0112233", "arXiv:1009.5514", "arXiv:2010.06620v2"]
+links:
+  - {type: cites, to: H-0004@1.0.0, part: claim}
+tests:
+  - id: T1
+    run: "python tests/t1.py"
+    applies_to: {R: 38}
+    bridge: "Only the common value drifts, the electron mass stays fixed, and both drifts are steady over the years measured"
+    data: {name: "Drift limits of two constants from atomic clocks", ref: "arXiv:2010.06620v2", licence: "published numbers"}
+    data_known_before: known
+    fitted: {}
+    sanity: {quantity: "drift of alpha in 1e-18 per year used by the program", published: 1.0, error: 0.05}
+    statistic: "chi2 with the ratio fixed at R minus chi2 with both drifts free"
+    refuted_if: ">= 9"
+    compatible_if: "< 4"
+    tolerance: 0.05
+    not_covered: "whether the value was set at birth, other ratios than 38, drifts in the distant past"
