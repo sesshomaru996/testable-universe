@@ -15,7 +15,8 @@ A science publication with a working lab bench. Start with a question a person c
 
 | Concern | Edit here |
 | --- | --- |
-| Header, logo, navigation, language links | `site/src/Header.astro` |
+| Header, logo, navigation, search, language links | `site/src/Header.astro`; search is Starlight’s Pagefind (built site only), Vietnamese strings in `site/src/content/i18n/vi.json` |
+| Article publication dates (homepage order) | `articleDates` in `site/src/data.js` |
 | Footer, grouped links and back to top | `site/src/Footer.astro` |
 | Shell registration and shared CSS | `site/astro.config.mjs` → Starlight components, `site/src/style.css` |
 | Routing, composition, page titles | `site/src/pages/[...path].astro`, `site/src/data.js` |

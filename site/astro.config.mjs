@@ -8,7 +8,7 @@ export default defineConfig({
     title: data.project.name,
     description: data.project.tagline.en,
     locales: Object.fromEntries(Object.entries(data.languages).map(([lang, label]) => [lang === 'en' ? 'root' : lang, { label, lang }])),
-    pagefind: false,
+    pagefind: true,
     favicon: '/orbit.svg',
     tableOfContents: false,
     pagination: false,

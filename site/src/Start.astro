@@ -1,14 +1,19 @@
 ---
 import Verdict from './Verdict.astro';
-import { project, catalogue } from './data.js';
+import { project, catalogue, articleDates } from './data.js';
 import Planet from './Planet.astro';
 import ReaderLinks from './ReaderLinks.astro';
 const { items, ui, lang, base } = Astro.props;
 const lead = items.find(h=>h.tests.some(t=>t.latest));
 const others = items.filter(h=>h!==lead);
 const featured = others.filter((h,i) => others.findIndex(other => other.topic === h.topic) === i).slice(0,3);
-const latest = items.flatMap(h => h.tests.filter(t => t.latest).map(t => ({h,t})))
-  .sort((a,b) => b.t.latest.localeCompare(a.t.latest)).slice(0,6);
+// One row per article or hypothesis, dated by publication or by its newest run.
+const latest = [
+  ...Object.entries(articleDates).map(([path,date]) =>
+    ({ date, kind: ui['new.article'], title: ui['nav.'+path], href: base+path+'/', tests: [] })),
+  ...items.map(h => ({ date: [String(h.registered_on).slice(0,10), ...h.tests.map(t => t.latest ?? '')].sort().at(-1),
+    kind: ui['new.hypothesis']+' · '+h.id, title: h.page.title, lang: h.page.lang, href: h.href, tests: h.tests.filter(t => t.latest) })),
+].sort((a,b) => b.date.localeCompare(a.date)).slice(0,8);
 const icons = {
   see:'M3 5l9-3 9 3v15l-9-3-9 3z M12 2v15',
   rerun:'M2 4h20v16H2z M6 9l3 3-3 3 M12 15h5',
@@ -23,6 +28,14 @@ const icons = {
     <a href={base+'guide/'}>{ui['nav.guide']} →</a>
   </div>
 </div>
+<section>
+  <h2>{ui.latest}</h2>
+  {latest.map(item => <a class="latest" href={item.href}>
+    <b>{item.kind}</b><strong lang={item.lang}>{item.title}</strong>
+    <span>{item.tests.map(t => <Verdict {t}/>)}</span><time datetime={item.date}>{item.date}</time>
+  </a>)}
+</section>
+<ReaderLinks {base} {ui} {lang}/>
 {lead && <section class="spotlight">
   <div>
     <div class="meta"><b>{lead.id}</b> · {catalogue.topics.find(t=>t.id===lead.topic)[lang]}</div>
@@ -64,13 +77,4 @@ const icons = {
     </Tag>;
   })}
 </div>
-</section>
-<ReaderLinks {base} {ui} {lang}/>
-<section>
-  <h2>{ui.latest}</h2>
-  {!latest.length && <p>{ui.empty}</p>}
-  {latest.map(({h,t}) => <a class="latest" href={h.href+'#'+t.id}>
-    <b>{h.id} / {t.id}</b><strong>{h.page.title}</strong>
-    <Verdict {t}/><time>{t.latest}</time>
-  </a>)}
 </section>

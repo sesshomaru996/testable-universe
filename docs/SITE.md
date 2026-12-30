@@ -6,7 +6,7 @@ Static, built from this repository, English first, every page also at `/vi/`. As
 
 | Address | For | Holds |
 | --- | --- | --- |
-| `/` | A first visit | A hypothesis with actual test results, more topics, three starting points, reader articles and the latest verdicts including refutations |
+| `/` | A first visit | What’s new first (articles and hypotheses, newest date first, verdicts including refutations), reader articles, then a hypothesis with test results, more topics and three starting points |
 | `/hypotheses/` | Browsing | The catalogue below |
 | `/h/H-0001/` | One hypothesis | Opening, verdicts, interactive model where available, article and contents, numbers used, test conditions and runs |
 | `/facts/` and `/vi/facts/` | Checking a number | Every shared fact, its source and links to the hypotheses using it |

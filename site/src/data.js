@@ -3,7 +3,13 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { toString } from 'mdast-util-to-string';
 
 export const { project, catalogue, languages, translations, facts } = data;
-export const readerPaths = ['black-holes', 'faster-than-light', 'origin-of-the-universe', 'more-than-one-time', 'matter-or-mind', 'space-and-time', 'relativity'];
+// Publication date of each reader article, newest first. A new article adds one line here.
+export const articleDates = {
+  relativity: '2026-12-29', 'space-and-time': '2026-12-29',
+  'matter-or-mind': '2026-12-28', 'more-than-one-time': '2026-12-28', 'origin-of-the-universe': '2026-12-28',
+  'faster-than-light': '2026-12-27', 'black-holes': '2026-12-27',
+};
+export const readerPaths = Object.keys(articleDates);
 export const paths = ['', 'hypotheses', 'tests', 'rerun', 'submit', 'rules', 'translate', 'facts', 'about', 'guide', ...readerPaths, 'contact', ...data.items.map(h => 'h/'+h.id)];
 
 export function pageUrl(lang, path = '') {
@@ -19,7 +25,7 @@ const extra = {
     noMatch: 'No matches for these filters', copyFailed: 'Copy failed. Copy the selected command manually.',
     contribute: 'Help translate a page', closed: 'New hypothesis submissions are not open yet.',
     statistic: 'Test statistic', modelOnly: 'Model only', single: '1 hypothesis',
-    all: 'All', clear: 'Reset', empty: 'Nothing here yet', latest: 'Latest verdicts',
+    all: 'All', clear: 'Reset', empty: 'Nothing here yet', latest: 'What’s new', 'new.article': 'Article', 'new.hypothesis': 'Hypothesis',
     browse: 'Browse hypotheses', soon: 'Not open yet', minutes: 'min', model: 'Model',
     claim: 'Claim', baseline: 'Baseline', wrong: 'Refuted if', compatible: 'Compatible if',
     tolerance: 'Tolerance', runs: 'Recorded runs', sanity: 'Sanity check', data: 'Data',
@@ -57,7 +63,7 @@ const extra = {
     noMatch: 'Không có kết quả khớp với bộ lọc', copyFailed: 'Không sao chép được. Hãy tự sao chép lệnh đã chọn.',
     contribute: 'Giúp dịch một trang', closed: 'Chưa mở nhận giả thuyết mới.',
     statistic: 'Giá trị thống kê', modelOnly: 'Chỉ trong mô hình',
-    all: 'Tất cả', clear: 'Đặt lại', empty: 'Chưa có gì ở đây', latest: 'Kết luận mới nhất',
+    all: 'Tất cả', clear: 'Đặt lại', empty: 'Chưa có gì ở đây', latest: 'Mới nhất', 'new.article': 'Bài viết', 'new.hypothesis': 'Giả thuyết',
     browse: 'Xem các giả thuyết', soon: 'Chưa mở', minutes: 'phút', model: 'Mô hình',
     claim: 'Mệnh đề', baseline: 'Mốc so sánh', wrong: 'Bị bác nếu', compatible: 'Tương thích nếu',
     tolerance: 'Sai số cho phép', runs: 'Các lần chạy', sanity: 'Kiểm tra đối chiếu', data: 'Dữ liệu',
