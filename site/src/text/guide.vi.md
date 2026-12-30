@@ -1,10 +1,24 @@
 Lần đầu ghé trang, bạn thử mở [H-0001](H-0001) bên cạnh bài hướng dẫn này và tìm câu trả lời cho một câu hỏi: **Phép thử thứ hai xét thêm những gì so với phép thử đầu tiên?** Bạn chưa cần chạy chương trình nào cả.
 
+Bạn không cần đọc hết trang này. Hãy chọn việc bạn muốn làm:
+
+- **Chỉ đọc cho biết:** xem phần **Thử tìm lời giải cho một câu hỏi** và **Đọc một bài về giả thuyết**.
+- **Muốn chạy thử:** tới phần **Chạy lại một phép thử**.
+- **Muốn góp sức:** tới phần **Gửi ý tưởng**, **Dịch một bài** hoặc **Báo lỗi**.
+
 ## Thử tìm lời giải cho một câu hỏi
 
 Ánh sáng không thoát ra được thì làm sao biết ở đó có gì? Hãy bắt đầu với [lỗ đen và lỗ trắng](/vi/black-holes/). Rồi thử gửi lời đáp [nhanh hơn ánh sáng](/vi/faster-than-light/) xem phải nhìn đồng hồ nào.
 
 Đọc về [nguồn gốc vũ trụ](/vi/origin-of-the-universe/) để xem quan sát cho phép lần ngược về quá khứ tới đâu, rồi hỏi [thời gian có thể có nhiều hơn một chiều không](/vi/more-than-one-time/). Sau đó hỏi tiếp [vật chất hay ý thức có trước](/vi/matter-or-mind/). Muốn xem cách hiểu về [không gian và thời gian](/vi/space-and-time/) đã đổi ra sao, hãy đọc bài đó rồi tới bài về [thuyết tương đối](/vi/relativity/).
+
+## Tìm đường trong trang
+
+Đang nhớ một từ mà không nhớ nó ở bài nào? Mở ô tìm kiếm ở đầu trang, hoặc bấm Ctrl K (trên máy Mac là ⌘ K), rồi gõ từ đó. Muốn biết gần đây có gì, bạn xem mục **Mới nhất** ở [trang chủ](/vi/).
+
+Nhiều trang có hình để kéo hoặc bấm chạy. Bạn cứ nghịch thoải mái, vì hình chỉ để hình dung và không ghi lại kết quả nào. Phần chú thích dưới hình nói rõ hình đã giản lược những gì.
+
+Nếu không muốn phải ghé lại để xem có bài mới, bạn có thể [đăng ký nhận bài qua email](/vi/subscribe/). Thư đầu tiên chỉ để xác nhận, và thư báo bài nào cũng có cách ngừng nhận. Ai quen dùng trình đọc tin thì theo dõi [nguồn RSS](/vi/feed.xml).
 
 ## Đọc một bài về giả thuyết
 

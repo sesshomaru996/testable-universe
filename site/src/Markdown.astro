@@ -15,7 +15,7 @@ const tags = { paragraph:'p', strong:'strong', emphasis:'em', listItem:'li', blo
     <tbody>{node.rows.map(row => <tr>{row.map(cell => <td><Astro.self nodes={cell} {names} {base} {ui}/></td>)}</tr>)}</tbody>
   </table></div>;
   const internal = base && node.type==='link' && /^H-[0-9]{4}$/.test(node.url);
-  const link = internal || node.type === 'link' && /^(https?:\/\/|#|\/(?!\/))/.test(node.url);
+  const link = internal || node.type === 'link' && /^(https?:\/\/|mailto:|#|\/(?!\/))/.test(node.url);
   const Tag = link ? 'a' : node.type === 'list' ? (node.ordered ? 'ol':'ul') :
     node.type === 'heading' ? 'h'+Math.max(2,node.depth) : tags[node.type] ?? 'span';
   return <>

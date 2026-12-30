@@ -8,6 +8,12 @@ Trong bài [H-0001](H-0001), bạn có thể lần theo một ý tưởng về s
 
 AI có thể viết ra những lời giải thích nghe rất xuôi tai, nhanh hơn nhiều so với tốc độ người đọc kiểm chứng. Để ai cũng dễ kiểm tra, dự án đặt dự đoán, nguồn số liệu, mã và kết quả cạnh nhau. Kể cả khi dự đoán sai, bạn vẫn xem được toàn bộ quá trình.
 
+## Ai làm trang này?
+
+TestableUniverse là tên chung mà người chủ dự án dùng để đứng tên. Người ấy chọn đề tài, đặt câu hỏi và quyết định bài nào được đăng. Phần tìm tài liệu, viết bài, lập trình và dịch thì AI làm rất nhiều. Bạn nên biết điều này, vì AI có thể viết sai mà câu chữ vẫn trơn tru.
+
+Vì vậy đừng tin một con số chỉ vì nó nằm trên trang. Hãy lần theo [nguồn của nó](/vi/facts/), đọc mã hoặc chạy lại phép thử. Không phải bài nào cũng đã có người đọc lại. Bản dịch nào chưa được người đọc thạo cả hai thứ tiếng đối chiếu thì thường có dòng ghi chú ở đầu trang. Nếu thấy chỗ sai, [bạn báo cho chúng tôi](/vi/contact/) nhé.
+
 ## Bạn có thể làm gì ở đây?
 
 Nếu chỉ muốn tìm hiểu, hãy đọc phần trả lời ngắn rồi xem còn điều gì chưa ai biết. Nếu quen làm việc với số liệu, bạn có thể tìm về [nguồn của từng con số](/vi/facts/) hoặc chỉ ra một giả định chưa hợp lý. Biết lập trình, bạn có thể chạy lại phép thử. Đọc được cả hai thứ tiếng, bạn có thể xem bản dịch có khẳng định điều gì chắc chắn hơn bản gốc không.
@@ -25,6 +31,12 @@ Nếu chỉ muốn tìm hiểu, hãy đọc phần trả lời ngắn rồi xem 
 
 **Riêng phép thử này cho biết gì?** Dự đoán có thể bị bác, chưa phân định được, hoặc phù hợp với số liệu mà vẫn chưa được chứng minh. Ngay cả khi thắng mô hình chuẩn trên số liệu mới, ta cũng chỉ thắng trong lần so sánh ấy. Với [H-0002](H-0002), kết luận chỉ áp dụng trong thế giới mô phỏng. Còn [H-0003](H-0003) vẫn cần một dự đoán cụ thể để biết phải đo gì.
 
+Hai bài về không-thời gian cho thấy hai câu trả lời khác nhau trông ra sao. [H-0008](H-0008) đoán rằng ánh sáng năng lượng cao đi chậm hơn một chút vì không-thời gian có hạt. Phép thử dùng giới hạn mà một nhóm quan sát tia gamma đã công bố. Với những giả định về nguồn phát, giới hạn ấy (độ tin cậy 95%) loại trừ độ trễ lớn như giả thuyết đòi hỏi, nên nhãn ghi **bị bác**. [H-0009](H-0009) nói tốc độ giới hạn thuộc về không-thời gian chứ không riêng của ánh sáng, do đó sóng hấp dẫn cũng phải đi nhanh đúng bằng ánh sáng. Khoảng giá trị đã công bố cho phép hai tốc độ bằng nhau, cũng cho phép chênh nhau rất ít, mà thuyết tương đối rộng vốn đã đoán là bằng nhau. Vì vậy nhãn chỉ là **chưa bị bác, chưa được chứng minh**. Cả hai phép thử đều dựa trên số liệu đã biết từ trước khi đăng ký, nên bạn đừng coi đó là những dự đoán trúng hay trật trước khi có đáp án.
+
+## Còn những hình bấm, kéo được thì sao?
+
+Nhiều trang có hình để bạn tự kéo thanh trượt hoặc bấm chạy. Chúng giúp ta hình dung một ý, giống như quả địa cầu trên bàn giúp hình dung Trái Đất. Dưới hình có ghi phần nào dựa trên vật lý hay số đo, phần nào được giản lược hoặc đặt ra cho dễ nhìn. Dù bạn kéo đến đâu, hình cũng không đưa ra kết luận và không thay đổi kết quả đã ghi của phép thử.
+
 ## Ai quyết định?
 
 Người đóng góp có thể nhờ AI viết bài, lập trình hoặc dịch, nhưng phải nói rõ đã dùng AI nào vào việc gì và tự chịu trách nhiệm. Hiện dự án đã tắt khâu sàng lọc bằng AI. Chủ dự án đọc từng bài gửi đến. Bài được duyệt nghĩa là đúng mẫu, không có nghĩa là ý tưởng đúng.
@@ -33,4 +45,4 @@ Ta không bỏ phiếu để quyết định vũ trụ vận hành ra sao. Phi�
 
 ## Dự án đang ở đâu?
 
-[Danh mục](/vi/hypotheses/) hiện mới có vài giả thuyết. Dự án rất cần người ngoài nhóm [chạy lại phép thử](/vi/rerun/). Kể cả khi chưa chạy được, bạn cho biết mình vướng ở bước nào cũng rất hữu ích. Xem [hướng dẫn](/vi/guide/) để biết cách báo lại.
+[Danh mục](/vi/hypotheses/) gom các giả thuyết theo chủ đề, còn các bài đọc kể lại những gì người ta đã biết về từng câu hỏi lớn. Mục **Mới nhất** ở trang chủ cho bạn thấy bài mới đăng và những lần chạy phép thử gần đây. Phần lớn các phép thử đến nay mới do tác giả chạy, nên dự án rất cần người ngoài nhóm [chạy lại phép thử](/vi/rerun/). Kể cả khi chưa chạy được, bạn cho biết mình vướng ở bước nào cũng rất hữu ích. Xem [hướng dẫn](/vi/guide/) để biết cách báo lại.

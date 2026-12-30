@@ -1,10 +1,24 @@
 For a first visit, open [H-0001](H-0001) alongside this guide. Try answering one question: **what does the second test add to the first?** You don't need to run anything to find out.
 
+You don't need to read all of this. Pick what you want to do:
+
+- **Just read:** see **Explore a question** and **Read a hypothesis**.
+- **Try a run:** go to **Rerun a test**.
+- **Help out:** go to **Send an idea**, **Translate a hypothesis** or **Report a mistake**.
+
 ## Explore a question
 
 How do we know something is there if light cannot escape? Start with [black holes and white holes](/black-holes/). Then try sending a reply [faster than light](/faster-than-light/) and see which clock matters.
 
 Go back to [the origin of the universe](/origin-of-the-universe/) to see how far observations let us rewind, then ask [whether time could have more than one dimension](/more-than-one-time/). After that, ask [whether matter or mind comes first](/matter-or-mind/). To follow how the ideas of [space and time](/space-and-time/) changed, start there, then read how [relativity](/relativity/) works.
+
+## Find your way around
+
+Remember a word but not the page it was on? Open the search box at the top of the page, or press Ctrl K (⌘ K on a Mac), and type it. To see what changed recently, look at **What’s new** on the [home page](/).
+
+Many pages have a figure you can drag or run. Play as much as you like: it is there to help you picture things, and it records no result. The notes under a figure say what it simplifies.
+
+If you'd rather not keep coming back to check, you can [get new publications by email](/subscribe/). The first message only asks you to confirm, and you can unsubscribe whenever you like. If you use a feed reader, follow the [RSS feed](/feed.xml).
 
 ## Read a hypothesis
 
