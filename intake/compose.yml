@@ -46,7 +46,7 @@ services:
       ACCESS_AUD: ${ACCESS_AUD:-}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
     ports:
-      - "127.0.0.1:${ADMIN_PORT:-8788}:8081"
+      - "127.0.0.1:${ADMIN_PORT:-8790}:8081"
     volumes:
       - queue:/data
       - admin:/admin

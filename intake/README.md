@@ -33,7 +33,7 @@ Use the commands above. Compare `show` with current runs and check independence,
 
 ## Private review page (optional)
 
-1. In Cloudflare Access create a self-hosted application for `admin.<domain>` with one Allow policy for exactly one email. Then add the tunnel public hostname `admin.<domain>` → `http://localhost:8788` (or `http://admin:8081` for the Compose tunnel).
+1. In Cloudflare Access create a self-hosted application for `admin.<domain>` with one Allow policy for exactly one email. Then add the tunnel public hostname `admin.<domain>` → `http://localhost:8790` (or `http://admin:8081` for the Compose tunnel).
 2. In `.env` set `ADMIN_URL=https://admin.<domain>`, `ACCESS_TEAM=https://<team>.cloudflareaccess.com` (neither with a trailing slash), `ACCESS_AUD` to the application's AUD tag and `ADMIN_EMAIL` to that email. Missing any one gives 403, even locally. Update as below. Mail now links to the item.
 3. Private notes, ideas and the web action log live only on the admin volume. Questions and decline reasons are **not** private notes. Daily SQLite copies of both databases go to `/admin/backups/` at startup and overnight; copies older than 14 days expire. Keep an off-machine copy.
 

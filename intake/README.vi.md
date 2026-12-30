@@ -33,7 +33,7 @@ Dùng các lệnh trên. Xem `show` để so với các lần chạy hiện hàn
 
 ## Trang duyệt riêng (không bắt buộc)
 
-1. Trong Cloudflare Access, tạo ứng dụng Self-hosted cho `admin.<domain>`, chỉ đặt một quy tắc Allow cho đúng một địa chỉ email. Sau đó thêm tên miền công khai `admin.<domain>` vào đường hầm, trỏ tới `http://localhost:8788` (hoặc `http://admin:8081` nếu dùng đường hầm của Compose).
+1. Trong Cloudflare Access, tạo ứng dụng Self-hosted cho `admin.<domain>`, chỉ đặt một quy tắc Allow cho đúng một địa chỉ email. Sau đó thêm tên miền công khai `admin.<domain>` vào đường hầm, trỏ tới `http://localhost:8790` (hoặc `http://admin:8081` nếu dùng đường hầm của Compose).
 2. Trong `.env`, đặt `ADMIN_URL=https://admin.<domain>`, `ACCESS_TEAM=https://<team>.cloudflareaccess.com` (cả hai không có dấu / cuối), `ACCESS_AUD` là mã AUD của ứng dụng và `ADMIN_EMAIL` là email trên. Thiếu một giá trị thì ngay cả truy cập nội bộ cũng nhận 403. Cập nhật như bên dưới. Thư báo sẽ kèm đường dẫn tới bài.
 3. Chỉ vùng admin lưu ghi chú riêng, ý tưởng và nhật ký thao tác trên web. Câu hỏi và lý do từ chối **không phải** ghi chú riêng. Khi khởi động và mỗi đêm, hệ thống tạo bản sao SQLite trong ngày của cả hai cơ sở dữ liệu ở `/admin/backups/`, xoá bản quá 14 ngày. Giữ thêm bản sao ngoài máy.
 
