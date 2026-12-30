@@ -33,6 +33,8 @@ import spaceEn from '../text/space-and-time.en.md?raw';
 import spaceVi from '../text/space-and-time.vi.md?raw';
 import relativityEn from '../text/relativity.en.md?raw';
 import relativityVi from '../text/relativity.vi.md?raw';
+import lawsEn from '../text/when-were-the-laws-set.en.md?raw';
+import lawsVi from '../text/when-were-the-laws-set.vi.md?raw';
 import contactEn from '../text/contact.en.md?raw';
 import contactVi from '../text/contact.vi.md?raw';
 import rerunText from '../../../docs/RERUN.md?raw';
@@ -60,11 +62,14 @@ const prose = {
   'matter-or-mind': [mindEn, mindVi],
   'space-and-time': [spaceEn, spaceVi],
   relativity: [relativityEn, relativityVi],
+  'when-were-the-laws-set': [lawsEn, lawsVi],
   contact: [contactEn, contactVi],
 };
 const text = prose[path]?.[vi ? 1 : 0];
-const blocks = text && article(text.replace(/\{\{fact\.(\w+)\}\}/g,
-  (_, id) => facts.find(f => f.id === id).display[lang]));
+const blocks = text && article(text
+  .replace(/\{\{fact\.(\w+)\}\}/g, (_, id) => facts.find(f => f.id === id).display[lang])
+  .replace(/\{\{(H-\d{4})\.(T\d+)\.verdict\}\}/g, (_, id, test) =>
+    ctx.items.find(h => h.id === id).tests.find(t => t.id === test).label));
 if (path==='guide') {
   const labels=blocks.find(b=>b.title===(vi?'Hiểu đúng các nhãn':'Decode the labels'));
   if (labels) labels.id='labels';
@@ -86,6 +91,7 @@ const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.
 ---
 <StarlightPage hasSidebar={false} frontmatter={{ title, description, template:'splash' }}>
   {blocks ? <article class="reading prose">
+    {path === 'when-were-the-laws-set' && <p><small>{vi ? 'Tác giả' : 'Author'}: TestableUniverse</small></p>}
     {vi && !['black-holes', 'faster-than-light', 'origin-of-the-universe', 'more-than-one-time', 'matter-or-mind'].includes(path) && <small>{ctx.ui['translation.unchecked']}</small>}
     <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
     {path!=='contact' && <Contents headings={blocks.filter(b => b.depth===2)} {vi}/> }
