@@ -1,23 +1,25 @@
 ---
 // The only footer. The header is Header.astro. astro.config.mjs puts both on every page.
-import { interfaceText, pageUrl } from './data.js';
-const lang = Astro.locals.starlightRoute.lang;
+import { interfaceText, pageUrl, project } from './data.js';
+const { lang, id } = Astro.locals.starlightRoute;
+const fallback = id === '404' ? interfaceText('vi') : null;
 const vi = lang === 'vi';
 const ui = interfaceText(lang);
 const groups = [
-  [vi ? 'Khám phá' : 'Explore', ['hypotheses','facts','tests']],
-  [vi ? 'Tham gia' : 'Participate', ['rerun','submit','translate','subscribe']],
-  [vi ? 'Dự án' : 'Project', ['about','guide','rules','contact']],
+  ['Explore', 'Khám phá', ['hypotheses','facts','tests']],
+  ['Participate', 'Tham gia', ['rerun','submit','translate','subscribe']],
+  ['Project', 'Dự án', ['about','guide','rules','contact']],
 ];
 ---
 <footer>
-  <a class="footer-logo" href={pageUrl(lang)}><img src="/orbit.svg" width="38" height="38" alt=""/>Testable Universe</a>
-  {groups.map(([name,keys]) => <div>
-    <strong>{name}</strong>
-    {keys.map(key => <a href={pageUrl(lang, key)} aria-current={pageUrl(lang, key)===Astro.url.pathname?'page':undefined}>
+  <a class="footer-logo" href={pageUrl(lang)} data-vi={fallback && project.name.vi}><img src="/orbit.svg" width="38" height="38" alt=""/>Testable Universe</a>
+  {groups.map(([name,translation,keys]) => <div>
+    <strong data-vi={fallback && translation}>{vi ? translation : name}</strong>
+    {keys.map(key => <a href={pageUrl(lang, key)} data-vi={fallback && fallback['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
+      aria-current={pageUrl(lang, key)===Astro.url.pathname?'page':undefined}>
       {ui['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
     </a>)}
     {keys.includes('subscribe') && <a href={pageUrl(lang)+'feed.xml'}>RSS</a>}
   </div>)}
-  <a href="#_top">{vi ? 'Đầu trang' : 'Back to top'} ↑</a>
+  <a href="#_top" data-vi={fallback && 'Đầu trang ↑'}>{vi ? 'Đầu trang' : 'Back to top'} ↑</a>
 </footer>

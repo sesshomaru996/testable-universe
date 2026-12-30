@@ -4,12 +4,14 @@ import { project, languages, interfaceText, pageUrl } from './data.js';
 const { lang, id } = Astro.locals.starlightRoute;
 const path = id === '404' ? '' : Astro.url.pathname.slice(pageUrl(lang).length).replace(/\/$/, '');
 const ui = interfaceText(lang);
+const fallback = id === '404' ? interfaceText('vi') : null;
 const links = [['about','about'], ['guide','guide'], ['hypotheses','catalogue'], ['tests','tests'], ['contact','contact']];
 ---
 <div class="bar">
-  <a class="brand" href={pageUrl(lang)}><img src="/orbit.svg" width="36" height="36" alt="" />{project.name[lang]}</a>
+  <a class="brand" href={pageUrl(lang)} data-vi={fallback && project.name.vi}><img src="/orbit.svg" width="36" height="36" alt="" />{project.name[lang]}</a>
   <nav aria-label={lang==='vi'?'Chính':'Main'}>{links.map(([url,key]) =>
-    <a href={pageUrl(lang, url)} aria-current={path === url ? 'page' : (url==='hypotheses' && path.startsWith('h/') || url==='tests' && path==='rerun') ? 'location' : undefined}>{ui['short.'+key] ?? ui['nav.'+key]}</a>
+    <a href={pageUrl(lang, url)} data-vi={fallback && (fallback['short.'+key] ?? fallback['nav.'+key])}
+      aria-current={path === url ? 'page' : (url==='hypotheses' && path.startsWith('h/') || url==='tests' && path==='rerun') ? 'location' : undefined}>{ui['short.'+key] ?? ui['nav.'+key]}</a>
   )}</nav>
   <div class="tools">
     <Search/>
