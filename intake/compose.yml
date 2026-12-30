@@ -1,5 +1,16 @@
+x-service: &service
+  image: ${COMPOSE_PROJECT_NAME}-intake
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 256m
+  pids_limit: 48
+  cpus: 1.0
+  restart: unless-stopped
 services:
   intake:
+    <<: *service
+    pull_policy: build
     build:
       context: ..
       dockerfile: intake/Dockerfile
@@ -17,17 +28,28 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       NOTIFY_TO: ${NOTIFY_TO:-}
       NOTIFY_COMMAND: ${NOTIFY_COMMAND:-}
+      ADMIN_URL: ${ADMIN_URL:-}
     ports:
       - "127.0.0.1:${INTAKE_PORT:-8787}:8080"  # for a tunnel that already runs on this machine
     volumes:
       - queue:/data
-    read_only: true
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    mem_limit: 256m
-    pids_limit: 48
-    cpus: 1.0
-    restart: unless-stopped
+  admin:
+    <<: *service
+    pull_policy: never
+    depends_on: [intake]
+    command: python intake/admin_web.py
+    environment:
+      ADMIN_DIR: /admin
+      DATA_DIR: /data
+      ADMIN_URL: ${ADMIN_URL:-}
+      ACCESS_TEAM: ${ACCESS_TEAM:-}
+      ACCESS_AUD: ${ACCESS_AUD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-8790}:8081"
+    volumes:
+      - queue:/data
+      - admin:/admin
   cloudflared:
     profiles: [tunnel]  # only when the machine has no tunnel of its own
     logging:
@@ -40,3 +62,4 @@ services:
     restart: unless-stopped
 volumes:
   queue:
+  admin:

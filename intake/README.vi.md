@@ -31,15 +31,29 @@ Sao lưu trước khi cập nhật. Khi khởi động, máy chủ tự thay ch�
 
 Dùng các lệnh trên. Xem `show` để so với các lần chạy hiện hành, tự kiểm tra tính độc lập, phần AI hỗ trợ và phép kiểm chuẩn. Không giấu kết quả chỉ vì số khác nhau. Từ chối kèm lý do hoặc duyệt rồi xuất tệp. Trên máy mình, ở thư mục gốc, chạy `python tools/import_result.py ID.json` một lần rồi `python tools/check.py --base HEAD`. Công cụ kiểm tra lại và dùng hàm ghi của run.py, không ghi đè. Xem thay đổi trước khi công khai, sau đó đánh dấu `published ID`. Dựng lại intake khi đăng ký hoặc kết quả trong kho thay đổi.
 
+## Trang duyệt riêng (không bắt buộc)
+
+1. Trong Cloudflare Access, tạo ứng dụng Self-hosted cho `admin.<domain>`, chỉ đặt một quy tắc Allow cho đúng một địa chỉ email. Sau đó thêm tên miền công khai `admin.<domain>` vào đường hầm, trỏ tới `http://localhost:8790` (hoặc `http://admin:8081` nếu dùng đường hầm của Compose).
+2. Trong `.env`, đặt `ADMIN_URL=https://admin.<domain>`, `ACCESS_TEAM=https://<team>.cloudflareaccess.com` (cả hai không có dấu / cuối), `ACCESS_AUD` là mã AUD của ứng dụng và `ADMIN_EMAIL` là email trên. Thiếu một giá trị thì ngay cả truy cập nội bộ cũng nhận 403. Cập nhật như bên dưới. Thư báo sẽ kèm đường dẫn tới bài.
+3. Chỉ vùng admin lưu ghi chú riêng, ý tưởng và nhật ký thao tác trên web. Câu hỏi và lý do từ chối **không phải** ghi chú riêng. Khi khởi động và mỗi đêm, hệ thống tạo bản sao SQLite trong ngày của cả hai cơ sở dữ liệu ở `/admin/backups/`, xoá bản quá 14 ngày. Giữ thêm bản sao ngoài máy.
+
+Để khôi phục, sao lưu cả hai vùng như bên dưới và giữ cả hai dịch vụ ở trạng thái dừng. Thay YYYY-MM-DD bằng cùng một ngày có đủ hai bản sao. Lệnh sau ghi đè cả hai cơ sở dữ liệu. Khởi động lại rồi kiểm tra hàng chờ và ghi chú.
+
+~~~
+docker compose run --rm --no-deps admin sh -ec 'cd /admin/backups; test -s queue-YYYY-MM-DD.sqlite3 && test -s admin-YYYY-MM-DD.sqlite3 || exit 1; cp queue-YYYY-MM-DD.sqlite3 /data/queue.sqlite3; cp admin-YYYY-MM-DD.sqlite3 /admin/admin.sqlite3'
+docker compose start intake admin
+~~~
+
 ## Bảo trì
 
 Dừng nhận bài khi sao lưu toàn bộ vùng dữ liệu. Giữ kín bản sao và xoá các bản quá hạn.
 
 ~~~
 umask 077
-docker compose stop intake
+docker compose stop intake admin
 docker compose cp intake:/data "$HOME/queue-$(date +%Y%m%d-%H%M%S)"
-docker compose start intake
+docker compose cp admin:/admin "$HOME/admin-$(date +%Y%m%d-%H%M%S)"
+docker compose start intake admin
 ~~~
 
 Để cập nhật, sao lưu trước, lấy bản mã đã kiểm tra và chọn lại phiên bản đường hầm. Chạy `docker compose pull cloudflared`, `docker compose build --pull intake` rồi `docker compose up -d`. Kiểm tra lại sức khoẻ dịch vụ. Để tắt, chạy `docker compose down` **không thêm -v** để giữ hàng chờ.

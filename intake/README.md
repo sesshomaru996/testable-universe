@@ -31,15 +31,29 @@ Back up before updating. Startup replaces the old unique index automatically, ke
 
 Use the commands above. Compare `show` with current runs and check independence, AI credit and sanity yourself. Disagreement is not a reason to hide a run. Decline with a reason or approve and export. On your computer, from the repository root, run `python tools/import_result.py ID.json` once, then `python tools/check.py --base HEAD`. The importer rechecks the data and uses run.py’s non-overwriting writer. Review the changes before publication, then mark `published ID`. Rebuild intake when registrations or recorded runs change.
 
+## Private review page (optional)
+
+1. In Cloudflare Access create a self-hosted application for `admin.<domain>` with one Allow policy for exactly one email. Then add the tunnel public hostname `admin.<domain>` → `http://localhost:8790` (or `http://admin:8081` for the Compose tunnel).
+2. In `.env` set `ADMIN_URL=https://admin.<domain>`, `ACCESS_TEAM=https://<team>.cloudflareaccess.com` (neither with a trailing slash), `ACCESS_AUD` to the application's AUD tag and `ADMIN_EMAIL` to that email. Missing any one gives 403, even locally. Update as below. Mail now links to the item.
+3. Private notes, ideas and the web action log live only on the admin volume. Questions and decline reasons are **not** private notes. Daily SQLite copies of both databases go to `/admin/backups/` at startup and overnight; copies older than 14 days expire. Keep an off-machine copy.
+
+To restore, first save both volumes as below. With both services stopped, substitute the same available date for YYYY-MM-DD. This replaces both live databases. Then start both services and check the queue and notes.
+
+~~~
+docker compose run --rm --no-deps admin sh -ec 'cd /admin/backups; test -s queue-YYYY-MM-DD.sqlite3 && test -s admin-YYYY-MM-DD.sqlite3 || exit 1; cp queue-YYYY-MM-DD.sqlite3 /data/queue.sqlite3; cp admin-YYYY-MM-DD.sqlite3 /admin/admin.sqlite3'
+docker compose start intake admin
+~~~
+
 ## Maintenance
 
 Back up the whole queue volume while stopped. Keep copies private and expire old backups.
 
 ~~~
 umask 077
-docker compose stop intake
+docker compose stop intake admin
 docker compose cp intake:/data "$HOME/queue-$(date +%Y%m%d-%H%M%S)"
-docker compose start intake
+docker compose cp admin:/admin "$HOME/admin-$(date +%Y%m%d-%H%M%S)"
+docker compose start intake admin
 ~~~
 
 To update, back up, refresh the trusted repository files and pinned tag, then run `docker compose pull cloudflared`, `docker compose build --pull intake` and `docker compose up -d`. Check health again. To switch off, run `docker compose down` **without -v** to keep the queue.

@@ -7,16 +7,35 @@ from import_result import validate
 
 def compare(body):
     try: h, t = validate(body, hypotheses())
-    except ValueError: return print('No longer valid for the current registration')
+    except ValueError: return 'No longer valid for the current registration'
     r = body['result']
     values = [old['value'] for old in runs(h, t) if old['version'] == h['version']]
     within = all(abs(v - r['value']) <= t['tolerance'] for v in values)
-    print('value:', r['value'], 'recorded:', values, 'tolerance:', t['tolerance'],
-          'within tolerance:', ('yes' if within else 'no') if values else 'unknown',
-          'sanity:', 'ok' if sane(r, t) else 'FAILED')
+    verdict = ('yes' if within else 'no') if values else 'unknown'
+    return (f"value: {r['value']} recorded: {values} tolerance: {t['tolerance']} "
+            f"within tolerance: {verdict} sanity: {'ok' if sane(r, t) else 'FAILED'}")
 
 def visible(value):
     return ''.join(c if c.isprintable() else ascii(c)[1:-1] for c in str(value))
+
+def act(db, cmd, key, text):
+    """With no command, list available actions. Writes require BEGIN IMMEDIATE."""
+    r = db.execute('SELECT state,kind,replied FROM items WHERE id=?', (key,)).fetchone()
+    if not r: raise ValueError('Unknown ID')
+    allowed = []
+    if r['state'] in ('waiting','question'):
+        allowed = ['approve','decline']
+        if r['kind']=='submission' and not r['replied']: allowed.append('ask')
+    if r['state']=='approved': allowed = ['published','decline']
+    if cmd is None: return allowed
+    if cmd not in allowed or (cmd in ('ask','decline') and not text.strip()):
+        raise ValueError('Action not available')
+    if cmd == 'decline':
+        db.execute("UPDATE items SET state='declined', note=?, declined=strftime('%s','now') WHERE id=?", (text, key))
+    elif cmd == 'ask':
+        db.execute("UPDATE items SET state='question', note=? WHERE id=?", (text, key))
+    else:
+        db.execute("UPDATE items SET state=? WHERE id=?", ('approved' if cmd=='approve' else 'public', key))
 
 def main(args):
     cmd, *rest = args or ['']
@@ -35,21 +54,14 @@ def main(args):
             print(r['kind'], state, '(untrusted text)')
             body = json.loads(r['body'])
             for k, v in body.items(): print(visible(k)+':', visible(v))
-            if r['kind'] == 'result': compare(body)
+            if r['kind'] == 'result': print(compare(body))
             if r['report']:
                 print('AI (untrusted; before reply)' if r['replied'] else 'AI (untrusted)')
                 for k, v in json.loads(r['report']).items(): print(k+':', visible(v))
             if r['note']: print('Admin:', visible(r['note']))
             return
         if cmd == 'export' and state == 'approved': return print(r['body'])
-        if cmd == 'published' and state == 'approved':
-            db.execute("UPDATE items SET state='public' WHERE id=?", (key,))
-        elif cmd == 'approve' and state in ('waiting','question'):
-            db.execute("UPDATE items SET state='approved' WHERE id=?", (key,))
-        elif cmd == 'decline' and state in ('waiting','question','approved') and rest[1].strip():
-            db.execute("UPDATE items SET state='declined', note=?, declined=strftime('%s','now') WHERE id=?", (rest[1], key))
-        elif cmd == 'ask' and state in ('waiting','question') and r['kind'] == 'submission' and not r['replied'] and rest[1].strip():
-            db.execute("UPDATE items SET state='question', note=? WHERE id=?", (rest[1], key))
-        else: sys.exit('Action not available')
+        try: act(db, cmd, key, rest[1] if len(rest)>1 else '')
+        except ValueError as e: sys.exit(str(e))
 
 if __name__ == '__main__': main(sys.argv[1:])
