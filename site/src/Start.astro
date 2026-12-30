@@ -4,14 +4,16 @@ import { project, catalogue, articleDates } from './data.js';
 import Planet from './Planet.astro';
 import ReaderLinks from './ReaderLinks.astro';
 const { items, ui, lang, base } = Astro.props;
-const lead = items.find(h=>h.tests.some(t=>t.latest));
-const others = items.filter(h=>h!==lead);
+// Newest registration first; the higher ID wins on the same day.
+const newest = [...items].sort((a,b) => String(b.registered_on).localeCompare(String(a.registered_on)) || b.id.localeCompare(a.id));
+const lead = newest.find(h=>h.tests.some(t=>t.latest));
+const others = newest.filter(h=>h!==lead);
 const featured = others.filter((h,i) => others.findIndex(other => other.topic === h.topic) === i).slice(0,3);
 // One row per article or hypothesis, dated by publication or by its newest run.
 const latest = [
   ...Object.entries(articleDates).map(([path,date]) =>
     ({ date, kind: ui['new.article'], title: ui['nav.'+path], href: base+path+'/', tests: [] })),
-  ...items.map(h => ({ date: [String(h.registered_on).slice(0,10), ...h.tests.map(t => t.latest ?? '')].sort().at(-1),
+  ...newest.map(h => ({ date: [String(h.registered_on).slice(0,10), ...h.tests.map(t => t.latest ?? '')].sort().at(-1),
     kind: ui['new.hypothesis']+' · '+h.id, title: h.page.title, lang: h.page.lang, href: h.href, tests: h.tests.filter(t => t.latest) })),
 ].sort((a,b) => b.date.localeCompare(a.date)).slice(0,8);
 const icons = {
