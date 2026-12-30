@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl
 
 import admin
+import subscribe
 from server import Bounded, database, location, unique
 
 def fetch(url):
@@ -194,6 +195,47 @@ def ideas(db):
 <label>Trạng thái {select('status',STATUS,r['status'])}</label><button name="cmd" value="status">Lưu</button></form></article>'''
     return out
 
+def subscribers(post, data):
+    cmd = data['cmd'] if post else None
+    if cmd not in (None,'send','skip','resume'): raise ValueError
+    # Don't hold a database lock while fetching, or depend on RSS to resume.
+    entries = None
+    if cmd!='resume':
+        try: entries = subscribe.feeds(fetch)
+        except Exception: pass
+    with review(post) as db:
+        pending = db.execute('SELECT count(*) FROM outbox').fetchone()[0]
+        items, stamp = subscribe.fresh(db, entries or [])
+        if not post:
+            rows = db.execute('SELECT * FROM subscribers WHERE confirmed IS NOT NULL ORDER BY confirmed DESC').fetchall()
+            out = f'<p>Còn {pending} thư chờ gửi.</p>'
+            if pending:
+                out += '<form method="post"><button name="cmd" value="resume">Gửi tiếp</button></form>'
+            if entries is None: out += '<p>Không tải được danh sách bài mới. Hãy thử lại sau.</p>'
+            elif not items: out += '<p>Chưa có bài mới.</p>'
+            else:
+                out += '<h2>Bài mới</h2>'
+                for item in items:
+                    out += '<p>'+' · '.join(f'<a href="{esc(u)}">{esc(t)}</a>' for t,u in item.values())+'</p>'
+                out += f'<form method="post"><input type="hidden" name="version" value="{stamp}">'
+                if not pending and rows and subscribe.configured():
+                    out += f'<button name="cmd" value="send">Gửi thư cho {len(rows)} người</button>'
+                out += '<button name="cmd" value="skip">Bỏ qua, không gửi</button></form>'
+            for lang,label in [('vi','Tiếng Việt'),('en','Tiếng Anh')]:
+                group = [r for r in rows if r['language']==lang]
+                out += f'<h2>{label}: {len(group)} người đã xác nhận</h2>'
+                for r in group:
+                    out += f'<p>{esc(r["email"])} · {datetime.fromtimestamp(r["confirmed"]):%d/%m/%Y}</p>'
+            return 200,page(NAV['/subscribers'],out)
+        if cmd!='skip' and not subscribe.configured(): return 503,'Chưa cấu hình gửi thư.'
+        if cmd!='resume':
+            if not items or stamp!=data.get('version') or (cmd=='send' and (pending or subscribe.sending.locked())):
+                return 409,page('Danh sách đã thay đổi','Hãy tải lại trang trước khi thao tác.')
+            subscribe.announce(db,items,cmd=='send')
+        db.execute("INSERT INTO actions VALUES (?,'subscribers',?)",(time.time(),cmd))
+    if cmd!='skip': subscribe.resume(database,location())
+    return 303,'',{'Location':'/subscribers'}
+
 def comments():
     repo = 'sesshomaru996/testable-universe'
     out = ''
@@ -306,11 +348,11 @@ class Handler(BaseHTTPRequestHandler):
             raw = self.rfile.read(int(length))
             if len(raw)!=int(length): return 400,''
             query = raw.decode()
-            if path!='/ideas' and not (item and not item[2]): return 405,''
+            if path not in ('/ideas','/subscribers') and not (item and not item[2]): return 405,''
         data = unique(parse_qsl(query, keep_blank_values=True, errors='strict', max_num_fields=10))
         if path=='/style.css': return 200, Path(__file__).with_name('style.css').read_text('utf-8'), {}, 'text/css'
         if path=='/comments': return 200,page(NAV[path],self.server.feed())
-        if path=='/subscribers': return 200,page(NAV[path],'Sẽ có sau.')
+        if path=='/subscribers': return subscribers(post,data)
         with review(post) as db:
             if path in ('/','/history'): return 200,page(NAV[path],inbox(db,path,data))
             if path=='/ideas':

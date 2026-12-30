@@ -193,6 +193,76 @@ class Tests(unittest.TestCase):
             self.assertEqual(db.execute('SELECT id FROM items').fetchone()[0],KEY)
         with server.database(path('admin',0)) as db: db.execute('SELECT * FROM ideas')
 
+    def test_subscribers(self):
+        path = '/subscribers'
+        self.request('/')  # cache Access keys before mocking RSS
+        os.environ.update(ALLOWED_ORIGIN=URL,MAIL_FROM='news@example.invalid',MAIL_PASSWORD='fake',API_URL=URL)
+        def feed(url):
+            title = 'Bài mới' if '/vi/' in url else 'News &amp; views'
+            return f'<rss><channel><item><title>{title}</title><link>{url[:-8]}{slug}/</link></item></channel></rss>'.encode()
+        self.fetch.side_effect = feed
+        slug = 'first'
+        with web.review(True) as db:
+            db.executemany('INSERT INTO subscribers VALUES (?,?,?,?,0)',
+                           [('a&b@example.invalid','en','one',1),('b@example.invalid','vi','t'*43,2),
+                            ('pending@example.invalid','vi','three',None)])
+        def form(cmd):
+            text = self.request(path)
+            self.assertIn('a&amp;b@example.invalid',text)
+            self.assertNotIn('pending@example.invalid',text)
+            self.assertIn('News &amp; views',text)
+            self.assertIn('Gửi thư cho 2 người',text)
+            return dict(cmd=cmd,version=re.search('name="version" value="(.*?)"',text)[1])
+        old = form('send')
+        slug = 'second'
+        self.request(path,403,old,origins=())
+        self.request(path,409,old)
+        self.request(path,303,form('skip'))
+        self.assertNotIn('Gửi thư cho',self.request(path))
+        slug = 'first'
+        sent = []
+        started, release = threading.Event(), threading.Event()
+        def deliver(mail):
+            started.set()
+            release.wait(3)
+            if len(sent)==1 and not failed.is_set():
+                failed.set()
+                raise TimeoutError
+            sent.append(mail)
+        failed = threading.Event()
+        def wait():
+            self.assertTrue(web.subscribe.sending.acquire(timeout=4))
+            web.subscribe.sending.release()
+        with patch.object(server.smtplib,'SMTP_SSL') as smtp:
+            smtp.return_value.__enter__.return_value.send_message.side_effect = deliver
+            self.request(path,303,old)
+            try:
+                self.assertTrue(started.wait(3))
+                self.request(path,303,dict(cmd='resume'))
+                smtp.assert_called_once()
+            finally: release.set()
+            wait()
+            self.assertTrue(failed.is_set())
+            self.request(path,409,old)
+            self.fetch.side_effect = TimeoutError
+            text = self.request(path)
+            self.assertIn('Không tải được',text)
+            self.assertIn('Còn 1 thư',text)
+            self.request(path,303,dict(cmd='resume'))
+            wait()
+            self.assertEqual(smtp.call_count,2)
+        self.assertEqual(len(sent),2)
+        self.assertIn(URL+'/first/',sent[0].get_content())
+        self.assertIn('Bài mới',sent[1].get_content())
+        self.assertIn(URL+'/vi/first/',sent[1].get_content())
+        self.assertIn(URL+'/vi/subscribe/#unsubscribe='+'t'*43,sent[1].get_content())
+        header = 'List-Unsubscribe: <'+URL+'/v1/unsubscribe/'+'t'*43+'>'
+        self.assertIn(header.encode(),sent[1].as_bytes().splitlines())
+        self.assertEqual(sent[1]['List-Unsubscribe-Post'],'List-Unsubscribe=One-Click')
+        with web.review() as db:
+            self.assertFalse(db.execute('SELECT * FROM outbox').fetchall())
+            self.assertEqual([r[0] for r in db.execute('SELECT action FROM actions')],['skip','send','resume','resume'])
+
     def test_comments(self):
         self.fetch.side_effect = [self.fetch.return_value,
             b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>News</title><link href="https://github.com/a"/></entry></feed>',

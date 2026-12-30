@@ -1,0 +1,99 @@
+---
+import Verification from './Verification.astro';
+import { project } from './data.js';
+const { lang } = Astro.props;
+const vi = lang==='vi';
+const { url, turnstile } = project.intake;
+const words = vi ? {
+  confirm:'Xác nhận đăng ký', unsubscribe:'Ngừng nhận thư', sending:'Đang gửi…',
+  sent:'Nếu bạn chưa xác nhận, hãy tìm thư của Testable Universe trong hộp thư, kể cả mục thư rác.',
+  confirmed:'Bạn đã xác nhận. Khi có bài mới, chúng tôi sẽ gửi thư cho bạn.',
+  removed:'Bạn đã ngừng nhận thư. Chúng tôi đã xoá địa chỉ của bạn khỏi danh sách.',
+  403:'Chưa xác minh được. Bạn thử lại nhé.',
+  404:'Liên kết này không còn hiệu lực. Nếu vẫn muốn nhận bài, bạn có thể đăng ký lại.',
+  422:'Bạn kiểm tra lại địa chỉ email nhé.',
+  429:'Bạn đã thử nhiều lần. Hãy thử lại sau một giờ.',
+  503:'Chúng tôi chưa mở đăng ký hoặc đang bận. Bạn thử lại sau nhé.',
+  down:'Chưa kết nối được. Bạn kiểm tra đường truyền rồi thử lại nhé.',
+} : {
+  confirm:'Confirm my subscription', unsubscribe:'Unsubscribe', sending:'Sending…',
+  sent:'If you haven’t confirmed yet, look for an email from Testable Universe. Check your spam folder too.',
+  confirmed:'You’re subscribed. We’ll email you when we publish something new.',
+  removed:'You’ve unsubscribed. We’ve deleted your address from the list.',
+  403:'Verification didn’t finish. Please try again.',
+  404:'This link is no longer valid. You can sign up again if you’d like to receive updates.',
+  422:'Please check your email address.',
+  429:'Too many attempts. Please try again in an hour.',
+  503:'Subscriptions aren’t open yet or the service is busy. Please try again later.',
+  down:'We couldn’t connect. Please check your connection and try again.',
+};
+---
+<div class="reading">
+  <p>{vi
+    ? 'Bạn muốn biết khi nào có bài viết hay giả thuyết mới? Chúng tôi sẽ gửi đường dẫn đến bài bằng tiếng Việt. Thư đầu tiên chỉ để bạn xác nhận đăng ký trong vòng 48 giờ.'
+    : 'Would you like to know when a new article or hypothesis comes out? We’ll send you a link in English. The first email asks you to confirm within 48 hours.'}</p>
+  <p>{vi
+    ? 'Chúng tôi chỉ lưu địa chỉ email và ngôn ngữ bạn chọn để báo khi có bài mới. Khi bạn ngừng nhận thư, chúng tôi xoá địa chỉ của bạn khỏi danh sách.'
+    : 'We keep only your email address and language, and use them only to tell you about new articles and hypotheses. When you unsubscribe, we delete your address from the list.'}</p>
+  {url && turnstile ? <div class="intake" id="updates" data-url={url} data-words={JSON.stringify(words)}>
+    <noscript>{vi?'Hãy bật JavaScript để đăng ký hoặc ngừng nhận thư.':'Enable JavaScript to subscribe or unsubscribe.'}</noscript>
+    <form method="post">
+      <p><label for="email">{vi?'Địa chỉ email':'Email address'}</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required/></p>
+      <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"/></label></p>
+      <input type="hidden" name="language" value={lang}/>
+      <Verification {lang}/>
+      <button disabled>{vi?'Gửi thư xác nhận':'Send confirmation email'}</button>
+    </form>
+    <button type="button" hidden></button>
+    <div role="status"></div>
+  </div> : <aside>{vi?'Chưa mở đăng ký nhận bài qua email.':'Email subscriptions aren’t open yet.'}</aside>}
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('#updates');
+  if (root) {
+    const words = JSON.parse(root.dataset.words!), api = root.dataset.url!.replace(/\/$/, '')+'/v1/subscriptions';
+    const form = root.querySelector('form')!, submit = form.querySelector('button')!;
+    const action = root.querySelector<HTMLButtonElement>('button[type=button]')!, box = root.querySelector('[role=status]')!;
+    function show() {
+      const match = /^#(confirm|unsubscribe)=([\w-]+)$/.exec(location.hash);
+      form.hidden = !!match;
+      action.hidden = !match;
+      box.textContent = '';
+      if (match) {
+        const [,cmd,token] = match;
+        action.textContent = words[cmd];
+        action.onclick = () => send(action, { token }, cmd);
+      }
+    }
+    async function send(button, data, cmd='') {
+      const hash = location.hash;
+      button.disabled = true;
+      box.textContent = words.sending;
+      try {
+        const r = await fetch(api+(cmd ? '/'+cmd : ''), {
+          method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(data)
+        });
+        if (hash!==location.hash) return;
+        if (!r.ok) box.textContent = words[r.status] ?? words.down;
+        else {
+          action.hidden = true;
+          form.hidden = true;
+          box.textContent = cmd==='confirm' ? words.confirmed : cmd ? words.removed : words.sent;
+        }
+      } catch {
+        if (hash===location.hash) box.textContent = words.down;
+      } finally {
+        button.disabled = false;
+        if (!cmd) window.turnstile?.reset();
+      }
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      const { email, language, website, 'cf-turnstile-response': human } = Object.fromEntries(new FormData(form));
+      send(submit, { email, language, website, human });
+    };
+    submit.disabled = false;
+    addEventListener('hashchange', show); show();
+  }
+</script>

@@ -8,6 +8,6 @@ COPY languages/ languages/
 COPY i18n/ i18n/
 COPY catalogue/ catalogue/
 COPY project.yml .
-COPY intake/server.py intake/admin.py intake/admin_web.py intake/style.css intake/
+COPY intake/server.py intake/subscribe.py intake/admin.py intake/admin_web.py intake/style.css intake/
 USER 10001:10001
 CMD ["python", "intake/server.py"]

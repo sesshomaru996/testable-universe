@@ -11,6 +11,7 @@ Static, built from this repository, English first, every page also at `/vi/`. As
 | `/h/H-0001/` | One hypothesis | Opening, verdicts, interactive model where available, article and contents, numbers used, test conditions and runs |
 | `/facts/` and `/vi/facts/` | Checking a number | Every shared fact, its source and links to the hypotheses using it |
 | `/tests/` | Someone with half an hour | Tests waiting for a run, shortest first, with commands and optional independent result submission |
+| `/subscribe/` | Readers | Email updates for new articles and hypotheses, confirmation and unsubscribe. RSS at `/feed.xml` and `/vi/feed.xml` |
 | `/submit/` | Someone with an idea | Grouped form, privacy, review and alternatives |
 | `/rules/` | Contributors | RULES.md |
 | `/translate/` | Translators | State of each language, both routes |

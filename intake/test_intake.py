@@ -24,7 +24,7 @@ class Tests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, folder)
         env = patch.dict(os.environ, DATA_DIR=str(folder), INTAKE_TEST='1', TURNSTILE_SECRET='',
                          TRUST_CF='0', ALLOWED_ORIGIN=ORIGIN, SCREEN_URL='', KEEPER_TOKENS='',
-                         SMTP_USER='', SMTP_PASSWORD='', NOTIFY_TO='', NOTIFY_COMMAND='')
+                         MAIL_PASSWORD='', MAIL_FROM='', SMTP_USER='', SMTP_PASSWORD='', NOTIFY_TO='', NOTIFY_COMMAND='')
         env.start()
         self.addCleanup(env.stop)
         # These throwaway databases need no power-loss protection.
@@ -93,6 +93,64 @@ class Tests(unittest.TestCase):
         r = next(r for r in runs(h, t) if r['version'] == h['version'])
         return dict(hypothesis=i, human='fake', website='',
                     result=dict(r, runner=dict(human=name, ai='none'), independent_of_author=True))
+
+    def test_subscription(self):
+        path = '/v1/subscriptions'
+        data = dict(email='Reader+1@example.invalid', language='vi', website='', human='fake')
+        self.request(path,data,503)
+        os.environ.update(MAIL_FROM='news@example.invalid',MAIL_PASSWORD='fake')
+        self.assertTrue(self.request('/v1/health')['subscribe'])
+        sent = threading.Event()
+        with patch.object(server.smtplib,'SMTP_SSL') as smtp:
+            mail = smtp.return_value.__enter__.return_value.send_message
+            mail.side_effect = lambda m: sent.set()
+            self.assertEqual(self.request(path,dict(data,website='trap'),202),{})
+            self.assertEqual(self.request(path,data,202),{})
+            self.assertTrue(sent.wait(3))
+            msg = mail.call_args.args[0]
+            self.assertEqual(msg['To'],data['email'].lower())
+            token = msg.get_content().split(ORIGIN+'/vi/subscribe/#confirm=')[1].strip()
+            self.assertEqual(self.request(path,data,202),{})
+            self.request(path+'/confirm',dict(token='unknown'),404)
+            self.request(path+'/confirm',dict(token=token))
+            with server.database(server.location()) as db:
+                self.assertTrue(db.execute('SELECT confirmed FROM subscribers').fetchone()[0])
+                db.execute('UPDATE subscribers SET sent=0')
+                db.execute("INSERT INTO outbox SELECT email,'[]' FROM subscribers")
+            self.assertEqual(self.request(path,dict(data,language='en'),202),{})
+            self.request(path,data,429)
+            mail.assert_called_once()
+        self.request(path+'/unsubscribe',dict(token=token))
+        self.request(path+'/unsubscribe',dict(token=token),404)
+        with server.database(server.location()) as db:
+            self.assertFalse(db.execute('SELECT * FROM outbox').fetchall())
+
+    def test_subscription_limits(self):
+        path = '/v1/subscriptions'
+        os.environ.update(MAIL_FROM='news@example.invalid',MAIL_PASSWORD='fake',TRUST_CF='1')
+        data = dict(email='reader@example.invalid',language='en',human='fake')
+        with patch.object(server.subscribe,'confirmation') as send:
+            for i,address in enumerate(['bad',[], 'a@b..cz','a@-b.cz','a b','a,b','a"','<x>','a\n','é','a'*255]):
+                self.request(path,dict(data,email=address+'@example.invalid' if i>=4 else address),422,
+                             {'CF-Connecting-IP':str(i)})
+            self.request(path,dict(data,language='fr'),422)
+            with patch.object(server,'verify',return_value=False): self.request(path,data,403)
+            for i in range(31):
+                self.request(path,dict(data,email=str(i)+data['email']),503 if i==30 else 202,
+                             {'CF-Connecting-IP':'reader'+str(i)})
+            self.assertEqual(send.call_count,30)
+        token = send.call_args.args[2]
+        click = '/v1/unsubscribe/'+token
+        headers = {'Content-Type':'application/x-www-form-urlencoded'}
+        self.request(click,status=404)
+        self.request(click,b'no',400,headers)
+        self.request(click,b'List-Unsubscribe=One-Click',200,headers)
+        self.request(click,b'List-Unsubscribe=One-Click',404,headers)
+        with server.database(server.location()) as db:
+            db.execute('UPDATE subscribers SET sent=0')
+            db.execute('UPDATE subscribers SET confirmed=1 WHERE rowid=1')
+            server.cleanup(db)
+            self.assertEqual(db.execute('SELECT count(*) FROM subscribers').fetchone()[0],1)
 
     def test_result_review_and_import(self):
         data = self.rerun()
@@ -236,7 +294,7 @@ class Tests(unittest.TestCase):
         os.environ['TRUST_CF'] = '1'
         for i in range(9):
             self.send(author=str(i), headers={'CF-Connecting-IP':f'192.0.2.{i}'})
-        self.assertEqual(self.request('/v1/health'), {'waiting':9, 'open':False})
+        self.assertEqual(self.request('/v1/health'), {'waiting':9, 'open':False, 'subscribe':False})
         self.send(503)
 
     def test_failure(self):

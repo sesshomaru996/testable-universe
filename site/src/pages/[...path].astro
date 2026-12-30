@@ -7,6 +7,7 @@ import Facts from '../Facts.astro';
 import Detail from '../Detail.astro';
 import Tests from '../Tests.astro';
 import Start from '../Start.astro';
+import Subscribe from '../Subscribe.astro';
 import Submit from '../Submit.astro';
 import Rules from '../Rules.astro';
 import Translate from '../Translate.astro';
@@ -102,6 +103,7 @@ const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.
       </>)}
     </div> :
     path==='facts' ? <Facts {...ctx}/> :
+    path==='subscribe' ? <Subscribe {...ctx}/> :
     path==='submit' ? <>
       {project.intake.url && project.intake.turnstile && <noscript><aside>
         {vi ? 'Cần bật JavaScript để gửi bài qua biểu mẫu.' : 'Enable JavaScript to submit the form.'}

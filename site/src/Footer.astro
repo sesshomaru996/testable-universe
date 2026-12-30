@@ -6,7 +6,7 @@ const vi = lang === 'vi';
 const ui = interfaceText(lang);
 const groups = [
   [vi ? 'Khám phá' : 'Explore', ['hypotheses','facts','tests']],
-  [vi ? 'Tham gia' : 'Participate', ['rerun','submit','translate']],
+  [vi ? 'Tham gia' : 'Participate', ['rerun','submit','translate','subscribe']],
   [vi ? 'Dự án' : 'Project', ['about','guide','rules','contact']],
 ];
 ---
@@ -17,6 +17,7 @@ const groups = [
     {keys.map(key => <a href={pageUrl(lang, key)} aria-current={pageUrl(lang, key)===Astro.url.pathname?'page':undefined}>
       {ui['nav.'+(key==='hypotheses' ? 'catalogue' : key)]}
     </a>)}
+    {keys.includes('subscribe') && <a href={pageUrl(lang)+'feed.xml'}>RSS</a>}
   </div>)}
   <a href="#_top">{vi ? 'Đầu trang' : 'Back to top'} ↑</a>
 </footer>
