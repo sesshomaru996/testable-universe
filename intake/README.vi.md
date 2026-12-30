@@ -12,6 +12,8 @@ Chạy các lệnh trong thư mục `intake/` trên N100 có Docker Compose và 
 
 **Gửi email khi có bài chờ.** Điền `SMTP_USER` và `SMTP_PASSWORD` (với Gmail là mật khẩu ứng dụng), và `NOTIFY_TO` nếu muốn gửi tới hộp thư khác. `SMTP_HOST` và `SMTP_PORT` mặc định là Gmail qua TLS. `NOTIFY_COMMAND` là lệnh ghi trong thư, có `{action}` và `{id}`. Thư không chứa chữ nào của người gửi.
 
+**Sửa `.env` sau này:** `bash set-env.sh` hỏi các giá trị gửi thư và trang quản lý (hoặc ghi tên: `bash set-env.sh MAIL_PASSWORD`), ẩn khoá khi gõ rồi khởi động lại dịch vụ.
+
 ## Nhận bài qua email
 
 Tạo tài khoản Resend. Thêm các bản ghi DNS mà Resend yêu cầu vào Cloudflare để xác minh tên miền gửi thư. Trong `.env`, đặt `MAIL_FROM` là địa chỉ thuộc tên miền đó, `MAIL_PASSWORD` là khoá API của Resend. Giữ mặc định `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER` để gửi qua TLS. Đặt `API_URL=https://api.<domain>` để người đọc có thể huỷ đăng ký bằng một lần bấm. Chạy lại `docker compose up -d --build` rồi kiểm tra health có `"subscribe":true`. Thư báo cho chủ dự án vẫn dùng `SMTP_*`.

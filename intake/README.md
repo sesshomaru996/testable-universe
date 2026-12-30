@@ -12,6 +12,8 @@ Run these commands in `intake/` on the N100 with Docker Compose and BuildKit. No
 
 **Mail when something waits.** Set `SMTP_USER` and `SMTP_PASSWORD` (for Gmail, an app password), and `NOTIFY_TO` if the mail should go elsewhere. `SMTP_HOST` and `SMTP_PORT` default to Gmail over TLS. `NOTIFY_COMMAND` is the command shown in the mail, with `{action}` and `{id}`. The mail carries no submitted text.
 
+**Changing `.env` later:** `bash set-env.sh` asks for the mail and admin-page settings (or pass names: `bash set-env.sh MAIL_PASSWORD`), hides secrets and restarts the services.
+
 ## Email updates
 
 Create a Resend account and verify the sending domain by adding the DNS records Resend shows in Cloudflare. In `.env` set `MAIL_FROM` to an address on that domain and `MAIL_PASSWORD` to the Resend API key. Leave the SMTP-over-TLS defaults for `MAIL_HOST`, `MAIL_PORT` and `MAIL_USER`. Set `API_URL=https://api.<domain>` for one-click unsubscribe. Rebuild with `docker compose up -d --build`; check that health shows `"subscribe":true`. Owner notifications still use `SMTP_*`.
