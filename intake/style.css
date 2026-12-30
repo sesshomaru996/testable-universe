@@ -72,13 +72,14 @@ nav a[aria-current], button { background: var(--mint); border-color: var(--mint)
 button { cursor: pointer; font-weight: 650; }
 button:hover { filter: brightness(1.12); }
 .actions button { width: 100%; }
-button:is([value=note], [value=ask], [value=idea]) { background: transparent; color: var(--mint); }
+button:is([value=note], [value=ask], [value=idea], [value=skip]) { background: transparent; color: var(--mint); }
 button[value=decline] { color: var(--coral); border-color: var(--coral); background: #ffa59110; }
 @media (max-width: 22rem) {
   form:not([method]) { grid-template-columns: 1fr 1.25fr; }
   form:not([method]) button { grid-column: 1 / -1; }
 }
 
-table { display: block; overflow-x: auto; border-spacing: 0; padding: 0; text-align: left; }
-th, td { padding: .75rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table { width: 100%; border-spacing: 0; padding: .25rem 0; text-align: left; }
+th, td { padding: .75rem .8rem; border-bottom: 1px solid var(--line); }
+td:last-child, th:last-child { white-space: nowrap; }
 dd[data-field=id], dd[data-field=hypothesis], dd[data-field=test], code, time { font-family: var(--mono); }

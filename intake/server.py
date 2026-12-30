@@ -5,9 +5,11 @@ from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from socketserver import TCPServer
+from urllib.parse import parse_qsl
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import subscribe
 from common import hypotheses
 from import_result import LIMIT, unique, validate
 from screen import ask, machine, screen
@@ -31,6 +33,7 @@ def location():
     return Path(os.environ['DATA_DIR']) / 'queue.sqlite3'
 
 def cleanup(db):
+    db.execute('DELETE FROM subscribers WHERE confirmed IS NULL AND sent <= ?', (time.time()-2*DAY,))
     db.execute("DELETE FROM items WHERE state='declined' AND declined <= ?", (time.time()-90*DAY,))
     db.execute('DELETE FROM hits WHERE stamp <= ?', (time.time()-3600,))
 
@@ -108,6 +111,10 @@ class Intake(Bounded):
                 CREATE UNIQUE INDEX IF NOT EXISTS open_result ON items(
                     author, json_extract(body,'$.hypothesis'), json_extract(body,'$.result.test'))
                     WHERE kind='result' AND state NOT IN ('public','declined');
+                CREATE TABLE IF NOT EXISTS subscribers(
+                    email TEXT PRIMARY KEY, language TEXT, token TEXT UNIQUE, confirmed REAL, sent REAL);
+                CREATE TABLE IF NOT EXISTS announced(url TEXT PRIMARY KEY, stamp REAL);
+                CREATE TABLE IF NOT EXISTS outbox(email TEXT PRIMARY KEY, items TEXT);
                 CREATE TABLE IF NOT EXISTS hits(address BLOB, stamp REAL);
                 CREATE INDEX IF NOT EXISTS expiry ON hits(stamp);
                 CREATE INDEX IF NOT EXISTS by_address ON hits(address);
@@ -189,12 +196,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == 'OPTIONS': return 200, {}
         secret = os.getenv('TURNSTILE_SECRET')
         enabled = bool(secret) or os.getenv('INTAKE_TEST') == '1'
+        subscriptions = enabled and subscribe.configured()
         match = ITEM.fullmatch(self.path)
         if self.command == 'GET':
             with database(self.server.path) as db:
                 if self.path == '/v1/health':
                     n = waiting(db)
-                    return 200, {'open': enabled and n <= 8, 'waiting': n}
+                    return 200, {'open': enabled and n <= 8, 'waiting': n, 'subscribe': subscriptions}
                 if match and not match[2]:
                     row = db.execute("SELECT state,note,report FROM items WHERE id=? AND kind='submission'", (match[1],)).fetchone()
                     if row:
@@ -211,6 +219,14 @@ class Handler(BaseHTTPRequestHandler):
         length = self.headers['Content-Length']
         if not re.fullmatch('[0-9]+', length): return 400, 'invalid length'
         if len(length) > 5 or int(length) > LIMIT: return 413, 'too large'
+        click = re.fullmatch(r'/v1/unsubscribe/([\w-]+)', self.path, re.ASCII)
+        if click:
+            if 'Origin' in self.headers: return 403, 'forbidden'
+            if self.headers.get_content_type() != 'application/x-www-form-urlencoded': return 415, 'form required'
+            raw = self.rfile.read(int(length))
+            if len(raw)!=int(length) or not raw.isascii(): return 400, 'invalid form'
+            if parse_qsl(raw.decode(), keep_blank_values=True)!=[('List-Unsubscribe','One-Click')]: return 400, 'invalid form'
+            with database(self.server.path, True) as db: return subscribe.action(db, 'unsubscribe', click[1])
         if self.headers.get_content_type() != 'application/json': return 415, 'JSON required'
         try:
             raw = self.rfile.read(int(length))
@@ -221,10 +237,13 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(data, dict): return 422, ['expected an object']
         if self.path == '/v1/translations': return self.translation(data)
         if match and match[2]: return self.submit(data.get('submission', data), match[1])
-        if self.path not in ('/v1/submissions', '/v1/results'): return 404, 'not found'
-        kind = 'result' if self.path == '/v1/results' else 'submission'
-        if not enabled: return 503, 'closed'
-        if data.get('website'): return 202, {'id': secrets.token_urlsafe(16)}
+        if self.path in ('/v1/subscriptions/confirm', '/v1/subscriptions/unsubscribe'):
+            with database(self.server.path, True) as db:
+                return subscribe.action(db, self.path.split('/')[-1], data.get('token'))
+        kind = {'/v1/submissions':'submission', '/v1/results':'result', '/v1/subscriptions':'subscription'}.get(self.path)
+        if not kind: return 404, 'not found'
+        if not enabled or (kind=='subscription' and not subscriptions): return 503, 'closed'
+        if data.get('website'): return 202, {} if kind=='subscription' else {'id': secrets.token_urlsafe(16)}
         address = self.client_address[0]
         if os.getenv('TRUST_CF') == '1': address = self.headers.get('CF-Connecting-IP') or address
         digest = hmac.digest(self.server.salt, address.encode(), 'sha256')
@@ -235,6 +254,11 @@ class Handler(BaseHTTPRequestHandler):
             if waiting(db, kind) > 8: return 503, 'closed'
             db.execute('INSERT INTO hits VALUES (?,?)', (digest, time.time()))
         if not verify(secret, data.get('human')): return 403, 'human check failed'
+        if kind == 'subscription':
+            with database(self.server.path, True) as db:
+                code, token = subscribe.register(db, data.get('email'), data.get('language'))
+            if token: subscribe.confirmation(data['email'].lower(), data['language'], token)
+            return code, {}
         if kind == 'result': return self.result(data)
         return self.submit(data.get('submission'))
 

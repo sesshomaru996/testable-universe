@@ -6,6 +6,7 @@
 !catalogue/
 !project.yml
 !intake/server.py
+!intake/subscribe.py
 !intake/admin.py
 !intake/admin_web.py
 !intake/style.css
