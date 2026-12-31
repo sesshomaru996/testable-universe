@@ -11,7 +11,11 @@ const missing = [...pages].filter(p => !existsSync(new URL(`./src/figures/${p}.j
 if (missing.length) throw Error('Pages without an illustration: ' + missing.join(', '));
 
 const ctx = new Proxy({}, { get: (o, k) => k in o ? o[k] : (o[k] = k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} })) });
-for (const name of pages) {
+const files = readdirSync(new URL('./src/figures/', import.meta.url)).map(f => f.slice(0, -3));
+for (const f of readdirSync(new URL('./src/text/', import.meta.url)))
+  for (const [, mark] of readFileSync(new URL('./src/text/' + f, import.meta.url), 'utf8').matchAll(/\]\(#figure-([\w-]+)\)/g))
+    if (mark !== 'main' && !files.includes(f.split('.')[0] + '.' + mark)) throw Error(f + ': no figure ' + mark);
+for (const name of files) {
   const { default: f } = await import(`./src/figures/${name}.js`);
   const params = Object.fromEntries((f.controls ?? []).map(c => [c.id, c.value]));
   // Also run every control at both ends, so an extreme setting cannot break the drawing.
@@ -30,4 +34,4 @@ for (const name of pages) {
   }
   f.check();
 }
-console.log('Illustrations OK:', pages.size);
+console.log('Illustrations OK:', files.length);

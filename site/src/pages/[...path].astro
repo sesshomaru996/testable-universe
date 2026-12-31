@@ -74,6 +74,22 @@ if (path==='guide') {
   const labels=blocks.find(b=>b.title===(vi?'Hiểu đúng các nhãn':'Decode the labels'));
   if (labels) labels.id='labels';
 }
+// Two plain-markdown conventions, so translations need no HTML (docs/PAGES.md, "Figures"):
+// a paragraph that is only a link to #figure-<name> places a figure there ("main" is the page's own file),
+// and a ### heading "Where it comes from: …" folds what follows until the next heading or ---.
+const parts = [];
+let fold;
+for (const node of blocks?.slice(1) ?? []) {
+  const only = node.type === 'paragraph' && node.children.length === 1 && node.children[0];
+  const figure = only && only.type === 'link' && only.url.startsWith('#figure-') && only.url.slice(8);
+  const opens = node.type === 'heading' && node.depth === 3 && /^(Where it comes from|Từ đâu ra):/.test(toString(node));
+  if (figure || opens || node.type === 'heading' || node.type === 'thematicBreak') fold = null;
+  if (figure) parts.push({ figure: figure === 'main' ? path : `${path}.${figure}` });
+  else if (opens) parts.push(fold = { summary: toString(node), id: node.id, nodes: [] });
+  else if (fold) fold.nodes.push(node);
+  else parts.push({ nodes: [node] });
+}
+const placed = parts.some(p => p.figure === path);
 const h = ctx.items.find(item => path === 'h/'+item.id);
 const rerun = path==='rerun' && article(rerunText.split(/^---\r?$/m)[lang==='vi' ? 1 : 0]);
 const [heading, ...sections] = (lang==='vi' ? rulesVi : rulesEn).trim().split(/\r?\n(?=[A-Z]\. )/);
@@ -94,8 +110,10 @@ const description = h ? (h.page.lang === lang ? h.summary : ctx.ui['translation.
     {path === 'when-were-the-laws-set' && <p><small>{vi ? 'Tác giả' : 'Author'}: TestableUniverse</small></p>}
     <Markdown nodes={blocks.slice(0,1)} {...ctx}/>
     {path!=='contact' && <Contents headings={blocks.filter(b => b.depth===2)} {vi}/> }
-    <Figure name={path} {lang}/>
-    <Markdown nodes={blocks.slice(1)} {...ctx}/>
+    {!placed && <Figure name={path} {lang}/>}
+    {parts.map(p => p.figure ? <Figure name={p.figure} {lang}/> :
+      p.summary ? <details class="derive" id={p.id}><summary>{p.summary}</summary><Markdown nodes={p.nodes} {...ctx}/></details> :
+      <Markdown nodes={p.nodes} {...ctx}/>)}
   </article> :
     rerun ? <div class="reading"><Contents headings={rerun.filter(b => b.depth===2)} {vi}/><Markdown nodes={rerun.slice(1)}/><p><a href={ctx.base+'tests/'}>{ctx.ui['nav.tests']} →</a></p></div> :
     path==='rules' ? <div class="reading">

@@ -396,3 +396,7 @@ header.header {border-bottom:1px solid transparent;
   box-shadow:0 2px 12px color-mix(in srgb,var(--blue) 12%,transparent)}
 .bar nav a {border-bottom:0}
 .bar nav [aria-current] {text-shadow:0 0 12px color-mix(in srgb,var(--mint) 55%,transparent)}
+
+.derive { margin: 1.5rem 0; padding: .8rem 1.1rem; border: 1px solid var(--line); border-radius: .55rem; }
+.derive summary { cursor: pointer; font-weight: 600; }
+.derive[open] summary { margin-bottom: 1rem; }
