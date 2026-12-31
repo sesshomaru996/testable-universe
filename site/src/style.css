@@ -89,7 +89,7 @@ select,.intake :is(input:not([type=file]),textarea),.handle {
   display:block;width:100%;background:var(--surface);color:var(--ink);border:1px solid #536e88;border-radius:.32rem;
   margin-top:.45rem;padding:.62rem .8rem;text-overflow:ellipsis;font:1rem/1.45 var(--sl-font)
 }
-main .sl-container>footer {margin-top:3rem;font-size:1rem}
+main .sl-container>footer {margin-top:3rem;font-size:1rem;padding-bottom:calc(44px + 1rem + env(safe-area-inset-bottom, 0px))}
 /* Keep the sky relative to full-width main, not the centred text or reading grid. */
 .horizon {position:absolute;inset-inline:0;height:18rem;pointer-events:none;z-index:-1;
   mask-image:linear-gradient(transparent,black 12%,black 60%,transparent)}
@@ -98,10 +98,36 @@ main .sl-container>footer {margin-top:3rem;font-size:1rem}
 .horizon::after {background:radial-gradient(ellipse 74% 12rem at 50% 100%,
   var(--paper) 64%,var(--surface) 92%,color-mix(in srgb,var(--blue) 24%,var(--surface)) 98%,
   var(--mint) 100%,var(--blue) 100.5%,color-mix(in srgb,var(--mint) 22%,transparent) 103%,transparent 120%)}
-.launch {display:flex;align-items:center;gap:.65rem;width:fit-content;margin:auto;height:5rem}
-.launch svg {pointer-events:none}
-.landing {margin:5rem auto 2.5rem;text-align:center;text-wrap:balance}
+.back-to-top {position:fixed;right:calc(1rem + env(safe-area-inset-right, 0px));
+  bottom:calc(1rem + env(safe-area-inset-bottom, 0px));z-index:1;
+  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--soft)}
+.back-to-top.is-before-threshold {visibility:hidden}
+.back-to-top span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.back-to-top .reading-progress {stroke-dashoffset:calc(1 - var(--reading-progress, 0))}
+.landing {margin:0 auto 2.5rem;padding-top:10rem;text-align:center;text-wrap:balance}
 .landing p {font:500 clamp(1.4rem,3vw,2rem)/1.25 var(--serif);color:var(--ink);margin:0 0 .65rem}
+.hypothesis-index {max-width:65ch;margin-inline:auto}
+.hypothesis-marks,.hypothesis-legend {display:flex;flex-wrap:wrap;justify-content:center}
+.hypothesis-marks {position:relative;gap:4px}
+.hypothesis-marks a {display:grid;place-items:center;width:32px;height:32px;border-radius:50%}
+.hypothesis-marks a:is(:hover,:focus-visible) {background:var(--surface)}
+.hypothesis-mark {position:relative;display:inline-block;flex:none;width:12px;height:12px;
+  border:1px solid currentColor;border-radius:50%;color:var(--soft)}
+[data-status=compatible]>.hypothesis-mark {color:var(--blue);background:currentColor}
+[data-status=refuted]>.hypothesis-mark {color:var(--rose)}
+[data-status=refuted]>.hypothesis-mark::after {content:"";position:absolute;inset:50% -3px auto;
+  border-top:2px solid;transform:rotate(-45deg)}
+.hypothesis-caption {display:grid;grid-template-columns:minmax(0,1fr)}
+.hypothesis-caption>* {grid-area:1/1}
+.hypothesis-caption>span {visibility:hidden}
+.hypothesis-counts {justify-self:center}
+.hypothesis-label {position:absolute;inset:100% 0 auto;clip-path:inset(50%);pointer-events:none;color:var(--ink)}
+.hypothesis-index:has(.hypothesis-marks a:is(:hover,:focus)) .hypothesis-counts:not(:focus) {opacity:0;pointer-events:none}
+.hypothesis-marks a:hover .hypothesis-label,
+.hypothesis-marks:not(:has(a:hover)) a:focus .hypothesis-label {clip-path:none}
+.hypothesis-index:has(.hypothesis-counts:focus) .hypothesis-label {clip-path:inset(50%)}
+.hypothesis-legend {gap:.25rem 1rem;margin-top:.35rem;font-size:.95rem;color:var(--soft)}
+.hypothesis-legend>span {display:inline-flex;align-items:center;gap:.35rem;text-align:start}
 .footer-links {display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:1.5rem}
 .footer-links>div {display:grid;align-content:start;justify-items:start;gap:.55rem}
 .footer-links strong {margin-bottom:.3rem}
@@ -114,8 +140,6 @@ main footer a[aria-current] {font-weight:700}
 .footer-links a[aria-current]:not(.action):hover {color:var(--ink)}
 @media(prefers-reduced-motion:no-preference) {
   .horizon::before {animation:twinkle 5s ease-in-out infinite alternate}
-  .launch svg {transition:transform .3s ease-out}
-  .launch:is(:hover,:focus) svg {transform:translateY(-.45rem)}
 }
 @keyframes twinkle {to {opacity:.35}}
 @media(max-width:55rem) {

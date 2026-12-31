@@ -7,10 +7,22 @@ const fallback = id === '404' ? interfaceText('vi') : null;
 const vi = lang === 'vi';
 const ui = interfaceText(lang);
 const repo = 'https://github.com/sesshomaru996/testable-universe';
-const total = data.items.length;
-const refuted = data.items.filter(h => h.tests.some(t => t.verdict.startsWith('refuted'))).length;
+const uiVi = interfaceText('vi');
+const statuses = [
+  ['compatible', 'Compatible, not proven', 'Phù hợp, chưa chứng minh'],
+  ['refuted', 'Has a refuted test', `Có phép thử với kết luận “${uiVi['label.refuted']}”`],
+  ['pending', 'No test result yet', 'Chưa có kết quả phép thử'],
+];
+const hypotheses = data.items.map(h => {
+  const hasVerdict = prefix => h.tests.some(t => t.verdict.startsWith(prefix));
+  const [status, en, vn] = statuses[hasVerdict('refuted') ? 1 : hasVerdict('compatible') ? 0 : 2];
+  const label = (locale, result) => `${h.id} · ${h.pages[locale].title} · ${result}`;
+  return { id: h.id, status, label: label(lang, vi ? vn : en), labelVi: fallback && label('vi', vn) };
+});
+const total = hypotheses.length;
+const refuted = hypotheses.filter(h => h.status === 'refuted').length;
 const signature = 'Phải thấy điều gì thì bạn mới đổi ý?';
-const counts = `${total} giả thuyết · ${refuted} có ít nhất một phép thử với kết luận “${interfaceText('vi')['label.refuted']}”`;
+const counts = `${total} giả thuyết · ${refuted} có ít nhất một phép thử với kết luận “${uiVi['label.refuted']}”`;
 const licences = [
   ['LICENSE', 'Code: MIT', 'Mã nguồn: MIT'],
   ['LICENSE-CONTENT', 'Text and images: CC BY 4.0', 'Bài viết và hình ảnh: CC BY 4.0'],
@@ -24,20 +36,38 @@ const groups = [
 ---
 <footer>
   <div class="horizon" aria-hidden="true"></div>
-  <a class="launch" href="#_top">
-    <svg aria-hidden="true" width="32" height="44" viewBox="0 0 32 44" fill="currentColor">
-      <path d="M11 18 4 27l-1 8 10-6h6l10 6-1-8-7-9Z" fill="var(--blue)"/>
-      <path d="M16 1Q6 11 11 30h10Q26 11 16 1Z"/>
-      <circle cx="16" cy="15" r="3.5" fill="var(--paper)"/>
-      <path d="M13 32q0 6 3 11 3-5 3-11Z" fill="var(--gold)"/>
+  <a class="back-to-top" href="#_top">
+    <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none">
+      <circle cx="22" cy="22" r="20" stroke="var(--soft)" opacity=".5"/>
+      <circle class="reading-progress" cx="22" cy="22" r="20" pathLength="1" transform="rotate(-90 22 22)"
+        stroke="currentColor" stroke-width="2" stroke-dasharray="1"/>
+      <path d="M22 29V15m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.5"/>
     </svg>
     <span data-vi={fallback && 'Đầu trang'}>{vi ? 'Đầu trang' : 'Back to top'}</span>
   </a>
   <div class="landing">
     <p data-vi={fallback && signature}>{vi ? signature : 'What would you have to see to change your mind?'}</p>
-    <a href={pageUrl(lang,'hypotheses')} data-vi={fallback && counts}>
-      {vi ? counts : `${total} ${total === 1 ? 'hypothesis' : 'hypotheses'} · ${refuted} with a refuted test`}
-    </a>
+    <div class="hypothesis-index">
+      <div class="hypothesis-marks">
+        {hypotheses.map(h => <a href={pageUrl(lang, 'h/'+h.id)} data-status={h.status}>
+          <span class="hypothesis-mark" aria-hidden="true"></span>
+          <span class="hypothesis-label" data-vi={h.labelVi}>{h.label}</span>
+        </a>)}
+      </div>
+      <div class="hypothesis-caption">
+        <a class="hypothesis-counts" href={pageUrl(lang,'hypotheses')} data-vi={fallback && counts}>
+          {vi ? counts : `${total} ${total === 1 ? 'hypothesis' : 'hypotheses'} · ${refuted} with a refuted test`}
+        </a>
+        {/* Size the caption for its longest label at the current width. */}
+        {hypotheses.map(h => <span aria-hidden="true" data-vi={h.labelVi}>{h.label}</span>)}
+      </div>
+      <div class="hypothesis-legend">
+        {statuses.map(([status,en,vn]) => <span data-status={status}>
+          <span class="hypothesis-mark" aria-hidden="true"></span>
+          <span data-vi={fallback && vn}>{vi ? vn : en}</span>
+        </span>)}
+      </div>
+    </div>
   </div>
   <div class="footer-links">
     <div>
@@ -59,3 +89,25 @@ const groups = [
     {licences.map(([file,en,vn]) => <a href={`${repo}/blob/main/${file}`} data-vi={fallback && vn}>{vi ? vn : en}</a>)}
   </div>
 </footer>
+
+<script is:inline>
+  (() => {
+    const link = document.querySelector('.back-to-top');
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const { scrollTop, scrollHeight, clientHeight } = document.scrollingElement;
+      const progress = scrollTop / Math.max(1, scrollHeight - clientHeight);
+      link.style.setProperty('--reading-progress', Math.max(0, Math.min(1, progress)));
+      link.classList.toggle('is-before-threshold', scrollTop < clientHeight * .9);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    addEventListener('pageshow', schedule);
+    new ResizeObserver(schedule).observe(document.body);
+    update();
+  })();
+</script>
