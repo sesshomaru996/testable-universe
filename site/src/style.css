@@ -105,32 +105,20 @@ main .sl-container>footer {margin-top:3rem;font-size:1rem;padding-bottom:calc(44
 .back-to-top span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .back-to-top .reading-progress {stroke-dashoffset:calc(1 - var(--reading-progress, 0))}
 .landing {margin:0 auto 2.5rem;padding-top:10rem;text-align:center;text-wrap:balance}
-.landing p {font:500 clamp(1.4rem,3vw,2rem)/1.25 var(--serif);color:var(--ink);margin:0 0 .65rem}
-.hypothesis-index {max-width:65ch;margin-inline:auto}
-.hypothesis-feature {display:grid;justify-items:center;gap:.55rem;padding:1rem;margin-bottom:.65rem;
-  border:1px solid var(--line);border-radius:.55rem;background:var(--surface)}
-.hypothesis-stack {display:grid;grid-template-columns:minmax(0,1fr);width:100%}
-.hypothesis-card {grid-area:1/1;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;
-  gap:.4rem;visibility:hidden}
-.hypothesis-card.is-current {visibility:visible}
-.hypothesis-status {display:flex;align-items:center;gap:.45rem;font-size:.95rem}
-.hypothesis-title {color:var(--ink);font-weight:600}
-.hypothesis-card a,.hypothesis-next {min-height:44px;align-content:center}
-.hypothesis-mark {position:relative;display:inline-block;flex:none;width:12px;height:12px;
-  border:1px solid currentColor;border-radius:50%;color:var(--soft)}
-[data-status=compatible]>.hypothesis-mark {color:var(--blue);background:currentColor}
-[data-status=refuted]>.hypothesis-mark {color:var(--rose)}
-[data-status=refuted]>.hypothesis-mark::after {content:"";position:absolute;inset:50% -3px auto;
-  border-top:2px solid;transform:rotate(-45deg)}
+.landing p {font:500 clamp(1.4rem,3vw,2rem)/1.25 var(--serif);color:var(--ink);margin:0}
 .footer-links {display:grid;grid-template-columns:repeat(4,auto) minmax(0,21rem);justify-content:space-between;gap:1.5rem}
 .footer-links>div {display:grid;align-content:start;justify-items:start;gap:.55rem}
 .footer-links strong {margin-bottom:.3rem}
 .footer-logo {display:flex;align-items:center;gap:.65rem;white-space:nowrap;margin-bottom:.75rem;font:500 1.28rem var(--serif);color:var(--ink)}
 .footer-logo img {flex:none}
-.compact-subscribe {width:100%;max-width:28rem}
-.compact-subscribe form {display:grid}
-.compact-subscribe form button,.compact-challenge:not(:empty) {margin-top:.55rem}
-.subscribe-privacy {display:block;margin-top:.55rem}
+.compact-subscribe {width:100%;max-width:21rem;font-size:.95rem}
+.compact-subscribe form {display:grid;gap:.5rem}
+.compact-subscribe form p {margin:0}
+.compact-subscribe label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main .compact-subscribe input[type=email] {margin:0;padding:.45rem .75rem;font-size:.95rem}
+main .compact-subscribe button {justify-self:start;min-height:2.4rem;margin:0;padding:.45rem .9rem;font-size:.95rem}
+.compact-subscribe [role=status]:not(:empty) {margin-top:.5rem}
+.subscribe-privacy {display:block;margin-top:.5rem;font-size:.85rem}
 main footer .subscribe-privacy a {color:var(--mint);text-decoration:none}
 main footer .subscribe-privacy a:hover {color:var(--ink)}
 .licences {display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;border-top:1px solid var(--line);margin-top:2rem;padding-top:1.25rem;font-size:.95rem}

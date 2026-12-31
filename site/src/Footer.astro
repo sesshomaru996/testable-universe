@@ -2,7 +2,6 @@
 // The only footer. The header is Header.astro. astro.config.mjs puts both on every page.
 import { interfaceText, pageUrl, project } from './data.js';
 import Subscribe from './Subscribe.astro';
-import data from '../generated.json';
 const { lang, id } = Astro.locals.starlightRoute;
 const fallback = id === '404' ? interfaceText('vi') : null;
 const vi = lang === 'vi';
@@ -10,24 +9,7 @@ const ui = interfaceText(lang);
 const showSignup = !fallback && project.intake?.url && project.intake?.turnstile &&
   !['subscribe', 'submit', 'tests', 'rerun'].some(path => pageUrl(lang, path) === Astro.url.pathname);
 const repo = 'https://github.com/sesshomaru996/testable-universe';
-const uiVi = interfaceText('vi');
-const statuses = [
-  ['compatible', 'Compatible, not proven', 'Phù hợp, chưa chứng minh'],
-  ['refuted', 'Has a refuted test', `Có phép thử với kết luận “${uiVi['label.refuted']}”`],
-  ['pending', 'No test result yet', 'Chưa có kết quả phép thử'],
-];
-// Every page embeds all titles for now. Cap the footer selection once there are many (e.g. more than 50).
-const hypotheses = data.items.map(h => {
-  const hasVerdict = prefix => h.tests.some(t => t.verdict.startsWith(prefix));
-  const [status, en, vn] = statuses[hasVerdict('refuted') ? 1 : hasVerdict('compatible') ? 0 : 2];
-  const title = locale => `${h.id} · ${h.pages[locale].title}`;
-  return { id: h.id, status, result: vi ? vn : en, resultVi: fallback && vn,
-    title: title(lang), titleVi: fallback && title('vi') };
-});
-const total = hypotheses.length;
-const refuted = hypotheses.filter(h => h.status === 'refuted').length;
 const signature = 'Phải thấy điều gì thì bạn mới đổi ý?';
-const counts = `${total} giả thuyết · ${refuted} có ít nhất một phép thử với kết luận “${uiVi['label.refuted']}”`;
 const licences = [
   ['LICENSE', 'Code: MIT', 'Mã nguồn: MIT'],
   ['LICENSE-CONTENT', 'Text and images: CC BY 4.0', 'Bài viết và hình ảnh: CC BY 4.0'],
@@ -52,28 +34,6 @@ const groups = [
   </a>
   <div class="landing">
     <p data-vi={fallback && signature}>{vi ? signature : 'What would you have to see to change your mind?'}</p>
-    <div class="hypothesis-index">
-      {total > 0 && <div class="hypothesis-feature">
-        <div class="hypothesis-stack" aria-live="polite" aria-atomic="true">
-          {hypotheses.map((h, index) => <div class:list={['hypothesis-card', { 'is-current': index === 0 }]}>
-            <div class="hypothesis-status" data-status={h.status}>
-              <span class="hypothesis-mark" aria-hidden="true"></span>
-              <span data-vi={h.resultVi}>{h.result}</span>
-            </div>
-            <div class="hypothesis-title" data-vi={h.titleVi}>{h.title}</div>
-            <a class="secondary" href={pageUrl(lang, 'h/'+h.id)} data-vi={fallback && 'Đọc giả thuyết này'}>
-              {vi ? 'Đọc giả thuyết này' : 'Read this hypothesis'}
-            </a>
-          </div>)}
-        </div>
-        <button class="secondary hypothesis-next" type="button" hidden data-vi={fallback && 'Xem câu khác'}>
-          {vi ? 'Xem câu khác' : 'Show another'}
-        </button>
-      </div>}
-      <a class="hypothesis-counts" href={pageUrl(lang,'hypotheses')} data-vi={fallback && counts}>
-        {vi ? counts : `${total} ${total === 1 ? 'hypothesis' : 'hypotheses'} · ${refuted} with a refuted test`}
-      </a>
-    </div>
   </div>
   <div class="footer-links">
     <div>
@@ -101,20 +61,6 @@ const groups = [
 
 <script is:inline>
   (() => {
-    const cards = document.querySelectorAll('.hypothesis-card');
-    if (cards.length > 1) {
-      const next = document.querySelector('.hypothesis-next');
-      let current = 0;
-      function show(index) {
-        cards[current].classList.remove('is-current');
-        current = index;
-        cards[current].classList.add('is-current');
-      }
-      show(Math.floor(Math.random() * cards.length));
-      next.addEventListener('click', () => show((current + 1) % cards.length));
-      next.hidden = false;
-    }
-
     const link = document.querySelector('.back-to-top');
     let frame = 0;
     function update() {

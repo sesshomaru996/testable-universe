@@ -47,19 +47,20 @@ const words = vi ? {
     <noscript>{vi?'Hãy bật JavaScript để đăng ký hoặc ngừng nhận thư.':'Enable JavaScript to subscribe or unsubscribe.'}</noscript>
     <form method="post">
       <p><label for={emailId}>{vi?'Địa chỉ email':'Email address'}</label>
-        <input id={emailId} name="email" type="email" autocomplete="email" maxlength="254" required/></p>
+        <input id={emailId} name="email" type="email" autocomplete="email" placeholder={compact ? (vi?'Địa chỉ email của bạn':'Your email address') : undefined} maxlength="254" required/></p>
       <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"/></label></p>
       <input type="hidden" name="language" value={lang}/>
       {compact ? <div class="compact-challenge"></div> : <Verification {lang}/>}
-      <button disabled>{vi?'Gửi thư xác nhận':'Send confirmation email'}</button>
+      <button class={compact ? 'action' : undefined} disabled>{compact
+        ? (vi?'Đăng ký nhận thông báo':'Subscribe to updates')
+        : (vi?'Gửi thư xác nhận':'Send confirmation email')}</button>
     </form>
     {!compact && <button type="button" hidden></button>}
     <div role="status"></div>
   </div> : <aside>{vi?'Chưa mở đăng ký nhận bài qua email.':'Email subscriptions aren’t open yet.'}</aside>}
   {compact && <small class="subscribe-privacy">
-    {vi ? 'Chúng tôi chỉ lưu email và ngôn ngữ; bạn có thể ngừng nhận thư.' :
-      'We store only your email and language; you can unsubscribe.'}
-    {' '}<a href={pageUrl(lang, 'subscribe')}>{vi ? 'Trang đăng ký' : 'Subscribe page'}</a>
+    {vi ? 'Ngừng nhận lúc nào cũng được.' : 'Unsubscribe any time.'}
+    {' '}<a href={pageUrl(lang, 'subscribe')}>{vi ? 'Chúng tôi lưu gì?' : 'What we store'}</a>
   </small>}
 </div>
 <script>
@@ -144,7 +145,8 @@ const words = vi ? {
                 sitekey: root.dataset.sitekey,
                 language,
                 theme: 'dark',
-                size: challenge.clientWidth < 300 ? 'compact' : 'normal',
+                size: challenge.clientWidth < 300 ? 'compact' : 'flexible',
+                appearance: 'interaction-only',
                 callback: () => {
                   if ([words.verificationNeeded, words.verificationFailed].includes(box.textContent)) box.textContent = '';
                 },
