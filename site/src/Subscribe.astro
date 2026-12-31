@@ -1,9 +1,10 @@
 ---
 import Verification from './Verification.astro';
-import { project } from './data.js';
-const { lang } = Astro.props;
+import { pageUrl, project } from './data.js';
+const { lang, compact = false } = Astro.props;
 const vi = lang==='vi';
-const { url, turnstile } = project.intake;
+const { url, turnstile } = project.intake ?? {};
+const emailId = compact ? 'footer-email' : 'email';
 const words = vi ? {
   confirm:'Xác nhận đăng ký', unsubscribe:'Ngừng nhận thư', sending:'Đang gửi…',
   sent:'Nếu bạn chưa xác nhận, hãy tìm thư của Testable Universe trong hộp thư, kể cả mục thư rác.',
@@ -15,6 +16,9 @@ const words = vi ? {
   429:'Bạn đã thử nhiều lần. Hãy thử lại sau một giờ.',
   503:'Chúng tôi chưa mở đăng ký hoặc đang bận. Bạn thử lại sau nhé.',
   down:'Chưa kết nối được. Bạn kiểm tra đường truyền rồi thử lại nhé.',
+  loading:'Đang tải bước xác minh…',
+  verificationFailed:'Không tải được bước xác minh. Kiểm tra kết nối hoặc thử ở trang đăng ký.',
+  verificationNeeded:'Bạn hãy hoàn tất bước xác minh trước khi gửi.',
 } : {
   confirm:'Confirm my subscription', unsubscribe:'Unsubscribe', sending:'Sending…',
   sent:'If you haven’t confirmed yet, look for an email from Testable Universe. Check your spam folder too.',
@@ -26,46 +30,47 @@ const words = vi ? {
   429:'Too many attempts. Please try again in an hour.',
   503:'Subscriptions aren’t open yet or the service is busy. Please try again later.',
   down:'We couldn’t connect. Please check your connection and try again.',
+  loading:'Loading verification…',
+  verificationFailed:'Verification couldn’t load. Check your connection or try the subscribe page.',
+  verificationNeeded:'Please complete verification before sending.',
 };
 ---
-<div class="reading">
-  <p>{vi
+<div class={compact ? 'compact-subscribe' : 'reading'}>
+  {!compact && <><p>{vi
     ? 'Bạn muốn biết khi nào có bài viết hay giả thuyết mới? Chúng tôi sẽ gửi đường dẫn đến bài bằng tiếng Việt. Thư đầu tiên chỉ để bạn xác nhận đăng ký trong vòng 48 giờ.'
     : 'Would you like to know when a new article or hypothesis comes out? We’ll send you a link in English. The first email asks you to confirm within 48 hours.'}</p>
   <p>{vi
     ? 'Chúng tôi chỉ lưu địa chỉ email và ngôn ngữ bạn chọn để báo khi có bài mới. Khi bạn ngừng nhận thư, chúng tôi xoá địa chỉ của bạn khỏi danh sách.'
-    : 'We keep only your email address and language, and use them only to tell you about new articles and hypotheses. When you unsubscribe, we delete your address from the list.'}</p>
-  {url && turnstile ? <div class="intake" id="updates" data-url={url} data-words={JSON.stringify(words)}>
+    : 'We keep only your email address and language, and use them only to tell you about new articles and hypotheses. When you unsubscribe, we delete your address from the list.'}</p></>}
+  {url && turnstile ? <div class="intake" id={compact ? undefined : 'updates'} data-subscribe
+    data-sitekey={compact ? turnstile : undefined} data-url={url} data-words={JSON.stringify(words)}>
     <noscript>{vi?'Hãy bật JavaScript để đăng ký hoặc ngừng nhận thư.':'Enable JavaScript to subscribe or unsubscribe.'}</noscript>
     <form method="post">
-      <p><label for="email">{vi?'Địa chỉ email':'Email address'}</label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required/></p>
+      <p><label for={emailId}>{vi?'Địa chỉ email':'Email address'}</label>
+        <input id={emailId} name="email" type="email" autocomplete="email" placeholder={compact ? (vi?'Địa chỉ email của bạn':'Your email address') : undefined} maxlength="254" required/></p>
       <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"/></label></p>
       <input type="hidden" name="language" value={lang}/>
-      <Verification {lang}/>
-      <button disabled>{vi?'Gửi thư xác nhận':'Send confirmation email'}</button>
+      {compact ? <div class="compact-challenge"></div> : <Verification {lang}/>}
+      <button class={compact ? 'action' : undefined} disabled>{compact
+        ? (vi?'Đăng ký nhận thông báo':'Subscribe to updates')
+        : (vi?'Gửi thư xác nhận':'Send confirmation email')}</button>
     </form>
-    <button type="button" hidden></button>
+    {!compact && <button type="button" hidden></button>}
     <div role="status"></div>
   </div> : <aside>{vi?'Chưa mở đăng ký nhận bài qua email.':'Email subscriptions aren’t open yet.'}</aside>}
+  {compact && <small class="subscribe-privacy">
+    {vi ? 'Ngừng nhận lúc nào cũng được.' : 'Unsubscribe any time.'}
+    {' '}<a href={pageUrl(lang, 'subscribe')}>{vi ? 'Chúng tôi lưu gì?' : 'What we store'}</a>
+  </small>}
 </div>
 <script>
-  const root = document.querySelector<HTMLElement>('#updates');
+  const root = document.querySelector<HTMLElement>('[data-subscribe]');
   if (root) {
     const words = JSON.parse(root.dataset.words!), api = root.dataset.url!.replace(/\/$/, '')+'/v1/subscriptions';
     const form = root.querySelector('form')!, submit = form.querySelector('button')!;
-    const action = root.querySelector<HTMLButtonElement>('button[type=button]')!, box = root.querySelector('[role=status]')!;
-    function show() {
-      const match = /^#(confirm|unsubscribe)=([\w-]+)$/.exec(location.hash);
-      form.hidden = !!match;
-      action.hidden = !match;
-      box.textContent = '';
-      if (match) {
-        const [,cmd,token] = match;
-        action.textContent = words[cmd];
-        action.onclick = () => send(action, { token }, cmd);
-      }
-    }
+    const action = root.querySelector<HTMLButtonElement>('button[type=button]'), box = root.querySelector(':scope > [role=status]')!;
+    const challenge = root.querySelector<HTMLElement>('.compact-challenge');
+    let widgetId: string | undefined;
     async function send(button, data, cmd='') {
       const hash = location.hash;
       button.disabled = true;
@@ -74,26 +79,98 @@ const words = vi ? {
         const r = await fetch(api+(cmd ? '/'+cmd : ''), {
           method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(data)
         });
-        if (hash!==location.hash) return;
+        if (action && hash!==location.hash) return;
         if (!r.ok) box.textContent = words[r.status] ?? words.down;
         else {
-          action.hidden = true;
+          if (action) action.hidden = true;
           form.hidden = true;
           box.textContent = cmd==='confirm' ? words.confirmed : cmd ? words.removed : words.sent;
         }
       } catch {
-        if (hash===location.hash) box.textContent = words.down;
+        if (!action || hash===location.hash) box.textContent = words.down;
       } finally {
         button.disabled = false;
-        if (!cmd) window.turnstile?.reset();
+        if (!cmd) {
+          if (widgetId !== undefined) window.turnstile?.reset(widgetId);
+          else if (!challenge) window.turnstile?.reset();
+        }
       }
     }
     form.onsubmit = event => {
       event.preventDefault();
       const { email, language, website, 'cf-turnstile-response': human } = Object.fromEntries(new FormData(form));
+      if (challenge && !human) {
+        if (![words.loading, words.verificationFailed].includes(box.textContent)) {
+          box.textContent = words.verificationNeeded;
+        }
+        return;
+      }
       send(submit, { email, language, website, human });
     };
     submit.disabled = false;
-    addEventListener('hashchange', show); show();
+    if (action) {
+      const show = () => {
+        const match = /^#(confirm|unsubscribe)=([\w-]+)$/.exec(location.hash);
+        form.hidden = !!match;
+        action.hidden = !match;
+        box.textContent = '';
+        if (match) {
+          const [,cmd,token] = match;
+          action.textContent = words[cmd];
+          action.onclick = () => send(action, { token }, cmd);
+        }
+      };
+      addEventListener('hashchange', show); show();
+    }
+    if (challenge) {
+      let loading: HTMLScriptElement | undefined;
+      const loadVerification = () => {
+        if (loading || widgetId !== undefined) return;
+        box.textContent = words.loading;
+        const script = document.createElement('script');
+        loading = script;
+        const fail = () => {
+          if (loading !== script) return;
+          clearTimeout(timer);
+          script.remove();
+          loading = undefined;
+          box.textContent = words.verificationFailed;
+        };
+        const timer = setTimeout(fail, 12000);
+        const render = () => {
+            if (loading !== script || !window.turnstile) return;
+            try {
+              const language = form.querySelector<HTMLInputElement>('input[name=language]')!.value;
+              widgetId = window.turnstile.render(challenge, {
+                sitekey: root.dataset.sitekey,
+                language,
+                theme: 'dark',
+                size: challenge.clientWidth < 300 ? 'compact' : 'flexible',
+                appearance: 'interaction-only',
+                callback: () => {
+                  if ([words.verificationNeeded, words.verificationFailed].includes(box.textContent)) box.textContent = '';
+                },
+                'error-callback': () => {
+                  if (!submit.disabled) box.textContent = words.verificationFailed;
+                },
+              });
+              clearTimeout(timer);
+              loading = undefined;
+              if (box.textContent === words.loading) box.textContent = '';
+            } catch {
+              fail();
+            }
+        };
+        if (window.turnstile) render();
+        else {
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.onload = render;
+          script.onerror = fail;
+          document.head.append(script);
+        }
+      };
+      form.addEventListener('focusin', loadVerification);
+      form.addEventListener('input', loadVerification);
+    }
   }
 </script>
