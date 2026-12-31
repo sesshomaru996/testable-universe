@@ -1,11 +1,14 @@
 ---
 // The only footer. The header is Header.astro. astro.config.mjs puts both on every page.
-import { interfaceText, pageUrl } from './data.js';
+import { interfaceText, pageUrl, project } from './data.js';
+import Subscribe from './Subscribe.astro';
 import data from '../generated.json';
 const { lang, id } = Astro.locals.starlightRoute;
 const fallback = id === '404' ? interfaceText('vi') : null;
 const vi = lang === 'vi';
 const ui = interfaceText(lang);
+const showSignup = !fallback && project.intake?.url && project.intake?.turnstile &&
+  !['subscribe', 'submit', 'tests', 'rerun'].some(path => pageUrl(lang, path) === Astro.url.pathname);
 const repo = 'https://github.com/sesshomaru996/testable-universe';
 const uiVi = interfaceText('vi');
 const statuses = [
@@ -13,11 +16,13 @@ const statuses = [
   ['refuted', 'Has a refuted test', `Có phép thử với kết luận “${uiVi['label.refuted']}”`],
   ['pending', 'No test result yet', 'Chưa có kết quả phép thử'],
 ];
+// Every page embeds all titles for now. Cap the footer selection once there are many (e.g. more than 50).
 const hypotheses = data.items.map(h => {
   const hasVerdict = prefix => h.tests.some(t => t.verdict.startsWith(prefix));
   const [status, en, vn] = statuses[hasVerdict('refuted') ? 1 : hasVerdict('compatible') ? 0 : 2];
-  const label = (locale, result) => `${h.id} · ${h.pages[locale].title} · ${result}`;
-  return { id: h.id, status, label: label(lang, vi ? vn : en), labelVi: fallback && label('vi', vn) };
+  const title = locale => `${h.id} · ${h.pages[locale].title}`;
+  return { id: h.id, status, result: vi ? vn : en, resultVi: fallback && vn,
+    title: title(lang), titleVi: fallback && title('vi') };
 });
 const total = hypotheses.length;
 const refuted = hypotheses.filter(h => h.status === 'refuted').length;
@@ -48,32 +53,31 @@ const groups = [
   <div class="landing">
     <p data-vi={fallback && signature}>{vi ? signature : 'What would you have to see to change your mind?'}</p>
     <div class="hypothesis-index">
-      <div class="hypothesis-marks">
-        {hypotheses.map(h => <a href={pageUrl(lang, 'h/'+h.id)} data-status={h.status}>
-          <span class="hypothesis-mark" aria-hidden="true"></span>
-          <span class="hypothesis-label" data-vi={h.labelVi}>{h.label}</span>
-        </a>)}
-      </div>
-      <div class="hypothesis-caption">
-        <a class="hypothesis-counts" href={pageUrl(lang,'hypotheses')} data-vi={fallback && counts}>
-          {vi ? counts : `${total} ${total === 1 ? 'hypothesis' : 'hypotheses'} · ${refuted} with a refuted test`}
-        </a>
-        {/* Size the caption for its longest label at the current width. */}
-        {hypotheses.map(h => <span aria-hidden="true" data-vi={h.labelVi}>{h.label}</span>)}
-      </div>
-      <div class="hypothesis-legend">
-        {statuses.map(([status,en,vn]) => <span data-status={status}>
-          <span class="hypothesis-mark" aria-hidden="true"></span>
-          <span data-vi={fallback && vn}>{vi ? vn : en}</span>
-        </span>)}
-      </div>
+      {total > 0 && <div class="hypothesis-feature">
+        <div class="hypothesis-stack" aria-live="polite" aria-atomic="true">
+          {hypotheses.map((h, index) => <div class:list={['hypothesis-card', { 'is-current': index === 0 }]}>
+            <div class="hypothesis-status" data-status={h.status}>
+              <span class="hypothesis-mark" aria-hidden="true"></span>
+              <span data-vi={h.resultVi}>{h.result}</span>
+            </div>
+            <div class="hypothesis-title" data-vi={h.titleVi}>{h.title}</div>
+            <a class="secondary" href={pageUrl(lang, 'h/'+h.id)} data-vi={fallback && 'Đọc giả thuyết này'}>
+              {vi ? 'Đọc giả thuyết này' : 'Read this hypothesis'}
+            </a>
+          </div>)}
+        </div>
+        <button class="secondary hypothesis-next" type="button" hidden data-vi={fallback && 'Xem câu khác'}>
+          {vi ? 'Xem câu khác' : 'Show another'}
+        </button>
+      </div>}
+      <a class="hypothesis-counts" href={pageUrl(lang,'hypotheses')} data-vi={fallback && counts}>
+        {vi ? counts : `${total} ${total === 1 ? 'hypothesis' : 'hypotheses'} · ${refuted} with a refuted test`}
+      </a>
     </div>
   </div>
   <div class="footer-links">
     <div>
       <a class="footer-logo" href={pageUrl(lang)}><img src="/orbit.svg" width="38" height="38" alt=""/>Testable Universe</a>
-      <a class="action" href={pageUrl(lang,'subscribe')} data-vi={fallback && fallback['nav.subscribe']}
-        aria-current={pageUrl(lang,'subscribe') === Astro.url.pathname ? 'page' : undefined}>{ui['nav.subscribe']}</a>
     </div>
     {groups.map(([name,translation,keys]) => <div>
       <strong data-vi={fallback && translation}>{vi ? translation : name}</strong>
@@ -83,6 +87,11 @@ const groups = [
       </a>)}
       {name === 'Participate' && <a href={pageUrl(lang)+'feed.xml'}>RSS</a>}
     </div>)}
+    <div class="footer-signup">
+      {showSignup ? <Subscribe {lang} compact/> :
+        <a class="action" href={pageUrl(lang,'subscribe')} data-vi={fallback && fallback['nav.subscribe']}
+          aria-current={pageUrl(lang,'subscribe') === Astro.url.pathname ? 'page' : undefined}>{ui['nav.subscribe']}</a>}
+    </div>
   </div>
   <div class="licences">
     <a href={repo}>GitHub</a>
@@ -92,6 +101,20 @@ const groups = [
 
 <script is:inline>
   (() => {
+    const cards = document.querySelectorAll('.hypothesis-card');
+    if (cards.length > 1) {
+      const next = document.querySelector('.hypothesis-next');
+      let current = 0;
+      function show(index) {
+        cards[current].classList.remove('is-current');
+        current = index;
+        cards[current].classList.add('is-current');
+      }
+      show(Math.floor(Math.random() * cards.length));
+      next.addEventListener('click', () => show((current + 1) % cards.length));
+      next.hidden = false;
+    }
+
     const link = document.querySelector('.back-to-top');
     let frame = 0;
     function update() {
