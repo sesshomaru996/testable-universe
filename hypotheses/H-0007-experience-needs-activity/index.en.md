@@ -5,34 +5,40 @@ checked_by: none
 ---
 # Does experience require a particular kind of physical activity?
 
+**In one minute.** You can feel the warmth of a cup without anyone seeing you react. This hypothesis says that experience needs physical processes to work together in a particular way. To check a narrower version, we'd pick a type of brain activity. Imagine asking people to identify pictures picked at random. Those pictures are the targets, and they appear only while that activity is absent. What would count against the proposed requirement? The rate of right answers would have to pass a cutoff set in advance above what we'd expect from guessing. The equipment would have to be good enough to pick up the activity if it were there, and the people would have to have no other way to learn the answers. An independent team would have to repeat the finding with the same safeguards. We haven't pinned down the activity yet, so there is no test to run.
+
 **In one sentence.** Experience occurs only where physical processes are organised and working in particular ways; without that organisation at work, there is no experience.
 
 **What would show this is wrong.** For a version that names a required kind of brain activity, the proposed counterexample is a reliable run of correct reports about randomly chosen targets presented only while adequate recordings show that activity was absent. Reports must clear a threshold set in advance above chance, and an independent team must get the same result under the same controls. The owner approved the claim and this condition. There is still no test to run.
 
-**What this does not say.** Suppose someone feels warm but makes no movement. The claim allows for that: a person need not show an outward response to have an experience. Nor does the claim say that every organised system feels something.
+**What this does not say.** Hold a warm cup without saying a word or moving a finger. You can still feel the warmth. The claim allows for experience without any response that someone else can see. It does not say that everything whose parts work together can feel something.
 
-The owner also supposes that individual particles feel nothing. Could we test that by watching how they behave? Imagine that one panpsychist account gives particles experience and another denies it. If both predict exactly the same behaviour in every case, nothing we observe about that behaviour could tell us which is right. In that case, the proposed test couldn't rule out the owner's assumption about particles.
+The owner also supposes that individual particles feel nothing. Could we check by watching what they do? One view gives even individual particles some kind of experience (a version of panpsychism). Another says the particles feel nothing. If both views predict exactly the same behaviour in every case, watching the particles cannot tell us which view is right. The proposed test could not rule out the owner's assumption about particles in that case.
 
 ## Short answer
 
-1. Experience means there is something it feels like to be in a state, such as feeling warm. It is not merely moving or copying information.
-2. The draft says that physical processes have to work together in a particular way for experience to occur. It does not yet specify a measurable requirement and makes no claim that meeting it would be enough.
-3. Suppose people repeatedly identify new targets shown while the brain activity we said was necessary was absent. That could count against our choice of activity, provided the recordings could have detected it and people had no other way to learn the answers.
-4. Nobody has registered or run a test. Even if people did no better than guessing, we couldn't conclude that they experienced nothing, that particles feel nothing or that matter is more fundamental than mind.
+1. Feeling the warmth is an experience: there is something it feels like to be you at that moment. Seeing someone move, or seeing a machine copy a message, does not by itself tell us what either feels.
+2. The hypothesis says that physical processes must work together in a particular way for there to be an experience. It does not yet say what someone should measure. It also does not say that having the right kind of activity would be enough on its own.
+3. Imagine showing people new pictures and asking later which ones they saw. If people repeatedly name them correctly even though the brain activity we thought they needed was absent the whole time each picture was shown, that could count against the proposed requirement. The recordings must be good enough to detect the activity, and the people must have no other way to learn the answers.
+4. No test has been registered or run. If people do no better than guessing, we still cannot conclude that they experienced nothing, that particles feel nothing or that matter is more basic than mind.
 
 ## The idea, step by step
 
-Picture the parts of a machine laid out on a workbench. Now imagine those same parts fitted together and working. A list of the parts would be identical in both cases. What matters for this hypothesis is how the parts work together. That's the kind of detail the hypothesis needs. The example tells us nothing about whether the assembled parts feel anything.
+Lay out the parts of a machine on a workbench. Now put them together and switch it on. The list of parts is the same, but now they can do a job together. That is the kind of difference this hypothesis cares about. It needs to say how the parts work together, not just what is on the bench.
 
-In a human brain, for instance, we might look for a particular pattern of activity across several regions. We'd have to describe the pattern precisely enough to recognise it in a recording. We don't yet know which pattern, if any, experience requires.
+Now imagine that two machines give the same replies as a cup warms and cools. One uses the readings as it goes and works out what to say. The other reads a record made earlier. Reading a record still takes a working machine, but it skips that particular calculation. The replies alone cannot tell you which machine did what. The example stops there: neither watching the displays nor opening the cases tells us whether either machine feels warmth.
 
-How much can we tell just by watching someone? In the [study of hidden command following](https://doi.org/10.1056/NEJMoa2400645), some patients showed no visible response when someone asked them out loud to do a task. Yet researchers could see a response to the task in those patients' brain recordings or scans.
+[Open the two machines](#figure-main)
 
-The [Casali index](https://doi.org/10.1126/scitranslmed.3006294) offers another way to study a response without asking someone to move. It uses the pattern of activity in the brain after a magnetic pulse. Neither approach measures feelings directly or proves that experience requires the signal researchers picked up.
+In a brain, what would we look for? Perhaps several areas become active in a particular order. That is an example of a pattern we might try to recognise on a recording. We'd need to describe the pattern precisely enough to tell when it was there. We do not yet know whether experience needs a particular pattern, or which one it would need.
 
-Suppose we show someone a picture and later ask which picture they saw. The picture is the “target”. If they give the right answer, when did they learn it? Their answer can tell us something about the time the picture was on display only if they could have learned the answer then and had no way to learn it earlier or later.
+How far can we get just by watching someone? In the [study of hidden command following](https://doi.org/10.1056/NEJMoa2400645), some patients gave no visible response when asked aloud to do a task. Yet the researchers saw a response to the task in those patients' brain recordings or scans.
 
-Even if we pin down when the information reached the brain, we can't observe the person's private experience directly. Their brain might have taken in the picture without their noticing it. If they became aware of it only later, a correct answer wouldn't establish that they had an experience while the picture was there. That's why the proposal can challenge a specific requirement without settling every question about how mind and matter are related.
+Another approach uses a brief change in a magnetic field, called a magnetic pulse, to stimulate the brain and records how it responds. The [Casali index](https://doi.org/10.1126/scitranslmed.3006294) puts a number on how complex that pattern of activity is, without asking the person to move. Neither study measures what someone feels directly or proves that the signal it detects is needed for experience.
+
+Suppose we show someone a picture, put it away and ask them later which picture it was. The picture they have to identify is the target. A correct answer can tell us something about those moments when the picture was on display only if the person could learn the answer then and had no way to learn it earlier or later.
+
+Even if we know when the information reached the brain, we cannot watch the person's private experience. Their brain might take in a picture without their noticing. If they become aware of it only later, a correct answer does not establish that they experienced it while it was on display. This is why the proposal can challenge a particular requirement but cannot settle every question about how mind and matter are related.
 
 ## Next to the other hypotheses
 
@@ -41,26 +47,28 @@ Even if we pin down when the information reached the brain, we can't observe the
 
 ## What would settle it
 
-For the picture example, the crucial stretch of time runs from the moment the picture appears until it disappears. We'd compare the answers people give later with how often we'd expect them to get the picture right just by guessing. That expected rate is the chance baseline.
+Start with when the picture appears and stop when it disappears. That is the stretch of the recording we'd need to check, even though people answer only later. Someone who never saw the picture could still guess it. How often we'd expect a guess to be right is our starting point for comparison, called the chance baseline.
 
 | Trials in the proposed test | What we'd look for |
 | --- | --- |
 | The specified brain activity is absent the whole time the target is presented. | Do people answer correctly often enough to clear a threshold set in advance above the chance baseline? |
 | The activity is present. | Can the task pick up correct reports when we'd expect it to work? These trials give us a check on the task itself. |
 
-Before collecting any data, the team would have to specify exactly which activity it considers necessary, where and how to record it, and how to match the recording to the start and end of each target presentation. How good must a recording be to tell whether the activity was absent or the equipment missed it? The team would have to decide that in advance too. If there's too much noise or the recording leaves too much uncovered, we can't tell whether the activity was there.
+Before collecting any data, the team would have to name exactly what activity it considers necessary and decide where and how to record it. The team would also have to match the recordings to the moment each picture appears and the moment it disappears. If noise drowns out the signal, or if the recording misses too many places or moments, the lack of a trace cannot tell us whether the activity was absent. The team would have to decide up front how good a recording needs to be to tell absence from a missed signal.
 
-The researchers would register the plan before running the trials. They'd specify how many trials to run, which answers people could choose, how to score them and when to exclude a trial. They'd also register the chance baseline and the threshold above it that the results would have to clear.
+The researchers would register the plan before their first trial. They'd specify how many trials to run, what answers people could choose, how they'd score them and when they'd leave a trial out. The plan would also give the expected rate of correct guesses and the higher rate the result must exceed. That higher mark is the threshold.
 
-At the start of each presentation, an automated system would pick a fresh target at random from a fixed set. Nobody would know the choice ahead of time. Someone could still guess right, which is why the comparison allows for lucky guesses. The system would present the target only during the allotted time and record exactly when it did so.
+At the start of each showing, a system would automatically pick a fresh target at random from a fixed set. Nobody would know the choice ahead of time. A lucky guess would still be possible; that's why we compare with guessing. The system would show the target only during the allotted time and log exactly when it appears and disappears.
 
-To guard against accidental clues, the team would keep the target hidden from all staff, including interviewers and scorers, until the answers were final and could no longer be changed. Only then would the scorers compare them with the target log. The team would check for clues, leaks and any other way someone could learn the answer before or after the presentation.
+Even a slip from someone who knows the picture could give it away. The team would keep the target secret from all staff, including the people who ask the questions and the people who score the replies. Only after the answers are final and cannot be changed would the scorers check them against the system's log. The team would look for leaks, accidental clues and any other way to learn the answer before or after the showing.
 
-To count against the proposed requirement, correct reports in trials without the activity would have to clear the registered threshold. The recordings would have to be reliable, with no credible alternative way to learn the answers. An independent team would then have to repeat the comparison with fresh targets under the same rules and meet the same criterion. Even that result wouldn't show that experience can occur without any physical organisation at all.
+[Follow the picture, the recording and the reply](#figure-trial)
 
-What if people did no better than guessing? They might still have experienced something without noticing the target, remembering it or telling anyone about it. If the task worked in the comparison trials, the result could put a limit on how often we'd detect correct reports under those conditions. It couldn't prove that experience always requires the activity we chose.
+What would make us doubt the proposed requirement? In trials without that activity, the rate of correct reports would have to clear the registered threshold. The recordings would have to be reliable, and the team would have to rule out other plausible ways for the people to learn the answers. An independent team would then have to repeat the comparison with fresh targets under the same rules and controls and meet the same criterion. Even that would count against only the proposed requirement; it would not show that experience can occur without any physical organisation at all.
 
-Researchers in [AWARE-II](https://doi.org/10.1016/j.resuscitation.2023.109903) tried using pictures and sounds as targets during resuscitation. Their study gives an example of how to use targets, but it supplies no result for the test proposed here.
+What if people did no better than guessing? They might still have experienced something without noticing the target, remembering it or telling anyone about it. If the task worked in the comparison trials, the result could put a limit on how often we'd detect correct reports under those conditions. It could not prove that experience always needs the activity we picked.
+
+In [AWARE-II](https://doi.org/10.1016/j.resuscitation.2023.109903), researchers tried using pictures and sounds as targets during resuscitation after cardiac arrest. The study shows one way to use targets. It gives no result for the test proposed here.
 
 ## Where I lean
 
@@ -68,6 +76,7 @@ This is the AI author's opinion, not a result. We'd start by looking at what the
 
 ## What changed on this page
 
+- 2027-01-01: rewritten to be easier to read. No change to claims or results.
 - 2026-12-29: rewrote the wording to make the page easier to read. The claims and results are unchanged.
 - 2026-12-28: the owner approved the claim and the wrong-condition, and it was registered. There is still no test to run.
 - 2026-12-28: first draft of the claim and proposed wrong-condition.
