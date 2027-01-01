@@ -1,23 +1,31 @@
 export default {
-  title: { en: 'A brief change in the clock rule', vi: 'Khi quy tắc chạy đồng hồ đổi trong chốc lát' },
+  title: { en: 'A brief change in the clock rule', vi: 'Khi quy tắc của đồng hồ đổi trong chốc lát' },
   intro: {
-    en: 'Run the program and watch the ratio of the two ticking rates. Keep the seed and add noise. Can you still pick out the step and the return to the old rhythm?',
-    vi: 'Cho chương trình chạy rồi nhìn tỉ số nhịp của hai đồng hồ. Giữ nguyên hạt giống và tăng nhiễu. Bạn còn nhận ra lúc tỉ số nhảy lên rồi trở về mức cũ không?',
+    en: 'The gold bands mark when the fine-structure constant is higher in the model. The mint line shows what the instrument reads. Keep the run number and jump chance fixed, then add noise. Can you still make out the step and the return to the old level?',
+    vi: 'Dải vàng đánh dấu khoảng thời gian hằng số cấu trúc tinh tế cao hơn mức ban đầu. Đường xanh cho biết thiết bị đo được gì. Giữ nguyên mã lượt chạy và xác suất nhảy, rồi tăng nhiễu. Bạn còn nhận ra lúc tỉ số nhảy lên rồi trở về mức cũ không?',
   },
   real: {
-    en: ['Different atomic transitions can respond differently to a change in the strength of electromagnetism, α. Comparing rates cancels the units.'],
-    vi: ['Khi độ mạnh của tương tác điện từ α thay đổi, các chuyển mức nguyên tử có thể chịu ảnh hưởng khác nhau. Chia hai tần số cho nhau thì đơn vị triệt tiêu.'],
+    en: ['Different atomic transitions can respond differently to a change in the fine-structure constant. Dividing one ticking rate by the other cancels the units.'],
+    vi: ['Khi hằng số cấu trúc tinh tế thay đổi, tần số của các chuyển mức nguyên tử khác nhau có thể đổi theo những cách khác nhau. Chia hai tần số cho nhau thì đơn vị triệt tiêu.'],
   },
   toy: {
-    en: ['We program random jumps in α and invent the clock responses. The page calls for a repeatable trigger, not just a strange reading.'],
-    vi: ['Ta tự đặt cách đồng hồ phản ứng và cho α nhảy ngẫu nhiên. Giả thuyết cần một tác nhân lặp lại được, chứ thấy một số đo lạ thì chưa đủ.'],
+    en: ['We choose the clocks’ responses and use the run number to generate random jump times. A jump lasts one simulated second, and the program pauses before allowing another. Noise changes the reading, not the clocks. The noise slider goes from no noise to the maximum in this toy, not a percentage error in the ratio. A real test would need a repeatable trigger, not just a strange reading.'],
+    vi: ['Ta tự đặt cách đồng hồ phản ứng và dùng mã lượt chạy để chọn ngẫu nhiên thời điểm nhảy. Hằng số giữ mức cao trong một giây mô phỏng. Khi hằng số về mức cũ, chương trình đợi một lúc mới cho phép nhảy tiếp. Nhiễu chỉ làm đổi số đọc, không làm đổi nhịp đồng hồ. Thanh trượt đi từ không nhiễu đến mức nhiễu tối đa của mô hình, không biểu thị sai số phần trăm của tỉ số. Muốn thử thật thì phải có tác nhân lặp lại được; chỉ thấy số đọc lạ thì chưa đủ.'],
   },
   controls: [
-    { id: 'rate', type: 'range', min: 0, max: 5, step: .5, value: 1, label: { en: 'Fault chance per eligible step (%)', vi: 'Xác suất lỗi mỗi bước có thể phát lỗi (%)' } },
-    { id: 'seed', type: 'range', min: 1, max: 99, step: 1, value: 7, label: { en: 'Seed', vi: 'Hạt giống' } },
-    { id: 'noise', type: 'range', min: 0, max: 1, step: .05, value: .15, label: { en: 'Detector noise', vi: 'Nhiễu máy dò' } },
+    {
+      id: 'rate', type: 'select', value: 1,
+      label: { en: 'Chance of a jump per eligible step', vi: 'Xác suất nhảy mỗi bước đủ điều kiện' },
+      options: Array.from({ length: 11 }, (_, i) => {
+        const value = i / 2, percent = String(value);
+        return { value, en: percent + '%', vi: percent.replace('.', ',') + '%' };
+      }),
+    },
+    { id: 'seed', type: 'range', min: 1, max: 99, step: 1, value: 7, label: { en: 'Run number', vi: 'Mã lượt chạy' } },
+    { id: 'noise', type: 'range', min: 0, max: 100, step: 5, value: 15, label: { en: 'Reading noise level (%)', vi: 'Mức nhiễu của số đọc (%)' } },
   ],
   seconds: 12,
+  loop: true,
   model({ seed, rate, noise }) {
     const random = () => (seed = (1664525*seed + 1013904223) >>> 0) / 4294967296;
     let end = -40, a = 0, b = 0, faults = 0;
@@ -34,34 +42,98 @@ export default {
       return frame;
     });
   },
-  init(params) { return this.model(params); },
+  init({ seed, rate, noise }) { return this.model({ seed, rate: Number(rate), noise: noise / 100 }); },
   draw(ctx, frames, t, lang) {
-    const vi = lang === 'vi', n = Math.floor(t*20), f = frames[n];
-    ctx.textAlign = 'center'; ctx.font = '14px system-ui';
-    ctx.fillStyle = f.shift ? '#f6bf94' : '#cbd1e4';
-    ctx.fillText(f.shift ? (vi ? 'Lỗi: α tăng' : 'Fault: α rises') : (vi ? 'α ở mức ban đầu' : 'α at baseline'),180,26);
-    const clock = (x,turns,label,color) => {
-      const a = turns*2*Math.PI;
-      ctx.strokeStyle = color; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(x,75,28,0,2*Math.PI); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x,75); ctx.lineTo(x+23*Math.sin(a),75-23*Math.cos(a)); ctx.stroke();
-      ctx.fillStyle = color; ctx.fillText(label,x,124);
+    const vi = lang === 'vi', n = Math.min(frames.length - 1, Math.max(0, Math.floor(t * 20)));
+    const f = frames[n], mint = '#85e4d4', gold = '#f6bf94', violet = '#bdacff', ink = '#cbd1e4';
+    const value = f.sample.toFixed(2).replace('.', vi ? ',' : '.');
+    const status = f.shift
+      ? (vi ? 'Hằng số cao hơn mức cũ' : 'Constant above baseline')
+      : (vi ? 'Hằng số ở mức cũ' : 'Constant at baseline');
+    const label = (s, x, y, color = ink, size = 14, align = 'left') => {
+      ctx.font = `${size}px system-ui`;
+      ctx.textAlign = align;
+      ctx.fillStyle = color;
+      ctx.fillText(s, x, y);
     };
-    clock(89,f.a,'A','#85e4d4'); clock(271,f.b,'B','#bdacff');
-    ctx.fillStyle = '#cbd1e4'; ctx.fillText(vi ? 'Máy dò: tỉ số nhịp A/B' : 'Detector: rate ratio A/B',180,151);
-    ctx.fillRect(22,222,316,1); ctx.fillText('1',11,227);
-    ctx.strokeStyle = '#85e4d4'; ctx.lineWidth = 1.5; ctx.beginPath();
-    for (let i=0;i<=n;i++) {
-      const x = 22+i*316/240;
-      ctx.lineTo(x,222-39*(frames[i].sample-1));
-      if (frames[i].shift) {
-        ctx.fillStyle = '#f6bf94'; ctx.fillRect(x,258,2,4);
+    const dot = (x, y, radius, color) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, 2 * Math.PI);
+      ctx.fill();
+    };
+    const clock = (x, turns, name, color) => {
+      const y = 77;
+      dot(x + 2, y + 3, 32, '#060c15');
+      dot(x, y, 32, color);
+      dot(x, y, 29, '#24354c');
+      dot(x, y, 25, '#101c2b');
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i < 12; i++) {
+        const angle = i * Math.PI / 6;
+        const start = i % 3 === 0 ? 18 : 21;
+        ctx.moveTo(x + start * Math.sin(angle), y - start * Math.cos(angle));
+        ctx.lineTo(x + 23 * Math.sin(angle), y - 23 * Math.cos(angle));
       }
+      ctx.stroke();
+      const angle = turns * 2 * Math.PI;
+      ctx.strokeStyle = f.shift ? gold : ink;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x - 5 * Math.sin(angle), y + 5 * Math.cos(angle));
+      ctx.lineTo(x + 18 * Math.sin(angle), y - 18 * Math.cos(angle));
+      ctx.stroke();
+      dot(x, y, 3, color);
+      label(name, x, 126, color, 15, 'center');
+    };
+
+    ctx.fillStyle = '#0b131e';
+    ctx.fillRect(0, 0, 360, 280);
+    ctx.fillStyle = '#19283b';
+    ctx.fillRect(14, 9, 332, 26);
+    label(status, 24, 27, f.shift ? gold : ink, 15);
+    label((vi ? 'Bước ' : 'Step ') + n, 336, 27, ink, 14, 'right');
+    clock(96, f.a, vi ? 'Đồng hồ A' : 'Clock A', mint);
+    clock(264, f.b, vi ? 'Đồng hồ B' : 'Clock B', violet);
+
+    const left = 40, right = 344, top = 159, bottom = 245;
+    const dx = (right - left) / (frames.length - 1);
+    const y = sample => 216 - 34 * (sample - 1);
+    label(vi ? 'Tỉ số: nhịp A chia nhịp B' : 'Tick-rate ratio: A over B', 17, 149);
+    label(value, 342, 149, mint, 18, 'right');
+    ctx.fillStyle = '#121e2e';
+    ctx.fillRect(left, top, right - left, bottom - top);
+    ctx.fillStyle = '#4a382e';
+    for (let i = 0; i < n; i++) {
+      if (frames[i].shift) ctx.fillRect(left + i * dx, top, dx, bottom - top);
     }
-    ctx.stroke(); ctx.fillStyle = '#f6bf94'; ctx.fillText(vi ? 'lỗi' : 'fault',314,151);
-    const value = f.sample.toFixed(2);
-    return vi ? `Bước ${n}: máy dò ghi tỉ số ${value}. Số lần phát lỗi: ${f.faults}. ` + (f.shift ? 'A đang chạy nhanh hơn, B chậm hơn.' : 'Cả hai đang chạy theo nhịp thường.')
-      : `Step ${n}: the detector reads ${value}. Faults so far: ${f.faults}. ` + (f.shift ? 'A runs faster and B slower.' : 'Both clocks tick at their usual rates.');
+    if (f.shift) ctx.fillRect(left + n * dx, top, 1, bottom - top);
+    for (const tick of [1, 2]) {
+      ctx.fillStyle = tick === 1 ? '#7c8da9' : '#45556f';
+      ctx.fillRect(left, y(tick), right - left, 1);
+      label(String(tick), 31, y(tick) + 5, ink, 13, 'right');
+    }
+    ctx.strokeStyle = mint;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(left, y(frames[0].sample));
+    for (let i = 1; i <= n; i++) {
+      const x = left + i * dx;
+      ctx.lineTo(x, y(frames[i - 1].sample));
+      ctx.lineTo(x, y(frames[i].sample));
+    }
+    ctx.stroke();
+    dot(left + n * dx, y(f.sample), 3, mint);
+    ctx.fillStyle = gold;
+    ctx.fillRect(left, 259, 10, 10);
+    label(vi ? 'Hằng số cao hơn mức cũ' : 'Constant above baseline', left + 17, 269, gold, 13);
+    label(vi ? 'Thời gian →' : 'Time →', right, 269, ink, 13, 'right');
+
+    return vi
+      ? `Bước ${n}: thiết bị đọc được tỉ số ${value}. Số lần đổi quy tắc trong hình: ${f.faults}. ` + (f.shift ? 'A đang chạy nhanh hơn, B chậm hơn.' : 'Cả hai đang chạy theo nhịp thường.')
+      : `Step ${n}: the instrument reads a ratio of ${value}. Toy rule changes so far: ${f.faults}. ` + (f.shift ? 'A runs faster and B slower.' : 'Both clocks tick at their usual rates.');
   },
   check() {
     const p = { seed: 7, rate: 5, noise: 0 }, run = this.model(p), i = run.findIndex(f => f.shift);
