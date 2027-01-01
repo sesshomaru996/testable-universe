@@ -124,7 +124,7 @@ Muốn kiểm tra, ta phải chỉ ra một dấu vết bên trong vũ trụ c�
 
 **Một hướng đặc biệt.** Nhiều tế bào trong mô có đầu và đáy: đầu hướng về phía này, đáy bám về phía kia. Sinh học gọi đó là sự phân cực. Nếu vũ trụ của ta cũng thế, bầu trời phải có một trục khiến hai phía hơi khác nhau. **Đo được.** Người ta đếm các thiên hà ở rất xa và [thấy một phía nhiều hơn phía kia](https://arxiv.org/abs/2206.05624), lệch gấp 2 tới 3 lần mức mà chuyển động của chính chúng ta gây ra. Các nhà thiên văn còn tranh luận: [một phân tích năm 2026](https://doi.org/10.3847/1538-4357/ae6588) tính lại và thấy sự bất thường nhỏ hơn trước, dù chưa biến mất.
 
-Một phép đo khác lại nói ngược. Nếu vũ trụ giãn nở nhanh hơn theo một trục, ánh sáng cổ nhất sẽ mang dấu vết. [Saadeh và cộng sự](https://arxiv.org/abs/1605.07178) tìm rất kỹ và không thấy. Vậy nếu có trục thì nó chỉ được phép lộ ra ở cách thiên hà phân bố, còn sự giãn nở phải gần như đều mọi hướng. Chúng tôi đang soạn một giả thuyết hẹp về cái trục này, với con số sẽ cho thấy nó sai được viết ra trước khi tính.
+Một phép đo khác lại nói ngược. Nếu vũ trụ giãn nở nhanh hơn theo một trục, ánh sáng cổ nhất sẽ mang dấu vết. [Saadeh và cộng sự](https://arxiv.org/abs/1605.07178) tìm rất kỹ và không thấy. Vậy nếu có trục thì nó chỉ được phép lộ ra ở cách thiên hà phân bố, còn sự giãn nở phải gần như đều mọi hướng. [H-0011](H-0011) hỏi riêng một câu hẹp: hai danh sách thiên hà có chung một trục như thế không. Con số sẽ cho thấy ý ấy sai đã được viết ra trước khi tính. Phép thử đầu tiên: {{H-0011.T1.verdict}}.
 
 Dù có tìm được trục, ta cũng chưa chứng minh được có cái mô. Nhiều nguyên nhân khác có thể tạo ra một hướng đặc biệt. Ngược lại, không thấy trục chỉ loại được kiểu tế bào có đầu và đáy rõ rệt.
 

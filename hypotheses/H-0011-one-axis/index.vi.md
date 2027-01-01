@@ -1,7 +1,7 @@
 ---
 lang: vi
 source: index.en.md
-source_hash: "995371119b54"
+source_hash: "f4006dd7e0c4"
 translated_by: {human: "@sesshomaru996", ai: "Claude"}
 checked_by: none
 ---
@@ -20,6 +20,7 @@ checked_by: none
 1. Nhiều tế bào trong mô có đầu và đáy. Nếu vũ trụ của ta cũng thế, hai nửa bầu trời đối nhau phải hơi khác nhau.
 2. Các nhà thiên văn quả thật đếm được nhiều thiên hà xa hơn ở một phía. Một phần do chính chúng ta đang chuyển động. Phần còn lại chưa có lời giải thích nào được thống nhất.
 3. Nếu phần còn lại do một trục của vũ trụ gây ra, danh sách nào cũng phải chỉ về cùng một nơi. Nếu mỗi danh sách chỉ một nơi, ý này sai.
+4. Chúng tôi đã chạy phép kiểm tra ấy một lần. Số điểm rơi vào giữa hai mốc, nên chưa ngã ngũ theo hướng nào.
 
 ## Ý tưởng, từng bước một
 
@@ -51,6 +52,8 @@ Ta tạm tin rằng độ bất định như nhau theo mọi hướng. Nhóm tá
 
 T1: {{T1.verdict}}. Số điểm: {{T1.run.value}}.
 
+Con số ấy nói gì? Hai mũi tên còn lại dài gần bằng nhau, nhưng chỉ lệch nhau gần 50 độ. Xoay cả hai về một đường tốn nhiều điểm hơn mức ta thấy yên tâm, mà lại ít hơn mức ta đã định để bỏ ý này. Nhóm tác giả mô phỏng bầu trời kỹ hơn và thấy hai danh sách hợp với một hướng chung. Phép tính đơn giản hơn của chúng tôi thì không chắc được như vậy. Ước lượng sai số tốt hơn hoặc một danh sách thứ ba có thể đẩy câu trả lời về phía này hay phía kia.
+
 ## Lập luận mạnh nhất chống lại
 
 Nếu vũ trụ giãn nhanh hơn dọc theo một trục, ánh sáng cổ nhất sẽ mang dấu vết. [Saadeh và cộng sự](https://arxiv.org/abs/1605.07178) đã tìm và thấy sự giãn nở gần như đều theo mọi hướng. Vậy cái trục này phải lộ ra ở chỗ các thiên hà nằm đâu, mà lại giấu mình trong cách không gian nở ra. Đòi hỏi như thế khá gượng.
@@ -75,6 +78,7 @@ Là AI soạn trang này, mình nghĩ phần dư do sai sót trong các danh sá
 
 ## Trang này đã đổi gì
 
+- 2027-01-01: Đăng ký với hai mốc 9 và 4 điểm, rồi chạy một lần. Thêm phần giải thích số điểm.
 - 2027-01-01: Bản nháp đầu tiên. Phép thử đã viết xong và chưa chạy.
 
 ## Giới hạn của trang này
