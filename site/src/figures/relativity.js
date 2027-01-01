@@ -1,16 +1,16 @@
 export default {
   title: { en: 'A satellite clock against a ground clock', vi: 'So đồng hồ vệ tinh với đồng hồ dưới đất' },
   intro: {
-    en: 'Start at GPS altitude, then try 400 km. A plus sign means the satellite clock gains time on the clock on Earth; a minus sign means it loses time.',
-    vi: 'Thử ở độ cao GPS rồi hạ xuống 400 km. Dấu cộng nghĩa là đồng hồ vệ tinh chạy trước đồng hồ mặt đất; dấu trừ nghĩa là nó chạy chậm hơn.',
+    en: 'Start at GPS altitude, then try 400 km. Times are relative to a ground clock, in millionths of a second (µs). Plus means the satellite clock gets ahead; minus means it falls behind.',
+    vi: 'Thử ở độ cao GPS rồi hạ xuống 400 km. Độ lệch so với đồng hồ mặt đất tính bằng microgiây (µs), tức một phần triệu giây. Dấu cộng là đồng hồ vệ tinh chạy trước, dấu trừ là chạy chậm hơn.',
   },
   real: {
     en: ['In the weak-field approximation, the clock gains time from height and loses time from orbital motion. We add the two signed changes.'],
     vi: ['Khi trường hấp dẫn yếu, ta có thể tính gần đúng bằng cách lấy phần thời gian đồng hồ chạy nhanh thêm nhờ độ cao trừ đi phần bị chậm do chuyển động trên quỹ đạo.'],
   },
   toy: {
-    en: ['A circular orbit around a spherical, nonrotating Earth, with no clock corrections. The picture shows the orbit at an angle. Its size and animation speed are not to scale.'],
-    vi: ['Vệ tinh bay tròn quanh Trái Đất hình cầu không tự quay. Đồng hồ chưa được hiệu chỉnh. Hình vẽ quỹ đạo nhìn nghiêng, không theo đúng tỉ lệ hay tốc độ thật.'],
+    en: ['The model uses a circular orbit around a spherical, nonrotating Earth and no clock corrections. One drawn loop stands for one day on the ground clock, not one actual orbit. Distances are not to scale, and the numbers are rounded separately.'],
+    vi: ['Mô hình cho vệ tinh bay tròn quanh Trái Đất hình cầu không tự quay, với đồng hồ chưa hiệu chỉnh. Một vòng trên hình tượng trưng cho một ngày theo đồng hồ mặt đất, không phải một vòng bay thật. Hình không theo đúng tỉ lệ và từng số được làm tròn riêng.'],
   },
   controls: [
     { id: 'h', type: 'range', min: 200, max: 40000, step: 100, value: 20200, label: { en: 'Altitude (km)', vi: 'Độ cao (km)' } },
@@ -85,9 +85,9 @@ export default {
     label(vi ? 'Trái Đất và vệ tinh' : 'Earth and satellite', 81, 131, ink, 13, 'center');
 
     const direction = Math.abs(m.net) < 0.005
-      ? (vi ? 'Hai đồng hồ theo kịp nhau' : 'The clocks stay together')
-      : m.net > 0 ? (vi ? 'Vệ tinh chạy trước' : 'Satellite clock ahead')
-        : (vi ? 'Vệ tinh chạy chậm' : 'Satellite clock behind');
+      ? (vi ? 'Độ lệch làm tròn về 0' : 'Difference rounds to zero')
+      : m.net > 0 ? (vi ? 'Đồng hồ vệ tinh nhanh hơn' : 'Satellite clock ahead')
+        : (vi ? 'Đồng hồ vệ tinh chậm hơn' : 'Satellite clock behind');
     label(vi ? 'Sau một ngày' : 'After one day', 173, 39, ink, 15);
     label(signed(m.net), 173, 73, mint, 27);
     label(direction, 174, 99, mint, 13);

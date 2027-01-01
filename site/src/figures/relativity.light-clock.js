@@ -1,16 +1,16 @@
 export default {
   title: { en: 'Same light, longer path', vi: 'Ánh sáng đi đường dài hơn' },
   intro: {
-    en: 'Watch from the platform. Each trip from one mirror to the other counts as one tick. Change the train’s speed and watch the diagonal grow.',
-    vi: 'Hãy nhìn từ sân ga. Mỗi lượt ánh sáng đi từ gương này sang gương kia tính là một nhịp. Tăng tốc độ tàu để xem đường chéo dài thêm.',
+    en: 'The left clock stays on the platform; the right one rides the train. The picture runs by platform time. Each trip from one mirror to the other counts as one tick. Increase the train’s speed to see the diagonal grow.',
+    vi: 'Đồng hồ bên trái ở sân ga, đồng hồ bên phải ở trên tàu. Hình chạy theo giờ sân ga; mỗi lượt ánh sáng đi từ gương này sang gương kia tính là một nhịp. Tăng tốc độ tàu để xem đường chéo dài thêm.',
   },
   real: {
-    en: ['Light has the same speed on both paths. The moving clock’s first trip makes a right triangle in the platform frame.'],
-    vi: ['Ánh sáng truyền nhanh như nhau trên hai đường. Nhìn từ sân ga, lượt đi đầu tiên của đồng hồ trên tàu tạo thành cạnh chéo của một tam giác vuông.'],
+    en: ['Light has the same speed on both paths. When the train moves, the light’s first leg on the train is the diagonal of a right triangle as measured from the platform.'],
+    vi: ['Ánh sáng truyền nhanh như nhau trên hai đường. Khi tàu chạy, đường đi của xung sáng ở lượt đầu là cạnh huyền của tam giác vuông nếu đo từ sân ga.'],
   },
   toy: {
-    en: ['The mirrors are four light-seconds apart so the sides read 3, 4 and 5 at three fifths of light speed. The animation replays the first round trip.'],
-    vi: ['Hai gương cách nhau 4 giây ánh sáng để khi tàu chạy bằng ba phần năm tốc độ ánh sáng, ba cạnh có độ dài 3, 4 và 5. Hình chiếu lại lượt đi về đầu tiên.'],
+    en: ['The mirrors are four light-seconds apart (four seconds of light travel), so the sides are 3, 4 and 5 at three fifths of light speed. The animation replays the train clock’s first round trip.'],
+    vi: ['Ta đặt hai gương cách nhau 4 giây ánh sáng, tức quãng đường ánh sáng đi trong 4 giây. Khi tàu chạy bằng ba phần năm tốc độ ánh sáng, ba cạnh dài 3, 4 và 5 giây ánh sáng. Hình lặp lại lượt đi và về đầu tiên của xung sáng trên tàu.'],
   },
   controls: [
     { id: 'v', type: 'range', min: 0, max: 75, step: 1, value: 60, label: { en: 'Train speed (% of light speed)', vi: 'Tốc độ tàu (% tốc độ ánh sáng)' } },
@@ -68,7 +68,7 @@ export default {
     ctx.fillStyle = '#0b131e';
     ctx.fillRect(0, 0, 360, 280);
     line(119, 17, 119, 178, '#29364a', 1);
-    label(vi ? 'Đứng yên' : 'At rest', rest, 25, mint, 16, 'center');
+    label(vi ? 'Sân ga' : 'Platform', rest, 25, mint, 16, 'center');
     label(vi ? 'Trên tàu' : 'On the train', 238, 25, gold, 16, 'center');
     const ticks = legs => {
       const n = Math.floor(legs);
@@ -100,11 +100,11 @@ export default {
       label(`${sideNames[i]}  ${number(sideValues[i])}`, 60 + 120 * i, 214, color, 14, 'center');
     }
     label(vi ? 'Độ dài cạnh tính bằng giây ánh sáng' : 'Side lengths in light-seconds', 180, 236, ink, 13, 'center');
-    label(vi ? `Thời gian mỗi nhịp: gấp ${gamma} lần` : `Each tick takes ${gamma}× as long`, 180, 262, gold, 15, 'center');
+    label(vi ? `Nhịp trên tàu dài gấp ${gamma} lần` : `Train tick takes ${gamma}× as long`, 180, 262, gold, 15, 'center');
     const time = number(m.diagonal);
     return vi
-      ? `Theo giờ sân ga, mỗi nhịp của đồng hồ trên tàu kéo dài ${time} giây, còn mỗi nhịp của đồng hồ đứng yên kéo dài 4 giây (γ = ${gamma}).`
-      : `By platform time, each train tick takes ${time} seconds. A tick at rest takes 4 seconds (γ = ${gamma}).`;
+      ? `Theo giờ sân ga, mỗi nhịp trên tàu mất ${time} giây, mỗi nhịp ở sân ga mất ${number(m.height)} giây. Tỉ số hai thời gian (γ) là ${gamma}.`
+      : `By platform clocks, a train tick takes ${time} seconds and a platform tick takes ${number(m.height)} seconds. The ratio (γ) is ${gamma}.`;
   },
   check() {
     const still = this.model({ v: 0 });

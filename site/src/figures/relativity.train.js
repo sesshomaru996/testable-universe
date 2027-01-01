@@ -1,16 +1,16 @@
 export default {
   title: { en: 'Two flashes on a passing train', vi: 'Hai đầu tàu lóe sáng' },
   intro: {
-    en: 'The train moves at three fifths of light speed. Switch views to see when each lamp flashes and when its light reaches the passenger. The times at the bottom use the clocks in the selected view.',
-    vi: 'Tàu chạy bằng ba phần năm tốc độ ánh sáng. Đổi góc nhìn để xem mỗi đèn lóe lúc nào và khi nào ánh sáng tới hành khách. Các mốc giờ bên dưới tính theo đồng hồ của bên bạn chọn.',
+    en: 'The train moves at three fifths of light speed relative to the platform. Switch which clocks set the times for the whole scene. Negative times are before you and the passenger pass each other.',
+    vi: 'So với sân ga, tàu chạy bằng ba phần năm tốc độ ánh sáng. Hãy đổi dãy đồng hồ dùng để tính giờ cho cả cảnh. Giờ mang dấu trừ là trước lúc bạn và hành khách ngang qua nhau.',
   },
   real: {
-    en: ['The flashes are simultaneous by platform clocks. By train clocks the front flashes first. The same light reaches the passenger first in either view.'],
-    vi: ['Theo đồng hồ sân ga, hai đèn lóe cùng lúc. Theo đồng hồ trên tàu, đầu tàu lóe trước. Dù nhìn từ đâu, tia tới hành khách trước vẫn là tia từ đầu tàu.'],
+    en: ['The lamps flash together by platform clocks. By train clocks the front flashes first. Light from the front reaches the passenger first in both cases. Both pulses reach you together.'],
+    vi: ['Theo đồng hồ sân ga, hai đèn lóe cùng lúc. Theo đồng hồ trên tàu, đèn ở đầu tàu lóe trước. Dùng đồng hồ nào thì ánh sáng từ đầu tàu cũng tới hành khách trước. Còn hai xung sáng tới chỗ bạn cùng lúc.'],
   },
   toy: {
-    en: ['The train’s length is made up. We draw one inward wavefront per flash along the track, offset vertically so both stay visible.'],
-    vi: ['Độ dài đoàn tàu do ta chọn làm ví dụ. Mỗi chớp sáng có một mặt sóng truyền vào giữa dọc đường ray. Hai mặt sóng được vẽ lệch cao thấp để dễ nhìn.'],
+    en: ['The train’s length is made up. Each lamp sends light in many directions; we draw only the part travelling inward along the track, on separate rows so both are visible.'],
+    vi: ['Độ dài đoàn tàu do ta chọn làm ví dụ. Mỗi đèn phát sáng theo nhiều hướng; hình chỉ vẽ phần ánh sáng đi dọc đường ray vào giữa. Hai xung được vẽ ở hai hàng cho dễ nhìn.'],
   },
   controls: [
     { id: 'view', type: 'select', value: 'platform', label: { en: 'Watch from', vi: 'Nhìn từ' }, options: [
@@ -144,15 +144,15 @@ export default {
       const panel = 14 + 170 * i;
       ctx.fillStyle = now >= hit.time ? '#243343' : '#162333';
       ctx.fillRect(panel, 200, 162, 68);
-      label(i === 0 ? (vi ? 'Đầu tàu' : 'Front flash') : (vi ? 'Đuôi tàu' : 'Rear flash'), panel + 10, 220, color, 15);
-      label((vi ? 'Lóe lúc ' : 'Sent at ') + time(sent.time), panel + 10, 240, now >= sent.time ? ink : '#a4aec5', 13);
-      label((vi ? 'Tới khách lúc ' : 'Passenger: ') + time(hit.time), panel + 10, 259, now >= hit.time ? color : ink, 13);
+      label(i === 0 ? (vi ? 'Đèn đầu tàu' : 'Front lamp') : (vi ? 'Đèn đuôi tàu' : 'Rear lamp'), panel + 10, 220, color, 15);
+      label((vi ? 'Lóe lúc ' : 'Flashes at ') + time(sent.time), panel + 10, 240, now >= sent.time ? ink : '#a4aec5', 13);
+      label((vi ? 'Tới hành khách: ' : 'Reaches rider: ') + time(hit.time), panel + 10, 259, now >= hit.time ? color : ink, 13);
     });
 
     const [front, rear] = m.flashes;
     return vi
-      ? `Ánh sáng từ đầu tàu tới hành khách lúc ${time(front.hit.time)}, từ đuôi lúc ${time(rear.hit.time)}. Bạn nhận cả hai cùng lúc, vào ${time(m.youSee)}.`
-      : `Front light reaches the passenger at ${time(front.hit.time)}, rear light at ${time(rear.hit.time)}. Both reach you together at ${time(m.youSee)}.`;
+      ? `Theo ${view.toLowerCase()}, ánh sáng từ đầu tàu tới hành khách lúc ${time(front.hit.time)}, từ đuôi tàu lúc ${time(rear.hit.time)}. Cả hai tới chỗ bạn cùng lúc ${time(m.youSee)}.`
+      : `By ${view.toLowerCase()}, front light reaches the rider at ${time(front.hit.time)} and rear light at ${time(rear.hit.time)}. Both reach you at ${time(m.youSee)}.`;
   },
   check() {
     const platform = this.model({ view: 'platform' }), train = this.model({ view: 'train' });

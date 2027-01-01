@@ -1,142 +1,142 @@
-**In one minute.** Set two clocks together, fly with one, then compare them at home. Speed and height can make them disagree. Light travels equally fast for you and for someone riding past. So you can disagree about when two distant lamps flashed, or how long a moving train is. Light trapped in a box adds to its mass. Gravity changes clock rates and paths. Experiments see these effects; satellite navigation allows for them. Gravity at the quantum level is still an open question.
+**In one minute.** Set two clocks alike, fly with one, then compare them at home. Speed and height can make them disagree. You and a passing rider measure the same light speed in empty space but can disagree about when lamps flashed or how long the train is. Trapped light adds mass. Gravity changes clock rates and paths. Experiments test these effects; GPS corrects clock rates. A quantum explanation of gravity is still open.
 
 ## How to set a row of clocks
 
-Why ask which way you flew? Earth carries you east even at the gate. Seen from above the turning Earth, flying west can slow you down. Either way, you spent time higher than your clock at home. [Both details affect the comparison](https://doi.org/10.1126/science.177.4044.166). Back at the kitchen table you can read both faces instead of guessing the time on a distant plane.
+Why does direction matter? Earth carries you east even at the gate. To someone watching Earth turn, you may move more slowly flying west than while waiting. Either way, you flew higher than your clock at home. [Both details matter](https://doi.org/10.1126/science.177.4044.166). At home, read both clocks without guessing a distant time.
 
-Picture a straight railway lined with clocks and distance marks. The train has its own along the floor. Each crew has a **frame of reference**: a way to say where and when something happened, like a spark at a wheel.
+Line a straight railway and a passing train with clocks and distance marks. Each crew has a **frame of reference**: a way to record where and when something, like a spark, happened.
 
-Ignore gravity and let the train coast. A puck on a perfectly smooth, level floor goes straight at a steady speed in either frame. We call these frames inertial. [Special relativity starts with two rules](https://doi.org/10.1002/andp.19053221004). First, physics has the same laws in all inertial frames. You can measure speed relative to the track. No experiment inside a closed carriage reveals absolute speed through space. Second, light speed in vacuum doesn’t depend on the source’s motion. Both crews measure the same speed, even for a beam sent straight ahead from the train: exactly [299 792 458 metres per second](https://physics.nist.gov/cgi-bin/cuu/Value?c).
+Ignore gravity and let the train coast. In either frame a puck pushed along a frictionless floor keeps going straight at steady speed. Such frames are inertial. [Special relativity has two starting rules](https://doi.org/10.1002/andp.19053221004). First, the laws of physics have the same form in all inertial frames. You can measure speed relative to the track, but no experiment in a closed carriage reveals absolute speed. Second, light speed in vacuum (empty space) is independent of the source’s motion. Both crews measure the same speed even for a beam sent forward from the train. Call it `c`: exactly [299 792 458 metres per second](https://physics.nist.gov/cgi-bin/cuu/Value?c).
 
-Measuring speed takes a departure and an arrival time. To set the far clock, [Einstein’s convention](https://doi.org/10.1002/andp.19053221004) uses a flash bounced off a mirror beside it. If you send at 0 seconds and receive at 4, set that clock to read 2 at reflection. Each crew does this with clocks at rest relative to one another.
+Measuring speed takes departure and arrival times. [Einstein’s convention](https://doi.org/10.1002/andp.19053221004) sets a far clock with a reflected flash. At reflection it should read halfway between sending and receiving: 2 seconds if you send at 0 and receive at 4. The clocks in each row are at rest relative to one another.
 
 ## A moving clock takes longer to tick
 
-Picture a pulse bouncing between a mirror on the train floor and another directly above it. To a rider the pulse goes straight up. From the platform the upper mirror moves sideways, so the light goes diagonally. The longer path takes more time at the same speed. An ordinary watch must agree with this [light clock](/faster-than-light/) on board, or comparing them could reveal absolute motion.
+Bounce light between a floor mirror and one directly above. On the train the pulse goes straight up. From the platform the upper mirror moves sideways, so the pulse goes diagonally and takes longer at the same speed. A watch must agree with this [light clock](/faster-than-light/) on board, or comparing them could reveal absolute motion.
 
-At 3/5 of light speed, the train moves 3 light-seconds in 5 platform seconds. A light-second is how far light goes in one second. Here the pulse goes 4 light-seconds up on the train and 5 along the platform’s diagonal. The rider’s watch advances 4 seconds while the platform clocks count 5. The ratio, 5/4, is the time dilation factor: how much longer the moving tick takes.
+A light-second is how far light goes in one second. Set the mirrors 4 light-seconds apart and let the train run at 3/5 of light speed. In 5 platform seconds the train goes 3 light-seconds sideways, while the pulse travels 5 along the diagonal. The rider’s watch advances 4 seconds. The ratio, 5/4, is the time dilation factor: how much longer a moving tick takes by platform clocks.
 
 [Watch the two light clocks](#figure-light-clock)
 
-The rider can say your watch runs slowly too. You compare her one watch with a row of platform clocks; she compares yours with a row of train clocks. Each crew finds the other’s distant clocks out of sync. If she turns back, she changes inertial frames. Add her clock times for the separate legs, allowing for the turn.
+Each crew measures the other’s watch running slowly: you compare hers with platform clocks; she compares yours with train clocks. Each finds the other’s distant clocks out of sync. If she turns back, she changes inertial frames. Add her clock times for each leg, including the turn.
 
 ### Where it comes from: the light clock
 
-Pythagoras gives the platform diagonal: `4² + 3² = 5²`. For one leg at any speed, call the train and platform times `T` and `t`, and the train and light speeds `v` and `c`. Distance is speed times time: height `cT`, base `vt`, diagonal `ct`. Sideways motion doesn’t change the height.
+Pythagoras gives the diagonal: `4² + 3² = 5²`. For train speed `v`, let one mirror-to-mirror trip take `T` on board and `t` by platform clocks. Speed times time gives height `cT`, base `vt`, diagonal `ct`. Sideways motion leaves the height unchanged.
 
-Pythagoras gives `(cT)² + (vt)² = (ct)²`. Subtract the base squared and divide by `c²`: `T² = t²(1 − v²/c²)`. Take the square root and divide to get `γ = t/T = 1/√(1 − v²/c²) = 5/4` at our speed. A round trip doubles both times, leaving the ratio unchanged.
+Pythagoras gives `(cT)² + (vt)² = (ct)²`. Subtract the base squared and divide by `c²`: `T² = t²(1 − v²/c²)`. Take the positive square root: `T = t√(1 − v²/c²)`. The ratio is `γ = t/T = 1/√(1 − v²/c²)`. At `v/c = 3/5`, the square root is `4/5`, so `γ = 5/4`. A round trip doubles both times, leaving the ratio unchanged.
 
 ## When did each end flash?
 
-You stand on the platform as the passenger halfway along the train passes you. Both ends flash then by your clocks. They’re equally far from you, so you see both flashes together. The passenger moves towards where the front flashed and away from where the rear flashed. The front light reaches her first. Both crews agree: both arrivals happen right at her nose.
+As the passenger at the midpoint passes you on the platform, both ends flash by your clocks. They flash equally far from you, so you see them together. She moves towards the front flash’s starting point and away from the rear’s. Her watch records both arrivals, so both crews agree the front light reaches her first.
 
-To her, both ends stay equally far away and light travels equally fast from either end. The front light had to leave first. Even after allowing for travel time, [the crews disagree about simultaneity](https://doi.org/10.1002/andp.19053221004): did the flashes leave together?
+In her frame, light travels at the same speed and covers the same distance from either end. The front light must have left first. Even after allowing for travel time, [the crews disagree about simultaneity](https://doi.org/10.1002/andp.19053221004): did the flashes leave together?
 
-**Derived.** Set position and time to zero at the meeting. At platform time 0, the ends flash at 4 and −4 light-seconds, invented distances for a very long train. The train puts them at 5 and −5, flashing at −3 and 3 seconds: a gap of 6 seconds. Add 5 seconds of travel from either end. The passenger gets the flashes at 2 and 8 on her watch.
+**Derived.** Set position and time to zero at the meeting, with positive positions in the train’s direction. At platform time 0 the ends flash at 4 and −4 light-seconds, made-up distances. On board they’re at 5 and −5, flashing at −3 and 3 seconds, 6 seconds apart. Negative time means before the meeting. Light takes 5 seconds from either end, so it reaches her at 2 and 8 seconds on her watch.
 
 [Switch between the platform and train](#figure-train)
 
 ### Where it comes from: the two flash times
 
-The [Lorentz transformation](https://doi.org/10.1002/andp.19053221004) converts platform readings `t` and `x` to train readings `t′` and `x′`. School algebra suffices if we accept one step beyond Pythagoras: with steady motion and no special place or time, the conversion is linear.
+The [Lorentz transformation](https://doi.org/10.1002/andp.19053221004) converts time `t` and position `x` to `t′` and `x′` (the marks mean train readings). With steady motion and no special place or time, assume a linear conversion: each new reading adds fixed multiples of the old ones.
 
-Subtract the passenger’s position from the platform position: `x′ = A(x − 3t/5)`, with scale `A` unknown. For light from the meeting, `x = t` and `x′ = t′` rightward, `x = −t` and `x′ = −t′` leftward. Substitution checks that `t′ = A(t − 3x/5)` works for both rays. For the passenger, `x = 3t/5`; 5 platform seconds give 4 on her watch. So `4 = A(5 − 9/5)` gives `A = 5/4`.
+Subtract the passenger’s position and rescale: `x′ = A(x − 3t/5)`. Write `t′ = Bt + Cx`, with unknowns `A, B, C`. Light moves one light-second per second. From the meeting, rightward rays give `x = t` and `x′ = t′`, leftward rays `x = −t` and `x′ = −t′`. Substitute and cancel `t`: `B + C = A(1 − 3/5)` and `B − C = A(1 + 3/5)`. Adding or subtracting gives `B = A` and `C = −3A/5`, hence `t′ = A(t − 3x/5)`. From the light-clock example the passenger has `t = 5, x = 3, t′ = 4`. Thus `4 = A(5 − 9/5) = A × 16/5`, so `A = 5/4`.
 
-So `t′ = (5t − 3x)/4` and `x′ = (5x − 3t)/4`. Train time needs both platform readings. [Substitute the flash readings](https://doi.org/10.1002/andp.19053221004): at `t = 0`, front `x = 4` gives `t′ = −3`, `x′ = 5`; rear `x = −4` gives `t′ = 3`, `x′ = −5`. Add 5 seconds to each to get `t′ = 2` and `t′ = 8`. Check the passenger’s 3 light-seconds in 5 seconds with [the time rule](https://doi.org/10.1002/andp.19053221004): `(5 × 5 − 3 × 3)/4 = 4`.
+So `t′ = (5t − 3x)/4` and `x′ = (5x − 3t)/4`. Train time uses both platform readings. At `t = 0`, front `x = 4` gives `t′ = −3`, `x′ = 5`; rear `x = −4` gives `t′ = 3`, `x′ = −5`. Add 5 seconds to each for `t′ = 2` and `t′ = 8`. The [time rule](https://doi.org/10.1002/andp.19053221004) also gives the passenger’s time: `(5 × 5 − 3 × 3)/4 = 4`.
 
 ## How long is the train?
 
-On board, measure with a tape. From the platform, mark both ends **at the same platform time**. If you mark the rear first and wait, you count some of the train’s travel as length.
+On board, use a tape. From the platform, mark both ends **at the same platform time**. Mark the rear first and you count some of the train’s travel as length.
 
-In the [same example](https://doi.org/10.1002/andp.19053221004) the platform marks are 8 light-seconds apart. On board the ends stay 10 light-seconds apart; the luggage still fits. This shortening along the direction of motion is length contraction. The crews choose different pairs of simultaneous events to measure the length.
+The flash marks are 8 light-seconds apart. On board the ends stay 10 light-seconds apart; the luggage still fits. This shortening along the direction of motion is [length contraction](https://doi.org/10.1002/andp.19053221004). The crews choose different pairs of simultaneous events.
 
 ### Where it comes from: the shorter length
 
-At platform time 0, the position rule multiplies both marks by 5/4: 4 and −4 become 5 and −5. The flashes have different train times, but the ends stay at those positions. So they’re 10 apart at any one train time. More generally, subtract the position rules at a fixed platform time. The time terms cancel. The onboard length is the platform length times `γ`; divide by `γ` to go the other way.
+At platform time 0, multiply 4 and −4 by 5/4 to get 5 and −5. The ends stay 10 light-seconds apart despite flashing at different train times. The same derivation at other speeds gives `x′ = γ(x − vt)`. Subtract the end positions at fixed platform time. The time terms cancel: platform length is onboard length divided by `γ`.
 
 ## What both crews can calculate
 
-Read the passenger’s watch as she passes you and again down the line. Her watch advances 4 seconds; platform clocks count 5 and place her 3 light-seconds away. Now square the time and subtract the squared distance. The platform gets 25 minus 9, or 16. She gets 16 minus 0, also 16. That’s the squared **spacetime interval** in these units.
+Between the meeting and a reading down the line, her watch advances 4 seconds. Platform clocks count 5 as she moves 3 light-seconds. Square time in seconds and subtract squared distance in light-seconds. The platform gets 25 minus 9, or 16. She gets 16 minus 0: she hasn’t moved on the train. This is the squared **spacetime interval**.
 
-If the result is positive, a coasting clock can make the trip. Its elapsed time is called proper time. If it changes speed or direction, add its times for tiny stretches. A straight light ray in vacuum gives zero. A negative result means even light couldn’t get there in time. Only then can two inertial observers reverse the order. The flashes don’t let you receive an ordinary radio message before it was sent.
+With a positive result, a coasting clock can make the trip, measuring its proper time. If it changes speed or direction, add clock times over tiny stretches. A straight light ray in vacuum gives zero. A negative result means even light couldn’t get there in time. Only then can inertial observers reverse the order. The flashes can’t let you receive a radio message before it’s sent.
 
 ### Where it comes from: the interval
 
-Rearrange the light-clock triangle: `5² − 3² = 4²`. On the train there’s no sideways shift, so `4² − 0² = 16`. For any events, apply the Lorentz rules to differences. Square and subtract: mixed terms cancel, leaving the original difference of squares. Distances across the motion don’t change. This [geometry](https://arxiv.org/abs/gr-qc/9712019) works for any pair of events.
+The light-clock triangle gives `5² − 3² = 4²`. For any two events the Lorentz rules also convert differences, written `Δt`, `Δx` and so on. Subtract in the same order in both frames. Squaring and subtracting gives `Δt′² − Δx′² = ((5Δt − 3Δx)² − (5Δx − 3Δt)²)/16 = Δt² − Δx²`: mixed products cancel and `25 − 9 = 16`. At other speeds they also cancel, and the factor left over is `γ²(1 − v²/c²) = 1`. Distances across the motion don’t change. This is the [geometry of special relativity](https://arxiv.org/abs/gr-qc/9712019).
 
-In ordinary units, turn elapsed time into light-travel distance first. Square it, then subtract the squared distance, using Pythagoras for all three directions. With our sign choice: [`c²Δt² − Δx² − Δy² − Δz²`](https://arxiv.org/abs/gr-qc/9712019), with Δ meaning a difference. A coasting clock doesn’t move in its own frame. For a positive interval, take the square root and divide by light speed to get its elapsed time. For a negative interval, the position term in the time conversion can outweigh the time term for an observer moving fast enough along the separation. If light can make the trip, no slower observer can do that.
+In metres and seconds, square the light-travel distance `cΔt`. Subtract the squared distance, using Pythagoras in three directions: [`c²Δt² − Δx² − Δy² − Δz²`](https://arxiv.org/abs/gr-qc/9712019). A coasting clock has no position change in its own frame. Take the square root and divide by light speed to get its time. Along the track, reversal requires the position part of `Δt′ = γ(Δt − vΔx/c²)` to outweigh the time part. Below light speed that’s possible only if light couldn’t make the trip in time.
 
 ## Does light make a box heavier?
 
-Picture a box firing equal light pulses in opposite directions at once. The recoils cancel. The box stays put but [loses mass](https://doi.org/10.1002/andp.19053231314). If the pulses carry off 9 joules, divide by the [speed of light](https://physics.nist.gov/cgi-bin/cuu/Value?c) squared, about `9 × 10¹⁶` in metres and seconds. That’s about `10⁻¹⁶` kilograms lost. Trap the light inside instead, and its energy still counts towards the whole box’s mass.
+A still box emits two equal-energy pulses in opposite directions at once. The recoils cancel, so it stays put but [loses mass](https://doi.org/10.1002/andp.19053231314) as energy leaves. Divide 9 joules of lost energy by the [speed of light](https://physics.nist.gov/cgi-bin/cuu/Value?c) squared, about `9 × 10¹⁶` in metre and second units. The mass loss is about `10⁻¹⁶` kilograms. Trapped light would still count towards the box’s mass.
 
 ### Where it comes from: energy adds to mass
 
-Momentum is the motion exchanged in a collision. Watch the box move slowly forward at speed `v`. Take two results on trust: light of energy `E` carries momentum `E/c`, and the low-speed Doppler shift multiplies the forward and backward energies by about `1 + v/c` and `1 − v/c`. Wave crests arrive more or less often; light energy is proportional to frequency.
+Momentum is a quantity moving objects pass on in collisions. Watch the box move forward at low speed `v`. Take two results as given: light of energy `E` carries momentum of size `E/c`, and the low-speed Doppler effect multiplies the forward and backward energies by about `1 + v/c` and `1 − v/c`. Wave crests arrive more or less often, changing the frequency and energy per particle of light.
 
-If the pulses share energy `L` equally in the box’s frame, those factors make their energies differ by about `Lv/c`. They take away forward momentum `Lv/c²`. At unchanged, low speed, the box loses momentum equal to its lost mass times speed. Equate, cancel speed, and take the slow-speed limit: the mass loss is `L/c²`. This relates changes, not absolute energies.
+In the box’s frame the pulses share total energy L, each taking `L/2`. The factors differ by `2v/c`, giving an energy difference of about `Lv/c`. Opposite pulse momenta then sum to about `Lv/c²` forward. The box keeps its speed: its momentum loss is roughly lost mass times speed. Equate and cancel speed. In the limit of vanishing speed, lost mass is `L/c²`. This relates changes, not total energies.
 
-For the absolute relation, take `E = γmc²` and `p = γmv` as given for mass `m` and momentum magnitude `p`. Subtract the square of momentum times light speed from the square of energy. The light-clock factor cancels the speed terms. Observers can disagree on energy and momentum but get the same mass from [`E² − p²c² = m²c⁴`](https://arxiv.org/abs/gr-qc/9712019). At rest momentum vanishes, leaving **E = mc²**.
+For the total energy, take `E = γmc²` and `p = γmv` as given for mass `m` and momentum magnitude `p`. Then `E² − (pc)² = γ²m²c⁴(1 − v²/c²)`. By the light-clock formula, `γ²(1 − v²/c²) = 1`. Observers can disagree on energy and momentum but get the same mass from [`E² − p²c² = m²c⁴`](https://arxiv.org/abs/gr-qc/9712019). At rest momentum vanishes, leaving **E = mc²**.
 
 ## What falls in a falling room?
 
 Stand on a scale in a lift. In free fall its spring no longer pushes on you. It reads zero as you speed towards Earth. Now drop a coin in a rocket far from planets. The coin coasts while the accelerating floor catches up. In a small enough region for a short enough time, it feels like standing on Earth. This is the [equivalence principle](https://arxiv.org/abs/1403.7377).
 
-Drop a coin at either end of a wide falling room. Both fall roughly towards Earth’s centre, so they draw closer. Fall alongside one and you can still measure the other drifting closer. These differences in free fall are tidal effects; changing rooms can’t remove them.
+Drop coins at opposite ends of a wide falling room. They draw together as both fall towards Earth’s centre. Fall alongside one and the other still drifts closer. These differences in free fall are tidal effects; changing rooms can’t remove them.
 
-Walk due north from different spots on the equator and you draw together without turning. Measurements on the ground reveal curvature. In [general relativity](https://arxiv.org/abs/gr-qc/9712019), small test bodies in free fall follow the straightest paths, called geodesics, if we neglect spin and internal structure. The globe only shows convergence. Spacetime geometry includes clock time and doesn’t need an outside space to bend into.
+Walk north from separate points on the equator and measure how your paths draw together without turning. That reveals curvature. In [general relativity](https://arxiv.org/abs/gr-qc/9712019), small bodies in free fall follow the straightest paths (geodesics) if we neglect spin and internal structure. The globe only illustrates convergence. Spacetime geometry includes clock time and needs no outside space to bend into.
 
 ### Where it comes from: what the gravity analogy can show
 
-The lift and coins explain local weightlessness and tides, not [Einstein’s field equations](https://arxiv.org/abs/gr-qc/9712019). Those take more mathematics. At each event they relate a particular combination of curvatures to energy density, momentum density and stresses, including pressure. They allow a constant term even in empty space. Given suitable initial conditions and equations for matter, they describe how geometry evolves. Geometry guides freely moving matter. Even empty regions can have curvature, tides and waves.
+The lift and coins illustrate weightlessness and tides. [Einstein’s field equations](https://arxiv.org/abs/gr-qc/9712019) take more maths. At each place and time they link a combination of curvatures to energy and momentum per volume, and to stresses (forces per area, including pressure). A term set by a constant can remain in empty space. Given starting conditions and rules for matter, the equations describe how geometry changes. Geometry guides freely moving matter. Empty regions can still have curvature, tides and waves.
 
 ## A day on a satellite clock
 
-Send regular flashes from the floor of an accelerating rocket. The ceiling speeds away during each flash’s trip, so flashes arrive less often. On Earth, [gravitational redshift](https://arxiv.org/abs/1403.7377) means a stationary receiver higher up finds a signal from a stationary clock below ticking slower than its own. Height makes the satellite clock gain time; motion makes it lose time.
+Send regular flashes up from an accelerating rocket’s floor. The ceiling speeds away while each flash travels, so flashes arrive less often. Similarly, [gravitational redshift](https://arxiv.org/abs/1403.7377) makes a clock on Earth tick slower than one higher up, with both at rest. Height speeds up a satellite clock; motion slows it down.
 
-**Derived.** At [GPS altitude, about 20 200 kilometres](https://doi.org/10.12942/lrr-2003-1), height adds about `+45.66` microseconds a day; motion contributes `−7.21`. A microsecond is a millionth of a second. Uncorrected, the clock **gains about `38.45` microseconds a day**. [Light travels](https://physics.nist.gov/cgi-bin/cuu/Value?c) about 11½ kilometres in that time. That alone doesn’t predict position error: a receiver uses several signals and solves for its own clock error too.
+**Derived.** The slider uses the weak-gravity model below. At [GPS altitude, about 20 200 kilometres](https://doi.org/10.12942/lrr-2003-1), height adds about `+45.66` microseconds per ground-clock day and motion subtracts `7.21`. A microsecond is a millionth of a second. Uncorrected, the clock **gains about `38.45` microseconds a day**. Multiply by [light speed](https://physics.nist.gov/cgi-bin/cuu/Value?c) for about 11½ kilometres of light travel. That alone doesn’t predict position error: a receiver uses several signals and estimates its own clock error too.
 
 [Compare a day on the two clocks](#figure-main)
 
-At 400 kilometres, [the same calculation](https://doi.org/10.12942/lrr-2003-1) gives about `+3.55 − 28.27 = −24.72` microseconds a day. Down low, height helps less and the satellite must orbit faster. The effects balance half an Earth radius above ground. [Real GPS](https://doi.org/10.12942/lrr-2003-1) allows for Earth’s spin, irregular gravity and changes along slightly noncircular orbits.
+At 400 kilometres, the same model gives about `+3.55 − 28.27 = −24.72` microseconds a day. Lower down, height helps less and the satellite must orbit faster. In this model the effects balance half an Earth radius above ground. [Real GPS](https://doi.org/10.12942/lrr-2003-1) allows for Earth’s spin, irregular gravity and changes along slightly noncircular orbits.
 
 ### Where it comes from: the two GPS corrections
 
-Use the [weak-gravity approximation](https://doi.org/10.12942/lrr-2003-1): nonrotating spherical Earth, stationary ground clock, circular orbit. Earth’s radius is `R = 6378 km`; the orbit radius `r` is from Earth’s centre, so `r = 6378 + 20200 = 26578 km` at GPS height. Use `GM ≈ 398600 km³/s²` (gravitational constant times Earth’s mass) and [light speed](https://physics.nist.gov/cgi-bin/cuu/Value?c) in kilometres per second.
+Use the [weak-gravity approximation](https://doi.org/10.12942/lrr-2003-1): spherical, nonrotating Earth, stationary ground clock, circular orbit. From Earth’s centre, its radius is `R = 6378 km` and the orbital radius `r` at GPS altitude is `r = 6378 + 20200 = 26578 km`. Use `GM ≈ 398600 km³/s²` (`G` is the gravitational constant and `M` is Earth’s mass) and [light speed](https://physics.nist.gov/cgi-bin/cuu/Value?c) in kilometres per second.
 
-For the [height gain](https://doi.org/10.12942/lrr-2003-1), take a small gap `d` in a rocket accelerating at `g`. In light’s travel time `d/c` the ceiling gains speed `gd/c`. Divide by `c` for the low-speed Doppler fraction `gd/c²`. In weak gravity add these fractions in thin layers from ground to orbit. Before division by `c²`, a layer from `a` to `b` contributes about `GM(1/a − 1/b)`: `1/a − 1/b = (b − a)/(ab)`, and nearly equal radii give the inverse-square pull times the layer’s thickness. The inner reciprocals cancel, leaving `GM(1/R − 1/r)/c²`.
+For the [height gain](https://doi.org/10.12942/lrr-2003-1), take rocket height `d` and acceleration `g` (speed gained per second). During the short light trip `d/c`, the ceiling gains speed `gd/c`. Divide by `c` for the Doppler fraction `gd/c²`: the lower clock appears slower. In weak gravity add such gains across thin layers. Between radii `a` and `b`, thickness is `b − a` and acceleration from gravity is about `GM/(ab)` since the radii are nearly equal. Thus `gd ≈ GM(b − a)/(ab) = GM(1/a − 1/b)`. The shared boundary terms cancel, leaving `GM(1/R − 1/r)/c²`.
 
-From the light-clock rule, the rate due to motion alone is `√(1 − v²/c²)` of the reference rate. Subtract it from 1 and multiply top and bottom by the sum to get `(v²/c²)/(1 + √(1 − v²/c²))`. The denominator is nearly 2, giving a loss `−v²/(2c²)`. Use Newton’s circular-orbit rule: inward acceleration is speed squared over radius and comes from Earth’s inverse-square pull. So `v²/r = GM/r²` and `v² = GM/r`.
+The satellite clock ticks at `1/γ = √(1 − v²/c²)` of a clock at rest at the same height. Subtract this from 1 for the loss. Multiply top and bottom by `1 + √(1 − v²/c²)`: `(v²/c²)/(1 + √(1 − v²/c²))`. At orbital speeds the denominator is nearly 2, so motion contributes `−v²/(2c²)`. Earth’s inverse-square gravity supplies the inward acceleration: `v²/r = GM/r²`, so `v² = GM/r`.
 
-Multiply by `86400 × 10⁶`: seconds per day times microseconds per second. Equate gain to loss and cancel the common factor: `1/R = 3/(2r)`. Orbit radius is three halves of Earth’s radius, so altitude is half a radius.
+Multiply the rate changes by `86400 × 10⁶` (seconds per day times microseconds per second). To find the balance point, equate the gain to the size of the loss and cancel the common factor `GM/c²`: `1/R − 1/r = 1/(2r)`. Add `1/r` to get `1/R = 3/(2r)`. Thus the orbital radius is `3R/2`, or `R/2` above the surface.
 
 ## What experiments say
 
-Back to the kitchen table. **Measured.** [Hafele and Keating](https://doi.org/10.1126/science.177.4044.168) flew atomic clocks around the world and logged their routes. Against reference clocks, the eastbound clocks lost time and the westbound ones gained it on average. [Pound and Rebka](https://doi.org/10.1103/PhysRevLett.4.337) isolated the height effect by comparing gamma-ray frequency with the frequency needed for absorption at another level in a tower.
+**Measured.** [Frisch and Smith](https://doi.org/10.1119/1.1969508) counted muons, unstable particles made in the atmosphere, on a mountain and near sea level. More survived the descent than predicted from their lifetimes at rest without time dilation. In a muon’s frame the air layer is thinner; both calculations must predict the same average count.
 
-[Frisch and Smith](https://doi.org/10.1119/1.1969508) counted muons, unstable particles made in the atmosphere, on a mountain and near sea level. More survived the descent than their lifetimes at rest predict without time dilation. In a muon’s frame the air layer is thinner. Both calculations must give the same average count.
+[Hafele and Keating](https://doi.org/10.1126/science.177.4044.168) flew atomic clocks around the world and logged their routes. Compared with clocks at home, eastbound clocks lost time and westbound ones gained it on average. [Pound and Rebka](https://doi.org/10.1103/PhysRevLett.4.337) isolated the height effect by comparing gamma-ray frequency with the frequency needed for absorption at another level in a tower.
 
-The direction of Mercury’s closest approach to the Sun slowly turns. After known influences, including other planets’ pulls, about [43 seconds of arc per century](https://arxiv.org/abs/1403.7377) remained. That’s a tiny angle, not a delay. General relativity explains the extra turn.
+The direction from the Sun to the nearest point in Mercury’s orbit slowly turns. After accounting for known influences, including other planets’ pulls, astronomers had about [43 seconds of arc per century](https://arxiv.org/abs/1403.7377) left to explain. Seconds of arc measure tiny angles, not time. General relativity explains the extra turn.
 
-In the [1919 eclipse](https://doi.org/10.1098/rsta.1920.0009) the Moon blocked the bright Sun, letting observers photograph stars nearby in the sky. Photos taken when the Sun was elsewhere showed how much the Sun bent their light. [Later radio measurements](https://arxiv.org/abs/1403.7377) tested the bending much more precisely.
+In the [1919 eclipse](https://doi.org/10.1098/rsta.1920.0009), the Moon blocked the bright Sun so observers could photograph stars near it. Against photos taken when the Sun was elsewhere, the stars appeared shifted. The shift measured how much the Sun bent their light. [Later radio measurements](https://arxiv.org/abs/1403.7377) tested this much more precisely.
 
-[LIGO’s detectors](https://doi.org/10.1103/PhysRevLett.116.061102) measured a changing difference between two perpendicular arm lengths. The signal rose in frequency as expected for orbiting masses closing in. Its agreement with the calculation for merging black holes tests the equations where geometry changes rapidly.
+[LIGO’s detectors](https://doi.org/10.1103/PhysRevLett.116.061102) recorded a changing length difference between two laser paths at right angles. The signal oscillated faster, as expected for two bodies spiralling together. Its match with calculations for merging black holes tests the equations where geometry changes rapidly.
 
 ## Next to the other hypotheses
 
-A flight tests what happens along its route, not the universe’s history. Getting Mercury right doesn’t select [H-0001](H-0001), which changes dark energy in a cosmological calculation. The tie to [H-0002](H-0002) is slight: steps in a simulation of copying strings have no set duration on a physical clock.
+Getting Mercury right doesn’t decide [H-0001](H-0001), which changes dark energy as the universe expands. The tie to [H-0002](H-0002) is slight: steps in a simulation of copying strings have no set duration on a physical clock.
 
-The interval’s minus signs distinguish space from time. They don’t explain whether space became time as [H-0003](H-0003) proposes for one direction. Measuring a limit today leaves its origin open, the question in [H-0004](H-0004). Different routes give different clock times without an extra time direction. [H-0005](H-0005) asks for a separate wave signature of one.
+The interval’s minus signs distinguish space from time without telling us whether one direction of space became time, as [H-0003](H-0003) proposes. Measuring a physical limit today leaves its origin open, the question in [H-0004](H-0004). Clocks on different routes can disagree without an extra time direction; [H-0005](H-0005) calls for a distinct sign of one in waves.
 
 ## Where the description runs out
 
-Picture a route that stops at your map’s edge. That illustrates where the description stops, not what lies beyond. **Derived.** Under certain conditions [singularity theorems](https://doi.org/10.1098/rspa.1970.0021) say a free-fall path or light ray cannot continue indefinitely in classical spacetime.
+Picture a road that reaches the edge of a map. The map tells you nothing beyond that edge. **Derived.** Under certain conditions [singularity theorems](https://doi.org/10.1098/rspa.1970.0021) say at least one free-fall path or light ray cannot be extended indefinitely in the spacetime described by general relativity.
 
-**Unknown.** What happens when quantum fluctuations of geometry matter? No tested [quantum theory of gravity](https://plato.stanford.edu/entries/quantum-gravity/) settles the fate of those paths. **Speculative.** So far the idea that [geometry grows out of quantum connections](https://arxiv.org/abs/1005.3035) works only in particular models.
+**Unknown.** What happens when quantum effects make the geometry itself fluctuate enough to matter? No tested [quantum theory of gravity](https://plato.stanford.edu/entries/quantum-gravity/) settles the fate of those paths. **Speculative.** So far [geometry emerging from quantum connections](https://arxiv.org/abs/1005.3035) has been demonstrated only in particular models.
 
 ## Limits of this page
 
-The train numbers are made-up examples. The satellite calculation estimates an uncorrected rate, not a reading from a working satellite. It won’t do for navigating a spacecraft. We couldn’t reopen the external papers for this draft.
+The train numbers are invented. The satellite calculation estimates an uncorrected rate; it’s not a satellite reading and won’t guide a spacecraft. We couldn’t reopen the external papers for this draft.
 
 ## Read next
 
