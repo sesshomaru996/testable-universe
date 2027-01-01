@@ -1,0 +1,31 @@
+id: H-0011
+version: 1.0.0
+rules: 1.1.0
+stage: draft
+title: Does the universe have one axis, like a cell with a top and a bottom?
+topic: space-time
+level: intermediate
+author: {human: "@sesshomaru996", ai: "Claude, proposed the claim and test from published work, wrote the program and the text"}
+written_in: vi
+claim:
+  formula: "The universe has one axis. Once our own motion is taken out, the extra galaxies on one side of the sky lie in the same direction in every catalogue of distant galaxies."
+  value: {}
+  consequence: "Two catalogues with no galaxies in common, made with different telescopes, must leave leftovers that point the same way."
+baseline: {name: "Each catalogue has a direction of its own", value: {}}
+prior_work: ["arXiv:2206.05624", "arXiv:2505.23526", "arXiv:1605.07178", "doi:10.3847/1538-4357/ae6588"]
+links:
+  - {type: cites, to: H-0004@1.0.0, part: claim}
+tests:
+  - id: T1
+    run: "python tests/t1.py"
+    applies_to: {}
+    bridge: "Our motion is the one read from the oldest light, and the errors are the same in every direction within a catalogue"
+    data: {name: "Lopsidedness of radio galaxies (NVSS) and quasars (WISE)", ref: "arXiv:2206.05624", licence: "published numbers"}
+    data_known_before: known
+    fitted: {}
+    sanity: {quantity: "degrees between the quasar direction and our motion", published: 26, error: 1}
+    statistic: "chi2 with one shared direction minus chi2 with a direction for each catalogue"
+    refuted_if: ">= 9"
+    compatible_if: "< 4"
+    tolerance: 0.05
+    not_covered: "whether the universe is a cell, what made the axis, whether the catalogues share a hidden fault"

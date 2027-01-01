@@ -5,6 +5,7 @@ import { toString } from 'mdast-util-to-string';
 export const { project, catalogue, languages, translations, facts } = data;
 // Publication date of each reader article, newest first. A new article adds one line here.
 export const articleDates = {
+  'universe-as-a-cell': '2027-01-01',
   'when-were-the-laws-set': '2026-12-30',
   relativity: '2026-12-29', 'space-and-time': '2026-12-29',
   'matter-or-mind': '2026-12-28', 'more-than-one-time': '2026-12-28', 'origin-of-the-universe': '2026-12-28',

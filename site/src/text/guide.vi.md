@@ -12,7 +12,7 @@ Bạn không cần đọc hết trang này. Hãy chọn việc bạn muốn làm
 
 Đọc về [nguồn gốc vũ trụ](/vi/origin-of-the-universe/) để xem quan sát cho phép lần ngược về quá khứ tới đâu, rồi hỏi [thời gian có thể có nhiều hơn một chiều không](/vi/more-than-one-time/). Sau đó hỏi tiếp [vật chất hay ý thức có trước](/vi/matter-or-mind/). Muốn xem cách hiểu về [không gian và thời gian](/vi/space-and-time/) đã đổi ra sao, hãy đọc bài đó rồi tới bài về [thuyết tương đối](/vi/relativity/).
 
-Đặt mười giả thuyết cạnh nhau trong bài [Luật của vũ trụ có từ bao giờ?](/vi/when-were-the-laws-set/) rồi thử xem hai đồng hồ nguyên tử giúp ta nhận ra những thay đổi nào ngày nay.
+Đặt mười giả thuyết cạnh nhau trong bài [Luật của vũ trụ có từ bao giờ?](/vi/when-were-the-laws-set/) rồi thử xem hai đồng hồ nguyên tử giúp ta nhận ra những thay đổi nào ngày nay. Rồi hỏi [vũ trụ có phải một tế bào không](/vi/universe-as-a-cell/), và lấy gì để làm ra tế bào đầu tiên.
 
 ## Tìm đường trong trang
 

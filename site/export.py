@@ -55,7 +55,7 @@ def export():
 
 
 READER_ARTICLES = ('origin-of-the-universe', 'more-than-one-time', 'matter-or-mind', 'space-and-time', 'relativity',
-                   'when-were-the-laws-set')
+                   'when-were-the-laws-set', 'universe-as-a-cell')
 
 
 class LinkCheck(HTMLParser):
