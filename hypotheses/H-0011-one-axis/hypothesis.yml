@@ -1,7 +1,9 @@
 id: H-0011
 version: 1.0.0
 rules: 1.1.0
-stage: draft
+stage: registered
+registered_on: 2027-01-01
+lock: "1.0.0:576c86a045e0"
 title: Does the universe have one axis, like a cell with a top and a bottom?
 topic: space-time
 level: intermediate
