@@ -1,127 +1,193 @@
-Imagine watching a film of the sky in reverse. On average, galaxies draw closer together. The matter between them gets hotter. How far back could we follow that story? Even if we could follow it all the way to a first moment, we’d still have a question: why does anything exist at all? It’s easy to lose sight of that question when we picture the universe as a computer program.
+**In one minute.** Imagine rewinding a film of the expanding universe. On average, galaxies, vast systems of stars, draw closer together. Go back far enough and the gas filling the universe is much hotter. Light reaching us today tells us enough to work out an age for the universe, if we assume a particular story of how it grew. We don’t know whether time itself began there. Even a computer game that replayed the whole story would leave a question: why does anything exist at all? To tell rival stories apart, we need something we can look for in the sky that they predict differently.
 
 ## What is the universe, and how and when was it created?
 
-**Measured.** When we separate the light from a distant galaxy into its colours, we see a familiar pattern of lines. The lines have shifted towards longer wavelengths. On large scales, the farther away the galaxy, the greater the shift tends to be.
+**Measured.** Spread the light of a distant galaxy, a vast system of stars and gas, into a strip of colours. Across it run lines in a pattern we recognise, like the stripes of a barcode. We can match the stripes even though they’ve shifted. Light travels in waves, and the distance from one crest to the next is its wavelength. The lines have moved towards longer wavelengths, a shift called redshift. On large scales, the farther away the galaxy, the greater the shift tends to be.
 
-A faint glow of microwaves also reaches us from every direction. It varies slightly across the sky, and the way its intensity varies with wavelength, called its spectrum, is characteristic of heat. Why can we see back to that particular time? Earlier, the gas filling the universe kept scattering light. As the gas expanded and cooled, light could finally travel freely. The glow shows us that era, so we can’t take it for a picture of creation.
+From every direction we also pick up a faint glow. Its waves are too long for our eyes to see. We call them microwaves, and this all-sky glow is the cosmic microwave background. Some patches of sky glow a little more brightly than others. Sort the glow by wavelength and see how much arrives at each one. The pattern, called a spectrum, has the distinctive shape we expect from light that was in balance with hot matter.
 
-**Derived.** In the standard model of an expanding universe, these clues point to a hotter, denser past. Picture two faraway galaxies that move with the expansion. The distance between them grows. This expansion isn’t debris flying from a central explosion into empty space. Gravity or other forces can hold a local system together, so it needn’t grow along with that distance.
+**Derived.** Why does that glow show us one particular era? Think of the view from a window in thick fog. Light keeps changing direction in the fog, so you can see the fog itself but can’t make out a distant house. In the early universe, light kept changing direction as it encountered free electrons, charged particles moving through the hot gas. As the gas cooled, electrons became bound in atoms, and most light could travel vast distances without scattering again. The glow shows us that era. It isn’t a picture of creation.
 
-How much of that universe can we see? We call the region from which signals could have reached us the observable universe. Where our view ends, space itself may continue.
+A model is a set of rules we use to work out what we should see. In the standard model of an expanding universe, the space between distant galaxies that go along with the expansion grows, stretching the waves of light on their way to us. Run that story backwards and the same matter fits into less space. Taken together, the shift and the glow point to a denser, hotter past.
 
-**Derived.** The project’s facts catalogue gives an age of {{fact.age}} billion years from [Planck’s fit of a cosmological model to observations](https://arxiv.org/abs/1807.06209). To get that age, we follow the model backwards to the point it conventionally takes as the start of the hot, expanding universe. The uncertainty tells us how precisely that fit gives the age. It doesn’t cover every early history we can imagine.
+This expansion isn’t debris flying from a central explosion into empty space outside. Gravity or other forces can hold nearby objects together, so they needn’t grow along with the gaps between distant galaxies.
 
-That leaves open whether creation happened at that date at all. If we run the classical equations backwards until they stop working, we’ve found a limit of the equations. We haven’t observed a point of infinite density.
+How much of this universe can we see? Only signals from a certain region could have reached us by now. We call it the observable universe. Space itself may go on beyond it.
 
-**Unknown.** We don’t know whether the universe had an absolute beginning or what it is at the deepest level. For now we can describe space and time together as spacetime, filled with matter and radiation. Its geometry describes gravity. We infer two ingredients of our models from their effects and call them dark matter and dark energy. What they actually are remains open.
+**Derived.** The project’s facts catalogue gives an age of {{fact.age}} billion years, from [the Planck team’s fit of a model to observations](https://arxiv.org/abs/1807.06209). That’s the time back to the model’s conventional starting point for the hot expansion, not a date for an observed beginning. The smaller number after the plus-or-minus sign tells us how precisely the fit estimates the age within this model. It doesn’t allow for every possible early history.
+
+### Where it comes from: the age of the universe
+
+Imagine working out how long a journey took from the route and the speed on each stretch. Today’s speed alone won’t do. For the universe we need to know how fast distances grew at different stages. There’s no road through an outside space.
+
+Fitting means adjusting the inputs to find which choices reproduce the observations well. Those choices give a history of expansion. Follow it back, using the expansion rate to work out the time spent at each stage, then add those times to get the age. We take the age and its uncertainty from the last column of Table 2. We rely on the team’s model, calculations and treatment of measurement errors here. We haven’t repeated the fit.
+
+---
+
+We can describe space and time together as spacetime. It contains matter and radiation, such as light, which carries energy. We infer two other ingredients of our models from their effects: dark matter from the extra gravitational pull we infer around galaxies, and dark energy from the accelerating expansion.
+
+The way distances and times fit together, the geometry of spacetime, describes gravity. The usual equations for gravity treat spacetime as having one definite shape. Follow these “classical” equations back until they fail and you’ve found a limit of the equations. Nobody has observed a point of infinite density, with matter packed into no volume at all.
+
+**Unknown.** We don’t know whether the universe had an absolute beginning, what it is at the deepest level, or what dark matter and dark energy are.
 
 ## What would combining quantum theory with Einstein's gravity change?
 
-**Derived.** Why does light bend as it passes a mass? In Einstein’s general relativity, mass and energy shape spacetime, and that shape guides motion, including the path of light. The theory predicts the bending and can also account for expansion once we say what the universe contains and what conditions it started in.
+**Derived.** Why does light bend when it passes a massive object? In Einstein’s theory of gravity, called general relativity, mass and energy shape spacetime. That shape guides motion, even the path of light. The theory predicts the bend. Given what the universe contains and the conditions it started in, it can account for expansion too.
 
-Quantum theory describes matter and fields. Think of a classical field as a quantity with a value at each point in space. Quantum theory describes a state using numbers called amplitudes that help us work out the chances of different outcomes. This explains atomic spectra and interference, where waves reinforce or cancel each other.
+Imagine a weather map detailed enough to give a temperature at every point. Temperature is an example of a classical field: it has a definite value at every point in space. A map helps us picture a field, but it doesn’t tell us how to predict what happens inside an atom.
 
-We can use quantum theory to describe matter on a given spacetime. But how do we apply it to spacetime itself? The usual equations of general relativity treat geometry as classical, which means they give us no quantum amplitudes for different possible shapes of spacetime.
+For matter and fields we have another set of rules, called quantum theory. How we prepare a system determines its state, which tells us what we can predict about it. In the simplest case, we use numbers called amplitudes to calculate the chances of different outcomes. Quantum theory explains the pattern of lines in the light of atoms, their spectrum. It also explains how amplitudes can reinforce or cancel each other, an effect called interference.
 
-**Speculative.** Suppose we prepare a mass in a quantum state with no single definite position. What gravitational field goes with it? If the field itself can vary in quantum ways, it could be correlated with the position of the mass in a way that no single classical geometry can describe.
+Give us a shape for spacetime and we can use quantum theory for the matter in it. But what if the shape itself has several possibilities? The usual equations of general relativity give us no quantum amplitudes for those different shapes.
 
-For the very early universe, a successful theory of quantum gravity would have to tell us when we can treat spacetime as smooth. It might describe a new regime where the classical equations fail or give us a rule for choosing initial conditions.
+**Speculative.** Suppose we prepare a small heavy object in a quantum state with no single definite position. What pull would another object feel at each place nearby? That’s a question about the gravitational field. If the field itself follows quantum rules, the field and the position could be linked in ways no single classical geometry can describe.
 
-The biggest obstacle to choosing an origin story now is that several can agree about everyday gravity yet disagree about that early era. Any successful theory must explain the gravity we know, so that test alone can’t settle how the universe began. We still have no confirmed account of creation from quantum gravity.
+From a distance a sand dune looks smooth. Get close enough and you see the grains. We don’t know that spacetime has grains. But a theory that applies quantum rules to gravity, called quantum gravity, would have to tell us when we can treat spacetime as smooth. It might explain what happens in the very early universe where the classical equations fail, or give us a rule for choosing the starting conditions.
+
+Here’s the difficulty. Several proposals can agree about the gravity we feel today and disagree about that early era. Every successful proposal has to get familiar gravity right, so that test alone can’t choose between them. We still have no confirmed account of creation from quantum gravity.
 
 ## Which origin ideas are on the table?
 
-**Derived, with assumptions.** Imagine tracing the path of a light ray or a piece of matter backwards. [Borde, Guth and Vilenkin](https://arxiv.org/abs/gr-qc/0110012) showed that if the universe has been expanding on average, as during the rapid expansion called inflation, at least some such paths can’t go back forever. We need something else to describe what happens at that limit. The result leaves open whether the universe came into being there.
+**Derived, with assumptions.** Trace a ray of light or a freely falling speck of matter backwards. Can you keep going forever? [Borde, Guth and Vilenkin](https://arxiv.org/abs/gr-qc/0110012) showed that such a path can’t continue arbitrarily far into the past if the average expansion rate along it stays above some positive value as we trace it farther back. An era of very rapid expansion, called inflation, doesn’t by itself establish that average for the whole past. At the limit we need a further description. The argument doesn’t tell us whether the universe came into being there.
 
-**Speculative.** Three ideas are often discussed. The [Hartle and Hawking no-boundary proposal](https://www.ctc.cam.ac.uk/outreach/origins/quantum_cosmology_two.php) does away with the need to set starting conditions at a first boundary because there is no such boundary.
+**Speculative.** Where would you write down the starting conditions if there were no first boundary to write them on? The [no-boundary proposal of Hartle and Hawking](https://www.ctc.cam.ac.uk/outreach/origins/quantum_cosmology_two.php) dispenses with just such a boundary and the need to set conditions there.
 
-Loop quantum cosmology offers a different picture. In a simplified model where everything is spread perfectly evenly, the universe [contracts and then bounces back into expansion](https://arxiv.org/abs/gr-qc/0602086) instead of beginning at a point.
+Another idea allows an earlier chapter. In a simplified model with everything spread perfectly evenly, the universe [contracts and then bounces back into expansion](https://arxiv.org/abs/gr-qc/0602086) instead of starting at a point. That model belongs to an approach called loop quantum cosmology.
 
-Vilenkin proposed a quantum birth “from nothing”. Even here, “nothing” still includes quantum laws. No confirmed observation picks out any of these three ideas over the others.
+Vilenkin proposed a quantum birth “from nothing”. Even that “nothing” comes with quantum laws. No confirmed observation singles out any of these three ideas.
 
 ## How would a universe built like a game run?
 
-**Speculative.** Imagine a game played on a grid. Each cell holds the value of a field and whatever else the rules need. Together those values make up the state of this little world. Choose a starting state and a rule for what changes at each tick of the game clock.
+Line up some lamps. Start with the leftmost one on. At each tick of a clock, a lamp lights up if its neighbour on the left was on. Lit lamps stay on. After one tick, how many lamps should you see shining?
 
-Why keep a second grid? Suppose we update each cell using its neighbours. If we write over the old values as we go, the next cell can read a change we just made. A signal could race across a row in a single tick simply because we worked along the row. Reading only the old grid and writing the results on the new one prevents that.
+If you walk along the row from the left, switching lamps on as you go, each lamp gets its cue from the one you just switched on. You can light the whole row in one pass. Instead, take a photo before you start and consult only that photo. Now only the next lamp can light up.
 
-Now a new signal can travel only as far as the rule lets neighbours influence each other in one tick. The cell size and the length of a tick set a maximum signal speed in the game. That shows how to build in a speed limit. It doesn’t derive the speed of light.
+[Try both ways of updating the lamps](#figure-grid)
 
-A game can save work by drawing fine detail in small cells and using larger cells elsewhere. If physics took that shortcut, could a precise instrument later detect a faint effect that passed through the larger cells? Could waves bounce back where the cell size changes and reveal the grid?
+### Where it comes from: one step per tick
 
-Even when nobody was watching, the physics would have to preserve effects, the records they leave and the correlations between them. Local random updates on a classical grid don’t automatically explain quantum interference or entanglement. A realistic model must explain both and reproduce the predictions of relativity. A finite speed limit alone won’t do that.
+In the photo, only the first lamp is on. The second has a lit neighbour to its left. The third sees a dark second lamp and must wait for the next photo. The same reasoning applies wherever the lit stretch ends. We chose the rule and assumed all lamps use the same snapshot. If you reuse fresh changes, even the direction you walk can matter.
 
-**Derived, conditional on a model.** On a regular grid of cubes, directions along the edges stand out from diagonal directions. A shared clock tick also suggests a preferred frame of reference for measuring motion. [Beane, Davoudi and Savage](https://arxiv.org/abs/1210.1847v2) study a particular grid that looks the same when turned through certain angles. Could that rotational symmetry leave a trace in the highest-energy cosmic rays?
+---
 
-We’d compare the rays’ energies and arrival directions with the grid’s prediction. We’d have to allow for how unevenly we observe the sky, the properties and distribution of the actual sources and how magnetic fields deflect the rays. Finding no trace in a sensitive enough search could rule out that combination of cell spacing and interaction rule. Other grids, models with continuous space and the broader possibility of a simulator would remain open.
+Now replace each lamp with a cell in a grid. Each cell holds the value of a field and whatever else the game needs. All those values together make up the state of this little world. Choose a starting state and a rule for each tick. Reading the old grid and writing to a second grid does the job of the photo.
 
-What about the computer running the game? [Lloyd’s work on the limits of computation](https://arxiv.org/abs/quant-ph/0110141) relates physical resources to how much information we can store and process under the laws we know. If similar laws apply to an outside computer, we can’t assume unlimited memory or unlimited operations per unit time. Those estimates can’t tell us what resources, laws or clock speed a hypothetical host actually has.
+With a rule that only looks next door, a new signal can go no farther in a tick than a neighbour can influence. The cell size and the length of a tick set a top speed in the game. We put in a speed limit. We haven’t worked out the speed of light.
 
-[Bostrom’s simulation argument](https://simulation-argument.com/simulation/) asks what follows from assumptions about observers, future civilizations and simulations of their ancestors. The argument supplies no observation or evidence that a program is running.
+**Speculative.** A game can save work by drawing fine detail in small cells and using larger ones elsewhere. Suppose physics did that. Could a sensitive instrument later pick up a faint effect that passed through the large cells? Could waves bounce back where the cell size changes and give away the grid?
+
+Even when nobody watches, the model must preserve effects, the records they leave and how those records are related. In quantum theory, parts of a system can be linked so that even the fullest description of each part separately misses something about the whole. That’s entanglement. Random changes based only on nearby cells in a classical grid don’t automatically explain entanglement or interference. A realistic game would need both, as well as the predictions of relativity. A speed limit alone won’t do.
+
+**Derived, conditional on a model.** Stack identical cubes. Along an edge you go straight to the next corner. Along a diagonal the next corner is farther away. The grid picks out special directions. A clock that ticks everywhere in step also suggests a preferred way of marking positions and times to measure motion, called a frame of reference.
+
+Turn the grid through certain angles and it looks the same. Could that pattern of turns, called rotational symmetry, show up in particles reaching us from space, called cosmic rays? [Beane, Davoudi and Savage](https://arxiv.org/abs/1210.1847v2) study a particular grid and ask that question about the highest-energy cosmic rays.
+
+We’d compare the energies and arrival directions with the prediction. We’d have to allow for uneven coverage of the sky, where the actual sources are and what they emit, and how magnetic fields bend the paths. A sensitive enough search that found no trace could rule out that combination of cell spacing and interaction rule. Other grids, space without cells and the broader possibility of a simulator would remain open.
+
+What about the computer outside the game? Under the laws we know, [Lloyd relates the amount of information we can store and process](https://arxiv.org/abs/quant-ph/0110141) to the physical resources available. If similar laws hold outside, we can’t assume unlimited memory or unlimited operations per second. Those estimates don’t tell us the resources, laws or clock speed of a hypothetical outside computer.
+
+[Bostrom’s simulation argument](https://simulation-argument.com/simulation/) asks what follows if we make certain assumptions about observers, future civilisations and simulations of their ancestors. It offers no observation or evidence that a program is running.
 
 ## Are opposites, 0 and 1, or 50:50 a cause or a consequence?
 
-**Derived.** Suppose a detector almost always gives the same reading. We can still label its two possible outputs 0 and 1. The labels tell us nothing about the odds. Equal probabilities can follow from symmetry if we treat the alternatives alike both when preparing the experiment and when measuring. Naming opposites can’t create that symmetry, and many experiments have more than two possible outcomes.
+**Derived.** Put a label on each of two lamps on a detector. Call them 0 and 1. One could light up almost every time. To get equal chances from symmetry, we need to be able to swap the alternatives without favouring either in how we prepare the experiment or how we measure. Naming opposites won’t do that. Many experiments have more than two possible outcomes anyway.
 
-For a quantum system called a qubit, we choose a pair of orthonormal reference states, called a basis. A pure state can be a combination of the two, a superposition. Each contribution has a complex amplitude that we can picture as an arrow in the complex plane. By the Born rule, squaring the length of each arrow gives the probability of that outcome when we measure in this basis.
+There’s another trap. Suppose you have equal piles of two colours of counters. Take away one of each at a time and you’ll run out of both together. Give each counter an equal chance of either colour instead, and the piles may start out different. Equal chances don’t guarantee equal counts.
 
-Keep the lengths fixed but change the angle between the arrows, called their relative phase. The odds can now change if we measure in a different basis. A coin with a hidden face and ordinary odds can’t capture that effect. Equal odds arise for particular ways of preparing and measuring a system. They aren’t the origin of the universe.
+As particles appear in the picture, green dots stand for particles of matter and violet squares for their counterparts, particles of antimatter. When a particle meets its own antiparticle, they can turn into light. That’s called annihilation. The plus and minus signs in the tally just help us count; they don’t stand for electric charge. Even when they add up to zero we had particles and rules to start with.
+
+[See what’s left for gravity to gather](#figure-main)
+
+### Where it comes from: the leftover particles
+
+Say we actually counted 51 pluses and 49 minuses. We could remove 49 pairs. That would use up all the minuses and leave 2 pluses. Each removal takes the same amount from both piles, so their difference never changes. The slider sets the expected share of pluses. Except when we make balanced pairs, the actual share can vary between draws.
+
+We take the possibility of annihilation into light from physics. The picture steers partners together and gives the survivors a simple attraction. At 51:49, the expected difference is 2 more pluses for every 100 particles made. That is over a million times the tiny relative excess of ordinary matter when matter and antimatter were both abundant in the early universe. The cosmic comparison is an order-of-magnitude estimate, not an explanation of how the excess arose.
+
+---
+
+What if the two lamps record a quantum measurement? Think of choosing a setting on the detector. For that setting we can pick two reference states, each sure to light its own lamp. A state that isn’t a statistical mixture of other quantum states is called a pure state. If two reference states suffice to write every pure state of the system as a combination of them, we call the system a qubit and the pair a basis. We call the pair orthonormal: each state has unit length in the maths and the measurement can tell them apart perfectly.
+
+A pure state can combine both reference states. Such a combination is a superposition. Picture each contribution as an arrow on a sheet of paper. Its length and direction together represent a number called a complex amplitude. The sheet represents the complex plane. The arrows don’t point along actual paths through space.
+
+For this setting only the arrow lengths matter. For example, equal lengths give each lamp a one-in-two chance. The rule for getting a chance from a length is called the Born rule. Keep the lengths equal and fixed. Turn one arrow, changing the angle between them, called their relative phase. The odds stay even at this setting. At a different setting the contributions to one lamp can reinforce or cancel each other, so turning one arrow can change which lamp is likely to light.
+
+[Turn one arrow and compare two detector settings](#figure-phase)
+
+### Where it comes from: equal chances and the angle between arrows
+
+Take the Born rule as given: multiply the length of each amplitude arrow by itself to get the probability of that outcome in the chosen basis. The two probabilities must add up to a certainty. Two equal shares of a certainty give half each, or 50:50.
+
+We also take the quantum rule for changing basis as given. For the second setting, the new reference state for lamp 0 is the sum of the two originals, rescaled to unit length; the one for lamp 1 is their difference, also rescaled to unit length. With this choice, either original on its own gives lamp 0 an even chance, and both contributions to lamp 0 are scaled down by the same positive factor. That factor has the length for an even chance, just like each original arrow. Multiplying it by itself gives half, so each shortened arrow is half a unit long and keeps its direction.
+
+Put them tip to tail. Pointing the same way they reach one unit, so lamp 0 is certain to light. Pointing opposite ways they end up back at the start, so it can’t light. At any angle, measure the straight distance from start to finish in units of the full reach. Multiply it by itself for the chance of lighting lamp 0. Lamp 1 gets the rest. The picture shows the chances as shares out of a hundred, rounded for display.
+
+---
+
+A coin already lying under a cup with one face up can stand for ordinary uncertainty. The hidden face and the odds of heads alone can’t capture that change with angle. Equal odds follow from particular ways of preparing and measuring a system. They aren’t the origin of the universe.
 
 ## Are possible outcomes like a program with bugs and repairs?
 
-**Derived.** A program can pick an output at random from several possibilities. A quantum model assigns probabilities to measurement outcomes. Both allow surprises, but that resemblance doesn’t tell us whether the mechanisms are the same.
+**Derived.** A program can choose an output at random. A quantum model assigns chances to measurement outcomes. Both can surprise you. That resemblance doesn’t tell you whether they work the same way.
 
-A field reading, for instance, is a variable because it can take different values. Even a very rare value is fine if the rules allow it. A bug means the program failed to follow a specified rule. Without an independent account of what the program should do, calling a surprise a bug tells us nothing more.
+Imagine a box on a form where you record a field reading. The entry can vary, so we call it a variable. Even a very rare value is fine if the rules allow it. A bug means the program broke a specified rule. To tell the difference we need an independent account of what the program should do.
 
-Quantum computers really can correct certain errors. They spread encoded information across a larger system so they can check for signs of errors without reading the stored quantum state itself. This requires a way to encode the information, a model of how noise affects it and a procedure for recovering it. We can’t infer that the universe does this too.
+Quantum computers really can correct certain errors. They store information in a special form spread across a larger system. That lets them look for signs of damage without reading the stored quantum state itself. They need a way to encode the information, a model of the disturbances called noise and a procedure for recovering the information. We can’t infer that the universe does this too.
 
-Conservation laws describe regularities, not repairs. In a small region, for example, energy or charge balance constrains what can change inside and how much must cross the boundary. For an expanding spacetime in general, we may not even be able to define a conserved total energy for the whole universe.
+Think of counting people in a room and keeping track of who comes and goes. The counts have to agree, but nobody has to repair the room. Likewise, the total electric charge inside a region changes only by the net charge crossing its boundary. Energy obeys a similar balance where we can treat spacetime as flat. Such regularities are called conservation laws. In an expanding spacetime we may not even be able to define a total energy for the whole universe that stays constant.
 
-**Unknown.** Nothing here identifies a cosmic repair mechanism. To test for a fault, we’d need to say what goes wrong, by how much and under what conditions. Then we could look for the same telltale pattern on independent instruments. If every fault vanishes without a trace, we’d predict exactly what we’d see with no faults at all.
+**Unknown.** Nothing here identifies a cosmic repair mechanism. What goes wrong, by how much and under what conditions? With that prediction we could look for the same telltale pattern on independent instruments. If every fault vanishes without a trace, we’d predict exactly what we’d see with no faults at all.
 
 ## Did four dimensions of space collapse, with one becoming time? What is deeper?
 
 The project owner wrote “became space”. We take that to mean “became time”, as in [H-0003](H-0003).
 
-**Speculative.** A collapsing star already takes time to collapse. A spatial direction could shrink and still be a direction in space. What would it mean for that direction to take on the role of time instead?
+**Speculative.** Fold up a tape measure and you can fit it in your pocket. You still use it to measure distances, not minutes. Likewise, a direction in space could shrink and still be a direction in space. But even folding the tape takes time, just as a collapsing star takes time to collapse. How could a collapse give us time itself?
 
-To work out the interval between infinitesimally close events, we combine the differences in their coordinates using a rule called the spacetime metric. We can write the rule so each independent direction contributes a separate term. Counting how many terms have a plus sign and how many have a minus sign gives the metric’s “signature”. Crossing a hypothetical boundary from a geometry with only spatial directions to one with time would change that count. Changing coordinates in the same geometry can’t do that.
+**Derived.** Think of two flashes very close together in space and time. Write down how far apart they are in each spatial direction, and convert the time between them to the distance light travels in that time. A rule called the spacetime metric combines those differences to give the squared spacetime interval, a measure of separation. In ordinary spacetime the time term enters with the opposite sign to the space terms. Shortening a spatial direction doesn’t give it the other sign.
 
-**Unknown.** No measurement shows that this transition happened. The strongest conceptual objection concerns the word “became”. It makes us imagine a clock already ticking while time comes into being. The mathematics would have to relate the two regions without quietly assuming that earlier clock.
+### Where it comes from: telling a time direction from a space direction
 
-Even if there’s a boundary, it might have an explanation. Are we looking for a first cause in time, a law that selects a whole history, or a reason why any law exists at all? Answering one question needn’t answer the others.
+Take the local geometry of relativity as given. For events infinitesimally close together we can choose coordinates, the marks we use to record where and when, so each independent direction contributes a separate term to the squared interval. Count the plus signs and minus signs. That count is called the signature.
 
-If we imagine software running on an outside computer with its own clock and an operator, we’ve moved the question of origins to that computer, not answered it. A self-contained rule for computing the universe needn’t mention an operator at all. Neither description by itself gives us access to a deeper layer.
+Choose the convention that space contributes a plus. With four spatial directions we’d count four pluses. If one direction plays the role of time instead, we’d count three pluses and one minus. We rely on a mathematical result here: changing coordinates within the same geometry can’t change that count. Across the proposed boundary the geometry itself would have to change.
+
+---
+
+**Unknown.** No measurement shows that this transition happened. The hardest word is “became”. It suggests a clock already ticking while time comes into being. The mathematics would have to relate the two regions without quietly assuming that earlier clock.
+
+Even if there’s a boundary, it might have an explanation. Are we asking for a first cause in time, a law that picks out a whole history, or a reason why any law exists at all? Answering one needn’t answer the others.
+
+An outside computer with its own clock and operator only moves the question of origins to that computer. A self-contained rule for computing the universe needn’t mention an operator at all. Neither description by itself gives us access to a deeper layer.
 
 ## In the software view, are Earth and humans a bug, a variable or preset?
 
-**Speculative.** A saved starting state could already include Earth and humans. But even if neither appears in that save, both could arise from the rules and starting conditions.
+**Speculative.** Open a saved game and Earth and humans might already be there. Or both might arise as the rules operate on a starting state that contains neither. How much had to be written in advance?
 
-In a deterministic model, once we fix the starting state, the rules fix what follows. Nobody has to script each outcome separately. In a probabilistic model, the rules could allow many histories without choosing ours in advance. The ordinary explanation of Earth and life draws on physical and biological processes and needs neither a special instruction nor a fault.
+If the rules and the starting state fix everything that follows, we call the model deterministic. Nobody has to script each outcome separately. If the rules assign chances, we call the model probabilistic. It could allow many histories without choosing ours in advance. The ordinary explanation of how Earth and life arose draws on physical and biological processes and needs neither a special instruction nor a fault.
 
-We can use a variable to track population or simply whether life is present. That choice says nothing about whether a programmer put it there. To call humans a bug we’d need to know what the program was supposed to do. To say we were its purpose we’d need to know the operator’s aims. Our presence offers no independent evidence of those aims, because only where observers exist can anyone ask the question.
+We could use a variable to track population or just record whether life is present. Our choice tells us nothing about whether a programmer put life there. Calling us a bug requires knowing what the program should do. Calling us its purpose requires knowing the operator’s aims. Our presence offers no independent evidence of those aims: only where observers exist can anyone ask the question.
 
 ## Did physics and quantum theory mean anything before the universe?
 
-**Unknown.** Asking what happened “before” assumes there was an earlier time. If physical time goes back no further, “before” may have no meaning. In that case there’s no earlier date for us to look up, even with perfect records.
+**Unknown.** Look up the date of the earliest event in a perfect record. Can you turn back another page? Asking what happened “before” assumes there was an earlier time. If physical time goes back no further, “before” may have no meaning. Even a perfect record would have no earlier date to look up.
 
-If there was an earlier phase, which relations held on both sides of the transition? Some laws might stay the same even as behaviour changes. Think of how differently the same material behaves as a liquid and as a solid. That illustrates the possibility. A deeper theory might instead dispense with the very variables we use to describe today’s universe. Neither possibility establishes that laws came into being, existed outside time or changed without leaving traces.
+If there was an earlier phase, which relations held on both sides of the change? Liquid water flows and ice holds its shape, although both follow the same physical laws. That example only illustrates a possibility. A deeper theory might instead have no use for the variables we use today. Neither possibility establishes that laws came into being, existed outside time or changed without leaving traces.
 
 ## If we had to guess
 
-**Speculative.** This is the AI author’s opinion, not a result. My best guess is that the universe consists of fields and spacetime that follow quantum rules. The smooth space and single time we know emerge only once the universe is large and cool enough. Saying the universe was “created at a moment” probably gives the wrong picture, because we need to explain how there could be a moment in the first place.
+**Speculative.** This is the AI author’s opinion, not a result. My best guess is that the universe consists of fields and spacetime that follow quantum rules. I think smooth space and the single time we know emerge only when the universe is large and cool enough. Saying it was “created at a moment” probably gives the wrong picture. We still have to explain how there could be a moment at all.
 
 I think 0 and 1 are more likely to reflect how we ask questions than what the universe is made of. I see no reason yet to think anyone runs it as a program, so I have no reason to call humans a bug or a plan. I’d change my guess if observations of the oldest light confirmed a prediction of quantum gravity or if we found a trace only a grid could leave.
 
 ## What would make us change our minds?
 
-[H-0001](H-0001) asks how a particular change in dark energy would affect expansion. Predicting the future that way doesn’t explain how the universe originated. [H-0002](H-0002) shows how a phenomenon can emerge in a toy model. That doesn’t show that real life or spacetime is software.
+[H-0001](H-0001) asks how a particular change in dark energy would affect expansion. Predicting the future that way doesn’t explain the origin of the universe. [H-0002](H-0002) shows how a phenomenon can arise in a toy model. That doesn’t show that real life or spacetime is software.
 
-[H-0004](H-0004) asks whether the way the universe formed fixed its physical limits. Suppose we measure some quantities independently. Instead of feeding those measurements into a model, could we predict a relationship between them?
+[H-0004](H-0004) asks whether the way the universe formed fixed its physical limits. Suppose we can measure several quantities independently. Could a theory predict a relationship between them instead of taking all the measurements as inputs?
 
-A useful account of origins would predict those quantities or a pattern in ancient light before we look for it. The prediction would also have to hold up against standard cosmology and other explanations when tested on new data.
+A useful account of origins would predict those quantities or a pattern in ancient light before we look for it. Then we’d have to test that prediction against standard cosmology, our usual account of how the universe develops, and other explanations on the same new data.
 
 ## Limits of this page
 
-The age comes from the project’s checked Planck entry. On 2026-12-28 we checked the linked sources against their abstracts or web pages without reading the full works. We describe Vilenkin’s proposal without a source link. We didn’t fit a model to sky data or build a simulator for this page, and we report no new numerical bounds.
+The age comes from the project’s checked Planck entry. On 2026-12-28 we checked the linked sources against their abstracts or web pages without reading the full works. We describe Vilenkin’s proposal without a source link. We didn’t fit a model to sky data or build a simulator of the universe for this page. We report no new numerical bounds.
