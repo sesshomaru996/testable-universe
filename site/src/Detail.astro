@@ -11,6 +11,7 @@ import Discussion from './Discussion.astro';
 import Sprouting from './Sprouting.astro';
 import Expansion from './Expansion.astro';
 import Figure from './Figure.astro';
+import Prose from './Prose.astro';
 const { h, items, ui, base, lang } = Astro.props;
 const vi = lang==='vi';
 const headings = h.blocks.filter(b => b.depth===2);
@@ -25,6 +26,7 @@ const split = headings.length ? h.blocks.indexOf(headings[0]) : h.blocks.length;
 const exact = n => n.toLocaleString(lang,{maximumSignificantDigits:17});
 const format = n => n.toLocaleString(lang, { maximumFractionDigits: 2 });
 const names = h.page.lang==='vi' ? h.tests.map(t => t.data.name).filter(Boolean) : [];
+const placed = h.blocks.some(n => n.children?.length === 1 && n.children[0].url === '#figure-main');
 const repo = 'https://github.com/sesshomaru996/testable-universe';
 const folder = repo+'/tree/main/'+h.folder;
 const refs = ref => ref.split(/(arXiv:\d+\.\d+)/g).filter(Boolean).map(text => {
@@ -46,7 +48,7 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   {h.stale && <aside>{vi ? 'Đã có kết quả mới kể từ khi viết bài này. Các con số và nhãn đã cập nhật, nhưng phần giải thích có thể chưa theo kịp.'
     : 'New results have come in since this text was written. The numbers and labels are current; the explanation may lag behind.'}</aside>}
   {h.warnings.map(message => <aside lang="en">{message}</aside>)}
-  <div lang={h.page.lang}><Markdown nodes={h.blocks.slice(0,split)} {names} {base} {ui}/></div>
+  <div lang={h.page.lang}><Prose nodes={h.blocks.slice(0,split)} name={h.id} {h} {lang} {names} {base} {ui}/></div>
   {h.tests.length>1 && <p>{vi
     ? 'Các phép thử có thể cho kết luận khác nhau vì dùng dữ liệu và giả định khác nhau.'
     : 'Tests can disagree because they use different data and assumptions.'}</p>}
@@ -68,9 +70,9 @@ const related = items.filter(other => other.links.some(l => l.to.split('@')[0]==
   </p>)}
   {h.id==='H-0001' && <Expansion {h} {ui} {lang}/>}
   {h.id==='H-0002' && <Sprouting {h} {ui} {lang}/>}
-  <Figure name={h.id} {h} {ui} {lang}/>
+  {!placed && <Figure name={h.id} {h} {ui} {lang}/>}
   {headings.length>0 && <article lang={h.page.lang}>
-    <Markdown nodes={h.blocks.slice(split)} {names} {base} {ui}/>
+    <Prose nodes={h.blocks.slice(split)} name={h.id} {h} {lang} {names} {base} {ui}/>
   </article>}
   <Facts {lang} {base} id={h.id}/>
   {h.tests.map(t => t.gap && <aside>{t.id}: {vi

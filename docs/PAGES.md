@@ -14,6 +14,13 @@ A page serves two readers. A scientist wants to check the claim. Everyone else w
 
 ## How it should sound
 
+The reader has lower secondary school maths and no background in the subject. The relativity article (`site/src/text/relativity.*.md`) is the model the owner approved on 2027-01-01; copy its shape.
+
+- **Open with "In one minute"** (Vietnamese "Đọc trong một phút."): the whole page in everyday words.
+- **Idea first, number next, symbol last.** No symbol or formula appears in the main text before the reader has seen what it means with numbers. A term is explained before it is used.
+- **Every formula says where it comes from,** in a `### Where it comes from: …` block (`### Từ đâu ra: …`). The site folds it until the next heading or a line `---`. The main text must read complete with every block folded. Say honestly which step is taken on trust and what cannot be shown simply.
+- **Put the picture where the text needs it,** not only at the top (see "Figures").
+
 A page explains. It reads like a patient person telling a curious friend, not like a report or a filled-in form. Explaining better never means saying less: detail stays.
 
 - **Start from something the reader can picture** or a question they might ask, then name the thing. A term is explained in plain words where it first appears.
@@ -33,7 +40,9 @@ Before committing, read the page aloud, or imagine doing so. Rewrite any sentenc
 
 Every hypothesis page and every reader article has an interactive model or simulation that helps the reader picture the idea and follow the explanation. A new page is not finished without one.
 
-- One file per page, `site/src/figures/<article-slug or H-id>.js`, English and Vietnamese. Copy the shape of `faster-than-light.js`; `site/src/Figure.astro` supplies the frame, the Start, Stop and Reset buttons and the sandbox. H-0001 and H-0002 have their own components.
+- One main file per page, `site/src/figures/<article-slug or H-id>.js`, English and Vietnamese. Extra figures are `<page>.<name>.js`.
+- A paragraph holding only `[short text](#figure-<name>)` places that figure there; `#figure-main` places the page's main file, which otherwise sits at the top. Same markers in both languages.
+- `loop: true` makes a figure run by itself. It must read well on a 360 px phone: labels at least 13 px, no overlap, drawn objects rather than bare bars. Copy the shape of `faster-than-light.js`; `site/src/Figure.astro` supplies the frame, the Start, Stop and Reset buttons and the sandbox. H-0001 and H-0002 have their own components.
 - Show the page's main idea, with the page's own examples and numbers. Give the reader something to change.
 - Say under "what is real" and "what is a toy" which parts follow physics or a measurement and which were put in by hand. A figure is never evidence, and it states no result or verdict.
 - `check()` asserts something real about the model. `npm test` in `site/` fails if a page has no figure or a figure breaks.

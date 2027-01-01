@@ -1,0 +1,24 @@
+---
+import { toString } from 'mdast-util-to-string';
+import Markdown from './Markdown.astro';
+import Figure from './Figure.astro';
+// Two plain-markdown conventions, so translations need no HTML (docs/PAGES.md, "Figures"):
+// a paragraph that is only a link to #figure-<name> places a figure there ("main" is the page's own file),
+// and a ### heading "Where it comes from: …" folds what follows until the next heading or ---.
+const { nodes, name, lang, ui, base, names, h } = Astro.props;
+const parts = [];
+let fold;
+for (const node of nodes) {
+  const only = node.type === 'paragraph' && node.children.length === 1 && node.children[0];
+  const figure = only && only.type === 'link' && only.url.startsWith('#figure-') && only.url.slice(8);
+  const opens = node.type === 'heading' && node.depth === 3 && /^(Where it comes from|Từ đâu ra):/.test(toString(node));
+  if (figure || opens || node.type === 'heading' || node.type === 'thematicBreak') fold = null;
+  if (figure) parts.push({ figure: figure === 'main' ? name : `${name}.${figure}` });
+  else if (opens) parts.push(fold = { summary: toString(node), id: node.id, nodes: [] });
+  else if (fold) fold.nodes.push(node);
+  else parts.push({ nodes: [node] });
+}
+---
+{parts.map(p => p.figure ? <Figure name={p.figure} {lang} {ui} h={p.figure === name ? h : undefined}/> :
+  p.summary ? <details class="derive" id={p.id}><summary>{p.summary}</summary><Markdown nodes={p.nodes} {names} {base} {ui}/></details> :
+  <Markdown nodes={p.nodes} {names} {base} {ui}/>)}
