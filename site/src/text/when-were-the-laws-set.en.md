@@ -7,7 +7,7 @@ Imagine finding the notebook in a repair shop. On each page the owner wrote how 
 ## Short answer
 
 1. The same rules can give us a very different-looking universe at different ages. Even a number we treat as fixed, called a constant, might change according to a deeper rule.
-2. Of our ten hypotheses, five have no number to check yet. The other five have six tests between them. None of the tests dates the origin of a law.
+2. Of the ten hypotheses compared here, H-0001 to H-0010, five have no number to check yet. The other five have six tests between them. None of the tests dates the origin of a law. [H-0011](H-0011) came later and is not part of this comparison.
 3. If two numbers change together in a predictable way, a measurement of one change could tell us what to expect for the other. That’s an idea worth testing, but the clock comparisons here can’t tell either change apart from zero.
 
 ## What would go on the first page?
@@ -115,6 +115,7 @@ To pin down when a change happened directly, we’d need evidence for how the ru
 
 ## What changed on this page
 
+- 2027-01-01: Said which hypotheses are compared, since [H-0011](H-0011) was added later.
 - 2027-01-01: Rewritten to be easier to read, with no change to claims or results.
 - 2026-12-30: Added H-0010 and its clock test to the table and updated the map.
 - 2026-12-30: First version. Compared the original nine entries before the clock test was registered.

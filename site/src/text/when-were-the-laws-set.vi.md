@@ -7,7 +7,7 @@ Hãy hình dung bạn tìm được cuốn sổ ấy ở tiệm sửa đồng h�
 ## Trả lời ngắn gọn
 
 1. Vẫn những quy luật ấy mà ở mỗi thời vũ trụ có thể trông rất khác. Ngay cả con số ta vẫn coi là cố định, gọi là hằng số, cũng có thể thay đổi theo một quy luật sâu hơn.
-2. Trong mười giả thuyết của dự án, năm giả thuyết chưa có con số để kiểm tra. Năm giả thuyết còn lại có cả thảy sáu phép thử. Chưa phép thử nào cho biết một quy luật ra đời lúc nào.
+2. Trong mười giả thuyết được so ở đây, từ H-0001 đến H-0010, năm giả thuyết chưa có con số để kiểm tra. Năm giả thuyết còn lại có cả thảy sáu phép thử. Chưa phép thử nào cho biết một quy luật ra đời lúc nào. [H-0011](H-0011) ra đời sau nên không nằm trong phần so sánh này.
 3. Nếu có quy luật liên hệ mức thay đổi của hai đại lượng, ta có thể đo mức thay đổi của đại lượng này để dự đoán mức thay đổi của đại lượng kia. Ý ấy đáng thử, nhưng số liệu đồng hồ trong bài chưa cho thấy đại lượng nào thay đổi rõ rệt đến mức có thể loại trừ khả năng nó vẫn giữ nguyên.
 
 ## Trang đầu cuốn sổ ghi gì?
@@ -115,6 +115,7 @@ Muốn xác định trực tiếp thời điểm thay đổi, ta cần bằng ch
 
 ## Bài này đã thay đổi những gì?
 
+- 2027-01-01: Ghi rõ bài so những giả thuyết nào, vì [H-0011](H-0011) được thêm sau.
 - 2027-01-01: Viết lại cho dễ đọc, không thay đổi các nhận định hay kết quả.
 - 2026-12-30: Thêm H-0010 cùng phép thử bằng đồng hồ vào bảng và cập nhật sơ đồ.
 - 2026-12-30: Bản đầu tiên. Đặt chín giả thuyết ban đầu cạnh nhau trước khi đăng ký phép thử bằng đồng hồ.
