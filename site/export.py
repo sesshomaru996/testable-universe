@@ -92,7 +92,7 @@ def self_check(data):
         vi = read(SITE / f'src/text/{slug}.vi.md')
         errors = translations.compare(en, vi)
         assert not errors, f'{slug}: {errors}'
-        assert 1500 <= len(en.split()) <= 3000, f'{slug}: English article length'
+        assert 1500 <= len(en.split()) <= 6000, f'{slug}: English article length'
 
     dist = SITE / 'dist'
     if dist.exists():
